@@ -57,6 +57,7 @@ const loadCommands = async () => {
   await import('./commands/run')
   await import('./commands/stylebible')
   await import('./commands/archive')
+  await import('./commands/post')
 }
 
 const main = async () => {

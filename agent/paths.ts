@@ -12,3 +12,6 @@ export const OUT_SHORTS = join(ROOT, 'output', 'shorts')
 export const HISTORY_FILE = join(ROOT, 'temp', 'history.json')
 export const PUBLIC_DIR = join(ROOT, 'public')
 export const ENV_FILE = join(ROOT, '.env.local')
+// # carousel posts (art/posts): working files + the upload-ready folders the owner posts from
+export const POSTS_TMP = join(ROOT, 'temp', 'posts')
+export const OUT_POSTS = join(ROOT, 'output', 'posts')
