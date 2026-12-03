@@ -11,6 +11,8 @@ thinking (Topic Scout, Researcher, Scriptwriter, Visual Director, Publisher);
 the CLI does the deterministic work and **gates** every artefact. The owner's
 only job is the final review, so run the whole pipeline without asking.
 
+**For posts/carousels ("/capitalcode post", "/capitalcode post N", "/capitalcode post <job|topic>") read `posts.md` and follow it instead of the video steps.**
+
 - Run everything from `C:\Users\User\capitalcode`: `npx tsx agent/cli.ts <cmd>`
   (below written as `cc <cmd>`).
 - Every command ends with `RESULT_JSON: {...}`. `[REFUSED] reason` (exit 1) means

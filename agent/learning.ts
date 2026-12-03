@@ -15,7 +15,7 @@ import { ROOT } from './paths'
 
 export const LEARNING_FILE = join(ROOT, 'taste', 'learning.json')
 
-export const RULE_AREAS = ['topic', 'script', 'hook', 'voice', 'visual', 'pacing', 'title', 'thumbnail', 'shorts'] as const
+export const RULE_AREAS = ['topic', 'script', 'hook', 'voice', 'visual', 'pacing', 'title', 'thumbnail', 'shorts', 'posts'] as const
 export type RuleArea = (typeof RULE_AREAS)[number]
 export type Source = 'feedback' | 'approval' | 'reference' | 'analytics'
 

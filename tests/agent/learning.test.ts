@@ -5,7 +5,7 @@ import { join } from 'node:path'
 import { expect, test } from 'vitest'
 import { gateScript } from '../../agent/gates/script'
 import {
-  addRule, bannedPhrases, brief, emptyMemory, loadMemory, preferences, recordApproval, recordFeedback, recordReference, recordResult, retireRule, saveMemory,
+  addRule, bannedPhrases, brief, emptyMemory, loadMemory, preferences, recordApproval, recordFeedback, recordReference, recordResult, retireRule, RULE_AREAS, saveMemory,
 } from '../../agent/learning'
 
 const at = new Date('2026-10-24T10:00:00Z')
@@ -77,4 +77,12 @@ test('memory round-trips through disk', () => {
   saveMemory(m, file)
   expect(loadMemory(file)).toEqual(m)
   expect(loadMemory(join(file, '..', 'missing.json'))).toEqual(emptyMemory())
+})
+
+test('posts is a rule area: a posts rule is stored and shows in the brief', () => {
+  let m = emptyMemory()
+  m = addRule(m, { area: 'posts', rule: 'Rain is drawn behind the cast on every post', source: 'feedback', evidence: 'uber-rain' }, at)
+  expect(m.rules[0].area).toBe('posts')
+  expect(RULE_AREAS).toContain('posts')
+  expect(brief(m)).toContain('Rain is drawn behind the cast on every post')
 })
