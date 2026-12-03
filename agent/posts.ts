@@ -4,13 +4,14 @@
 // scenes import (the fresh-art rule), and rendering every slide
 // in both ratios with ONE browser (laptop memory, 2026-11-19).
 // ============================================================
-import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs'
+import { copyFileSync, cpSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs'
 import { dirname, join, relative, resolve } from 'node:path'
 import { ff } from './audio'
 import { sourcesTxt } from './package'
 import { JOBS_DIR, OUT_POSTS, POSTS_TMP, ROOT } from './paths'
 import { renderStills } from './render'
 import type { FactsDoc } from './schema'
+import { POSTS } from '../art/posts/index'
 import type { Post, Ratio } from '../art/posts/registry'
 
 // # temp/posts/<id>/render/<ratio>/<NN>.png — one file per slide, overwritten on every render
@@ -105,5 +106,68 @@ export const packagePost = (post: Post, date = new Date()): string => {
   writeFileSync(join(dir, 'sources.txt'), facts.facts.length ? sourcesTxt(facts) : 'Sources\n- none: every number on these slides is an example\n')
   copyFileSync(existsSync(sheetPath(post.id)) ? sheetPath(post.id) : makeSheet(post), join(dir, 'sheet.png'))
   writeFileSync(join(dir, 'README.txt'), readmeText(post))
+  return dir
+}
+
+// ------------------------------------------------------------ topics: the ledger, fresh topics, spin-off sources, held posts
+// # every post the agent finished (packaged), held back (failed review after 3 fix rounds) or dropped — so no topic repeats
+export type LedgerEntry = { id: string; title: string; mode: 'spin-off' | 'fresh'; status: 'packaged' | 'held' | 'rejected'; at: string; note?: string; folder?: string; job?: string }
+const ledgerFile = () => join(POSTS_TMP, 'ledger.json')
+export const loadLedger = (): LedgerEntry[] => existsSync(ledgerFile()) ? JSON.parse(readFileSync(ledgerFile(), 'utf8')) as LedgerEntry[] : []
+// # one line per post id: a newer status replaces the older one
+export const addLedger = (e: LedgerEntry) => {
+  const all = loadLedger().filter((x) => x.id !== e.id)
+  mkdirSync(POSTS_TMP, { recursive: true })
+  writeFileSync(ledgerFile(), JSON.stringify([...all, e], null, 1))
+}
+
+// # 'Why Your Uber Costs More!' → 'why-your-uber-costs-more'
+export const slugOf = (title: string) => title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')
+
+// # is this topic (by title or slug) already a post or in the ledger?
+export const alreadyPosted = (title: string) => {
+  const slug = slugOf(title)
+  return [...POSTS.map((p) => ({ id: p.id, title: p.title })), ...loadLedger()].some((x) => x.id === slug || slugOf(x.title) === slug)
+}
+
+// # the code tree (art/diorama), read to find which art folder draws a video — always the real repo, never a data folder
+const CODE_ART = join(import.meta.dirname, '..', 'art', 'diorama')
+const artFolderOf = (piece: string): string | null => {
+  for (const d of readdirSync(CODE_ART).filter((x) => x.startsWith('story'))) {
+    for (const f of readdirSync(join(CODE_ART, d)).filter((x) => x.endsWith('.tsx'))) {
+      if (readFileSync(join(CODE_ART, d, f), 'utf8').includes(`makePiece('${piece}'`)) return d
+    }
+  }
+  return null
+}
+
+// # story Shorts that can become a post: finished (facts, script, final.mp4), drawn in a 9:16 story art folder, not used yet; newest per topic
+export const spinOffSources = (): { job: string; art: string; title: string }[] => {
+  const used = new Set([...POSTS.map((p) => p.job), ...loadLedger().map((e) => e.job)].filter(Boolean))
+  const byTopic = new Map<string, { job: string; art: string; title: string }>()
+  for (const job of readdirSync(JOBS_DIR).sort()) {
+    const d = join(JOBS_DIR, job)
+    if (used.has(job) || !['job.json', 'facts.json', 'script.json', 'final.mp4', 'plan.json'].every((f) => existsSync(join(d, f)))) continue
+    const meta = JSON.parse(readFileSync(join(d, 'job.json'), 'utf8')) as { topic?: string; story?: boolean }
+    if (!meta.story) continue
+    const plan = JSON.parse(readFileSync(join(d, 'plan.json'), 'utf8')) as { shots?: { piece?: string }[] }
+    const piece = plan.shots?.find((s) => s.piece)?.piece
+    const art = piece ? artFolderOf(piece) : null
+    if (!art) continue
+    const title = meta.topic ?? job
+    byTopic.set(title.toLowerCase(), { job, art, title })   // # sorted by folder name (date first), so the newest wins
+  }
+  return [...byTopic.values()]
+}
+
+// # a post that still fails review after 3 fix rounds: its slides go to output/posts/_held/<id>/ with a note, never to the upload folders
+export const holdPost = (id: string, note: string): string => {
+  const dir = join(OUT_POSTS, '_held', id)
+  mkdirSync(dir, { recursive: true })
+  const render = join(POSTS_TMP, id, 'render')
+  if (existsSync(render)) cpSync(render, join(dir, 'render'), { recursive: true })
+  writeFileSync(join(dir, 'NOTE.txt'), `${note}\n`)
+  const p = POSTS.find((x) => x.id === id)
+  addLedger({ id, title: p?.title ?? id, mode: p?.job ? 'spin-off' : 'fresh', status: 'held', at: new Date().toISOString(), note, folder: dir, job: p?.job ?? undefined })
   return dir
 }
