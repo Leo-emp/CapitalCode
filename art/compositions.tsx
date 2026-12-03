@@ -11,6 +11,8 @@ import { CoverStill } from './covers/CoverStill'
 import { Banner, BANNER } from './banner/Banner'
 import { BannerPick } from './banner/variants'
 import { getCover } from './covers/index'
+import { PostStill } from './posts/PostStill'
+import { POST_SIZE, type Ratio } from './posts/registry'
 import { SIZE as COVER_SIZE } from './covers/kit'
 import { FPS, H, W } from './tokens'
 import { Episode, type EpisodeProps, type EpisodeTimeline } from './episode/Episode'
@@ -48,6 +50,10 @@ export const ArtCompositions: React.FC = () => (
         const s = COVER_SIZE[getCover(props.id).canvas]
         return { width: s.w, height: s.h }
       }} />
+    {/* # a carousel slide (art/posts): Instagram + Facebook 1080×1350 or TikTok 1080×1920, by ratio */}
+    <Composition id="Post" component={PostStill as React.FC<{ id: string; slide: number; ratio: Ratio }>} durationInFrames={1} fps={FPS} width={1080} height={1350}
+      defaultProps={{ id: 'uber-rain', slide: 1, ratio: '45' as Ratio }}
+      calculateMetadata={({ props }) => ({ width: 1080, height: POST_SIZE[props.ratio].h })} />
     {/* # YouTube channel banner 2560×1440 (guides: show the desktop strip + phone safe box) */}
     <Composition id="Banner" component={Banner as React.FC<{ guides?: boolean }>} durationInFrames={1} fps={FPS} width={BANNER.w} height={BANNER.h} defaultProps={{ guides: false }} />
     <Composition id="BannerPick" component={BannerPick as React.FC<{ variant: string; guides?: boolean }>} durationInFrames={1} fps={FPS} width={BANNER.w} height={BANNER.h} defaultProps={{ variant: 'bold', guides: false }} />
