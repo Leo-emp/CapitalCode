@@ -3,12 +3,13 @@
 //   post check <id>           run the post gate (words, numbers vs facts, crops, captions + tags, art imports)
 //   post preview <id>         gate, then slide 1 in both ratios → temp/posts/<id>/preview/
 //   post render <id>          gate, then every slide in both ratios + a contact sheet
+//   post package <id>         gate, then the upload folder output/posts/<date>_<id>/ (slides, captions + tags, sources, README)
 import { copyFileSync, existsSync, mkdirSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { register } from '../cli'
 import { checkPost } from '../gates/post'
 import { OUT_POSTS, POSTS_TMP } from '../paths'
-import { factsFor, importsOf, makeSheet, renderPost, slidePath } from '../posts'
+import { factsFor, importsOf, makeSheet, packagePost, renderPost, slidePath } from '../posts'
 import { refuse, result } from '../result'
 import { getPost, POSTS } from '../../art/posts/index'
 import type { Post } from '../../art/posts/registry'
@@ -29,7 +30,7 @@ const find = (id: string | undefined) => {
 
 export const isPackaged = (id: string) => existsSync(OUT_POSTS) && readdirSync(OUT_POSTS).some((d) => d.endsWith(`_${id}`))
 
-register('post', 'post list | check <id> | preview <id> | render <id>  — carousel posts (art/posts) for IG/FB 4:5 + TikTok 9:16', async (a) => {
+register('post', 'post list | check <id> | preview <id> | render <id> | package <id>  — carousel posts (art/posts) for IG/FB 4:5 + TikTok 9:16', async (a) => {
   const [sub, id] = a
   if (sub === 'list') {
     const posts = POSTS.map((p) => ({ id: p.id, title: p.title, mode: p.job ? 'spin-off' : 'fresh', rendered: existsSync(slidePath(p.id, '45', 1)), packaged: isPackaged(p.id) }))
@@ -57,5 +58,12 @@ register('post', 'post list | check <id> | preview <id> | render <id>  — carou
     const sheet = makeSheet(post)
     return result({ ok: true, id: post.id, files, sheet })
   }
-  refuse('use: post list | check <id> | preview <id> | render <id>')
+  if (sub === 'package') {
+    const post = find(id)
+    gatePost(post)
+    let dir = ''
+    try { dir = packagePost(post) } catch (e) { refuse((e as Error).message) }
+    return result({ ok: true, id: post.id, dir })
+  }
+  refuse('use: post list | check <id> | preview <id> | render <id> | package <id>')
 })

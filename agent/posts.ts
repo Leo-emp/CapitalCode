@@ -4,10 +4,11 @@
 // scenes import (the fresh-art rule), and rendering every slide
 // in both ratios with ONE browser (laptop memory, 2026-11-19).
 // ============================================================
-import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync } from 'node:fs'
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs'
 import { dirname, join, relative, resolve } from 'node:path'
 import { ff } from './audio'
-import { JOBS_DIR, POSTS_TMP, ROOT } from './paths'
+import { sourcesTxt } from './package'
+import { JOBS_DIR, OUT_POSTS, POSTS_TMP, ROOT } from './paths'
 import { renderStills } from './render'
 import type { FactsDoc } from './schema'
 import type { Post, Ratio } from '../art/posts/registry'
@@ -60,4 +61,49 @@ export const makeSheet = (post: Post): string => {
   ff([...files.flatMap((f) => ['-i', f]), '-filter_complex',
     `${files.map((_, i) => `[${i}:v]scale=540:-2[v${i}]`).join(';')};${files.map((_, i) => `[v${i}]`).join('')}hstack=inputs=${files.length}`, out], 'post sheet')
   return out
+}
+
+// ------------------------------------------------------------ the upload folder (cc post package)
+// # the text pasted into the app: caption, a blank line, the hashtags
+export const captionText = (post: Post, where: 'ig' | 'tiktok'): string =>
+  `${where === 'ig' ? post.caption.ig : post.caption.tiktok}\n\n${(where === 'ig' ? post.caption.tags : post.caption.tiktokTags).join(' ')}`
+
+// # README.txt: which folder goes to which app, in slide order
+export const readmeText = (post: Post): string => {
+  const n = post.slides.length
+  return [
+    `${post.title}`,
+    `${n} slides · ${post.job ? `spin-off of ${post.job}` : 'fresh topic'}`,
+    '',
+    'Instagram + Facebook: post ig-fb/ (01.png first) as one carousel, 4:5. Paste caption_ig_fb.txt.',
+    'TikTok: post tiktok/ (01.png first) as a photo post, 9:16. Paste caption_tiktok.txt.',
+    '',
+    'Slides:',
+    ...post.slides.map((s, i) => `  ${String(i + 1).padStart(2, '0')}  ${s.kicker} — ${s.head.join(' ')}`),
+    '',
+    'sources.txt lists where every checked number comes from. sheet.png shows all slides side by side.',
+    '',
+  ].join('\n')
+}
+
+const day = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+
+// # output/posts/<YYYY-MM-DD>_<id>/ — everything the owner needs to post, nothing else; refuses if any slide is not rendered
+export const packagePost = (post: Post, date = new Date()): string => {
+  const ratios: [Ratio, string][] = [['45', 'ig-fb'], ['916', 'tiktok']]
+  for (const [r] of ratios) post.slides.forEach((_, i) => {
+    if (!existsSync(slidePath(post.id, r, i + 1))) throw new Error(`slide ${i + 1} (${r}) is not rendered — run cc post render ${post.id}`)
+  })
+  const dir = join(OUT_POSTS, `${day(date)}_${post.id}`)
+  for (const [r, folder] of ratios) {
+    mkdirSync(join(dir, folder), { recursive: true })
+    post.slides.forEach((_, i) => copyFileSync(slidePath(post.id, r, i + 1), join(dir, folder, `${String(i + 1).padStart(2, '0')}.png`)))
+  }
+  writeFileSync(join(dir, 'caption_ig_fb.txt'), captionText(post, 'ig'))
+  writeFileSync(join(dir, 'caption_tiktok.txt'), captionText(post, 'tiktok'))
+  const facts = factsFor(post)
+  writeFileSync(join(dir, 'sources.txt'), facts.facts.length ? sourcesTxt(facts) : 'Sources\n- none: every number on these slides is an example\n')
+  copyFileSync(existsSync(sheetPath(post.id)) ? sheetPath(post.id) : makeSheet(post), join(dir, 'sheet.png'))
+  writeFileSync(join(dir, 'README.txt'), readmeText(post))
+  return dir
 }
