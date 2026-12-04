@@ -143,7 +143,43 @@ const SceneTrust: React.FC = () => (
   </g>
 )
 
-// ------------------------------------------------------------ 5 · twist: at home you own a plain Class A share — the price is up, the votes are elsewhere
+// ------------------------------------------------------------ 5 · why: the trust keeps safety heavier than quick profit — the investor can't tip it
+const Balance: React.FC<{ x: number; y: number }> = ({ x, y }) => {
+  // # beam tilted: the profit pan (left) rides up, the safety pan (right) sits down
+  const L = { x: x - 230, y: y - 40 }, R = { x: x + 230, y: y + 40 }
+  const pan = (c: { x: number; y: number }) => <g><path d={`M${c.x} ${c.y} L${c.x - 110} ${c.y + 170} M${c.x} ${c.y} L${c.x + 110} ${c.y + 170}`} stroke="#8A6A3A" strokeWidth={4} />
+    <path d={`M${c.x - 130} ${c.y + 170} Q${c.x} ${c.y + 240} ${c.x + 130} ${c.y + 170} Z`} fill={GOLD[1]} stroke={INK} strokeWidth={5} /></g>
+  return (
+    <g>
+      <ellipse cx={x} cy={y + 520} rx={170} ry={34} fill="#000000" opacity={0.18} />
+      <path d={`M${x - 120} ${y + 520} L${x + 120} ${y + 520} L${x + 70} ${y + 470} L${x - 70} ${y + 470} Z`} fill="#6A4A2E" stroke={INK} strokeWidth={5} />
+      <rect x={x - 16} y={y - 20} width={32} height={500} fill="#8A6A3A" stroke={INK} strokeWidth={5} />
+      <path d={`M${L.x} ${L.y} L${R.x} ${R.y}`} stroke={INK} strokeWidth={22} strokeLinecap="round" /><path d={`M${L.x} ${L.y} L${R.x} ${R.y}`} stroke={GOLD[0]} strokeWidth={12} strokeLinecap="round" />
+      <circle cx={x} cy={y} r={26} fill={GOLD[0]} stroke={INK} strokeWidth={5} />
+      {pan(L)}{pan(R)}
+      {/* # profit pan: a small pile of coins */}
+      {[[-50, 0], [0, -6], [50, 0], [-25, -40], [25, -44]].map(([dx, dy], k) => <Coin key={k} x={L.x + dx} y={L.y + 150 + dy} s={0.62} />)}
+      {/* # safety pan: a shield with the trust's silver T share leaning on it */}
+      <g transform={`translate(${R.x - 30} ${R.y + 70})`}><path d="M0 -110 L80 -80 Q80 20 0 70 Q-80 20 -80 -80 Z" fill="#4A8ACB" stroke={INK} strokeWidth={6} /><path d="M-30 -20 L-6 6 L34 -40" stroke="#FFFFFF" strokeWidth={12} fill="none" strokeLinecap="round" /></g>
+      <Cert x={R.x + 72} y={R.y + 110} s={0.3} r={10} kind="T" glow={0.7} />
+      <Pill x={L.x} y={L.y + 290} t="QUICK PROFIT" c="#C8A040" ink={INK} />
+      <Pill x={R.x} y={R.y + 290} t="AI SAFETY" c="#3A6AB8" />
+    </g>
+  )
+}
+const SceneWhy: React.FC = () => (
+  <g>
+    <Room id="a7" wall={['#EEE4F4', '#DCCDE8']} />
+    <Floor y={1270} a="#C8B0A0" b="#B49C8A" />
+    <LightPool id="a7-l" x={540} y={1300} rx={420} ry={240} color="#FFF0C8" o={0.4} />
+    <Balance x={540} y={1180} />
+    <Cast who="investor" pose={pose('armsCrossed', 'angry')} at={P(95, FEET, 1.0)} f={F} />
+    <Cast who="nwB" pose={pose('stop', 'smiling')} at={P(985, FEET, 1.0)} f={F} />
+    <Grade id="a7-g" tint="#EEE4F4" tintO={0.05} vig={0.4} />
+  </g>
+)
+
+// ------------------------------------------------------------ 6 · twist: at home you own a plain Class A share — the price is up, the votes are elsewhere
 const SceneHome: React.FC = () => (
   <g>
     <Sky id="a5" top="#FFE0C2" bottom="#FFD0A8" />
@@ -166,7 +202,7 @@ const SceneHome: React.FC = () => (
   </g>
 )
 
-// ------------------------------------------------------------ 6 · takeaway: before you buy, you read who holds the votes
+// ------------------------------------------------------------ 7 · takeaway: before you buy, you read who holds the votes
 const Filing: React.FC<{ at: { x: number; y: number } }> = ({ at }) => (
   <g transform={`translate(${at.x + 60} ${at.y + 70}) rotate(-4) scale(0.72)`}>
     <rect x={-180} y={-170} width={360} height={340} rx={8} fill="#FFFFFF" stroke={INK} strokeWidth={5} />
@@ -206,17 +242,18 @@ export const ANTHROPIC_SHARES = makePost({
   // # the video's palette: gold kicker (the F share), terracotta hot line, warm ink, terracotta save pill
   palette: { kicker: GOLD[1], hot: '#F6B48E', ink: INK, save: TERRA },
   slides: [
-    { scene: ScenePlaza, crop45: 570, kicker: 'THE BIGGEST STOCK DEBUT EVER', head: ['$81.3 BILLION IN.', '2 SHARES NOT SOLD.'], hot: 1, facts: ['f_raise', 'f_classf', 'f_classt'], examples: ['2'] },
-    { scene: SceneVote, crop45: 570, kicker: 'HOW SHARES USUALLY WORK', head: ['A SHARE IS MONEY', 'AND A VOTE.'], hot: 1, note: 'Votes pick the board. The board can fire the boss.' },
-    { scene: SceneFounders, crop45: 570, kicker: 'SPECIAL SHARE 1: THE 7 FOUNDERS', head: ['NO PROFITS.', '50.1% OF VOTES.'], hot: 1, note: 'One gold share, held by the founders together.', facts: ['f_seven', 'f_vote', 'f_classf'], examples: ['1'] },
-    { scene: SceneTrust, crop45: 570, kicker: 'SPECIAL SHARE 2: A TRUST', head: ['NO STAKE IN IT.', 'PICKS MOST SEATS.'], hot: 1, note: 'Its people have no money in the company. It picks most of the board.', facts: ['f_classt'], examples: ['2'] },
-    { scene: SceneHome, crop45: 570, kicker: 'THE TWIST', head: ['THE PUBLIC GOT 7%.', 'NOT THE VOTES.'], hot: 1, note: 'They paid $83 a share. The first trade hit $111.50.', facts: ['f_float', 'f_price', 'f_open'] },
-    { scene: SceneCheck, crop45: 570, kicker: 'BEFORE YOU BUY A STOCK', head: ['SHARES BUY MONEY.', 'NOT ALWAYS A SAY.'], hot: 1, note: 'Check the share classes: who holds the votes?' },
+    { scene: ScenePlaza, crop45: 570, kicker: 'THE BIGGEST STOCK DEBUT EVER', head: ['YOU CAN BUY IT.', "YOU CAN'T STEER IT."], hot: 1, note: '$81.3 billion raised in one deal.', facts: ['f_raise'] },
+    { scene: SceneVote, crop45: 570, kicker: 'NORMALLY', head: ['MORE SHARES,', 'MORE VOTES.'], hot: 1, note: 'Votes pick the board. It picks the boss.' },
+    { scene: SceneFounders, crop45: 570, kicker: 'BUT THE 7 FOUNDERS KEPT 1 SHARE', head: ['1 SHARE.', 'HALF THE VOTES.'], hot: 1, note: 'It earns no profit. It holds 50.1% of all votes.', facts: ['f_seven', 'f_vote', 'f_classf'], examples: ['1'] },
+    { scene: SceneTrust, crop45: 570, kicker: 'AND A 2ND SPECIAL SHARE', head: ['IT PICKS', 'MOST OF THE BOARD.'], hot: 1, note: 'A trust holds it. It owns none of the company.', facts: ['f_classt'], examples: ['2'] },
+    { scene: SceneWhy, crop45: 570, kicker: 'WHY DO THIS?', head: ["SO MONEY CAN'T", 'OUTVOTE SAFETY.'], hot: 1, note: 'Anthropic: safety before quick profit.', facts: ['f_mission'] },
+    { scene: SceneHome, crop45: 570, kicker: 'SO WHAT DID YOU BUY?', head: ['YOU GET PROFITS.', 'THEY GET VOTES.'], hot: 1, note: '$83 at the debut. $111.50 on the first trade.', facts: ['f_price', 'f_open'] },
+    { scene: SceneCheck, crop45: 570, kicker: 'BEFORE YOU BUY ANY STOCK', head: ['CHECK WHO', 'HOLDS THE VOTES.'], hot: 1, note: 'Search the name + "voting control".' },
   ],
   save: 'Save before you buy a stock',
   caption: {
-    ig: 'Millions bought into the biggest stock debut ever, but the two shares that steer Anthropic were never for sale. One gives the founders the votes, the other lets a trust pick the board.',
-    tiktok: 'The two shares that run Anthropic were never for sale.',
+    ig: 'Buying Anthropic stock gets you a share of the profits, but the founders and a safety trust kept the votes that pick the board. Check who holds the votes before you buy any stock.',
+    tiktok: 'You can own Anthropic stock and still have no say in how it is run.',
     tags: ['#money', '#personalfinance', '#investing', '#stocks', '#anthropic', '#ipo', '#ai', '#business'],
     tiktokTags: ['#moneytok', '#investing', '#anthropic', '#ipo'],
   },
