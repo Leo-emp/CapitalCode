@@ -132,3 +132,8 @@ test('the Uber post passes', () => {
   // # the Uber post cites no facts (all its numbers are marked examples)
   expect(checkPost(getPost('uber-rain'), { facts: NO_FACTS, importsFrom: ['art/rig/pose', 'art/diorama/story/kit', 'art/diorama/storyuber/props', 'art/posts/registry'] })).toEqual([])
 })
+
+test('a cited number matches its fact by value, so $0.30 matches 0.3 and $2.25 matches 2.25', () => {
+  const facts: FactsDoc = { facts: [{ id: 'f_p', value: 0.3, asOf: '2020', source: 's', url: 'u' }, { id: 'f_s', value: 2.25, asOf: '2020', source: 's', url: 'u' }] }
+  expect(checkPost(post({}, set(1, { note: 'Potatoes: $0.30. Steak: $2.25.', facts: ['f_p', 'f_s'] })), { facts })).toEqual([])
+})

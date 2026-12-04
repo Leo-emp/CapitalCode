@@ -32,6 +32,8 @@ const SHARED = ['art/diorama/story/', 'art/rig/', 'art/logo/', 'art/kit', 'art/p
 // # every number token: $14, $1,825, $1.50, 22%, 3×, 2012, 12
 export const numbersIn = (text: string): string[] => text.match(/\$?\d{1,3}(?:,\d{3})+(?:\.\d+)?[%×]?|\$?\d+(?:\.\d+)?[%×]?/g) ?? []
 const bare = (t: string) => t.replace(/[$,%×]/g, '')
+// # equal as numbers when both are numbers ($0.30 = 0.3), else as text
+const same = (a: string, b: string) => { const x = Number(bare(a)), y = Number(bare(b)); return bare(a) === bare(b) || (Number.isFinite(x) && Number.isFinite(y) && x === y) }
 
 // # does one headline line fit the width? Bebas Neue ≈ 0.40 em per letter/digit, 0.22 em per space or mark
 export const headFits = (line: string, size: number, width = TEXT_W): boolean => {
@@ -56,7 +58,7 @@ export const checkPost = (post: Post, ctx: { facts: FactsDoc; importsFrom?: stri
 
   // # a number passes when it's one of this slide's cited facts, or marked as an example on purpose
   const numberOk = (tok: string, facts: string[], examples: string[]) =>
-    examples.some((e) => bare(e) === bare(tok)) || facts.some((id) => { const f = factById.get(id); return f != null && bare(String(f.value)) === bare(tok) })
+    examples.some((e) => same(e, tok)) || facts.some((id) => { const f = factById.get(id); return f != null && same(String(f.value), tok) })
 
   // # slides
   const n = post.slides.length
