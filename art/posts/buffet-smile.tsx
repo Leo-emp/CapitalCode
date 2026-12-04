@@ -14,7 +14,7 @@ import { getPose } from '../rig/pose'
 import { act, Cast, Grade, handOf, LightPool, Plate, Steam, type At, type FoodKind } from '../diorama/story/kit'
 import { LineSet, Wall, Wainscot, Tiles, Pendant, Palm, Money } from '../diorama/storybuffet/storybuffet'
 import { Food } from '../diorama/storybuffet/bfood'
-import { LuxSteak, LuxShrimp } from '../diorama/storybuffet/luxfood'
+import { LuxSteak, LuxLobster } from '../diorama/storybuffet/luxfood'
 import { makePost } from './registry'
 
 const P = (x: number, y: number, s = 1.0): At => ({ x, y, scale: s })
@@ -160,7 +160,7 @@ const SceneRoom: React.FC = () => (
     <Grade id="b5-g" tint="#FFE2A8" tintO={0.06} vig={0.4} />
   </g>
 )
-// # 6 · takeaway: you start at the far end — the steak and shrimp station, your plate gets the good stuff first
+// # 6 · takeaway: you start at the far end — the steak and lobster station, your plate gets the good stuff first
 const SceneEnd: React.FC = () => (
   <g>
     <Wall id="b6" top="#FFC94D" bottom="#FFE7A6" />
@@ -171,10 +171,12 @@ const SceneEnd: React.FC = () => (
     <rect x={0} y={1304} width={1080} height={300} fill={TEALC} />
     {Array.from({ length: 7 }, (_, k) => <rect key={k} x={20 + k * 160} y={1330} width={130} height={240} rx={10} fill="#000" opacity={0.1} />)}
     <LuxSteak id="b6-st" x={230} y={1240} s={0.85} />
-    <LuxShrimp id="b6-sh" x={830} y={1240} s={0.85} />
+    <LuxLobster id="b6-lb" x={850} y={1235} s={0.55} />
     <LightPool id="b6-l" x={540} y={1300} rx={520} ry={300} color="#FFE6B0" o={0.25} />
     <Cast who="hero" pose={pose('offer', 'smiling')} at={P(470, FEET, 1.25)} f={F} />
-    <HeldPlate p="offer" at={P(470, FEET, 1.25)} items={['steak', 'shrimp', 'steak']} />
+    <HeldPlate p="offer" at={P(470, FEET, 1.25)} items={['steak']} />
+    {/* # a small lobster beside the steak on your plate */}
+    <LuxLobster id="b6-pl" x={handOf(getPose('offer'), P(470, FEET, 1.25)).x + 50} y={handOf(getPose('offer'), P(470, FEET, 1.25)).y - 22} s={0.13} />
     <Grade id="b6-g" tint="#FFE2A8" tintO={0.06} vig={0.38} />
   </g>
 )
@@ -187,12 +189,12 @@ export const BUFFET_SMILE = makePost({
   // # the video's sunny buffet: sun-yellow kicker, warm gold hot line, dark brown ink, the counter's teal save pill
   palette: { kicker: SUN, hot: '#FFD27A', ink: INK, save: TEALC, note: '#8FE8D0' },
   slides: [
-    { scene: SceneHook, crop45: 570, kicker: 'YOU PAID $20 TO EAT IT ALL', head: ['YOU PLAN TO WIN.', 'HE JUST SMILES.'], hot: 1, examples: ['$20'] },
-    { scene: SceneLine, crop45: 570, kicker: 'TRICK 1: THE LINE', head: ['CHEAP FOOD FIRST.', 'STEAK LAST.'], hot: 1, note: 'Potatoes cost them $0.30 a scoop. Steak: $2.25.', facts: ['f_potato', 'f_steak'], examples: ['1'] },
+    { scene: SceneHook, crop45: 570, kicker: 'YOU PAID $20 TO EAT IT ALL', head: ['YOU PLAN TO WIN.', 'THE OWNER SMILES.'], hot: 1, examples: ['$20'] },
+    { scene: SceneLine, crop45: 570, kicker: 'TRICK 1: THE LAYOUT TRICK', head: ['CHEAP FOOD FIRST.', 'STEAK AT THE END.'], hot: 1, note: 'Potatoes cost them $0.30 a scoop. Steak: $2.25.', facts: ['f_potato', 'f_steak'], examples: ['1'] },
     { scene: SceneSoda, crop45: 570, kicker: 'TRICK 2: THE DRINK', head: ['YOU PAY $2.', 'IT COST $0.12.'], hot: 1, note: 'More than 16 times what it cost them.', facts: ['f_sodaprice', 'f_soda'], examples: ['2', '16'] },
-    { scene: SceneKitchen, crop45: 570, kicker: 'TRICK 3: YOU SERVE YOURSELF', head: ['1 COOK MAKES FOOD', 'FOR 200 AN HOUR.'], hot: 1, note: 'A normal restaurant cook serves about 25.', facts: ['f_cook200', 'f_cook25'], examples: ['1', '3'] },
-    { scene: SceneRoom, crop45: 570, kicker: 'THE TWIST', head: ['ONLY 1 IN 20', 'EATS AT A LOSS.'], hot: 1, note: 'The other 19 already paid for your plates.', facts: ['f_1in20'], examples: ['1', '19'] },
-    { scene: SceneEnd, crop45: 570, kicker: 'NEXT TIME YOU PAY $20', head: ['START AT THE', 'END OF THE LINE.'], hot: 1, note: 'Steak and shrimp first, water to drink.', examples: ['$20'] },
+    { scene: SceneKitchen, crop45: 570, kicker: 'TRICK 3: THE KITCHEN', head: ['NO WAITERS.', 'SERVE YOURSELF.'], hot: 1, note: '1 cook feeds 200 an hour. A normal one: about 25.', facts: ['f_cook200', 'f_cook25'], examples: ['1', '3'] },
+    { scene: SceneRoom, crop45: 570, kicker: 'THE TWIST', head: ['1 IN 20 EATS MORE', 'THAN THEY PAY.'], hot: 1, note: 'The other 19 already pay for their plates.', facts: ['f_1in20'], examples: ['1', '19'] },
+    { scene: SceneEnd, crop45: 570, kicker: 'NEXT TIME YOU PAY $20', head: ['FIND THE STEAK', 'AND LOBSTER FIRST.'], hot: 1, note: "That's how you get your money's worth.", examples: ['$20'] },
   ],
   save: 'Save for your next buffet',
   caption: {
