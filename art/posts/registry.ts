@@ -28,7 +28,8 @@ export type PostSlide = {
 }
 
 // # the post's own colours (a spin-off uses its video's palette)
-export type Palette = { kicker: string; hot: string; ink: string; save: string }
+// # note: the one-line note colour, picked to complement the post's set (owner 2026-12-04); falls back to kicker
+export type Palette = { kicker: string; hot: string; ink: string; save: string; note?: string }
 
 export type Post = {
   id: string             // # slug, e.g. 'uber-rain'

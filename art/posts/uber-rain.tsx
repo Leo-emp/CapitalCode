@@ -110,7 +110,7 @@ export const UBER_RAIN = makePost({
   job: '20261203-1740_why-your-uber-costs-more-when-it-rains',
   art: 'storyuber',
   // # the video's own plum-neon night: amber kicker, warm gold hot line, plum ink, teal save pill
-  palette: { kicker: '#FFB547', hot: '#FFD08A', ink: '#241A2E', save: '#14B8A6' },
+  palette: { kicker: '#FFB547', hot: '#FFD08A', ink: '#241A2E', save: '#14B8A6', note: '#7FE9DE' },
   slides: [
     { scene: SceneHook, crop45: 470, kicker: 'FRIDAY NIGHT. IT STARTS RAINING.', head: ['SAME RIDE.', 'DOUBLE THE PRICE.'], hot: 1, examples: ['$14', '$31'] },
     { scene: SceneGap, crop45: 570, kicker: 'RAIN = EVERYONE WANTS A RIDE', head: ['12 PEOPLE.', '3 DRIVERS.'], hot: 1, examples: ['12', '3'] },

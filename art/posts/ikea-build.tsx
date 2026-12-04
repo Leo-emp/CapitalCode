@@ -136,12 +136,12 @@ export const IKEA_BUILD = makePost({
   job: '20261202-0545_why-ikea-makes-you-build-it-yourself',
   art: 'storyikea',
   // # the video's own warm flat world: mustard kicker, pale gold hot line, plum-brown ink, IKEA-video teal save pill
-  palette: { kicker: MUST, hot: '#FFD98A', ink: INK, save: TEAL },
+  palette: { kicker: MUST, hot: '#FFD98A', ink: INK, save: TEAL, note: '#A8D4FF' },
   slides: [
     { scene: SceneFloor, crop45: 470, kicker: 'A WHOLE SATURDAY ON THE FLOOR', head: ['FEELS LIKE SAVING.', 'IT\'S IKEA\'S JOB.'], hot: 1 },
     { scene: SceneLegs, crop45: 470, kicker: 'IT STARTED WITH ONE QUESTION', head: ['WHY NOT TAKE', 'THE LEGS OFF?'], hot: 1, note: 'A built table is mostly empty air. Apart, it lies flat.' },
     { scene: SceneTrucks, crop45: 470, kicker: 'FLAT BOXES STACK TIGHT', head: ['MORE PER TRUCK.', 'LOWER PRICES.'], hot: 1, note: 'And you drive it home, so IKEA skips delivery too.' },
-    { scene: SceneBuild, crop45: 470, kicker: 'THEN THE BUILD IS YOURS', head: ['A FACTORY JOB,', 'PAID IN SATURDAYS.'], hot: 1, note: 'If IKEA paid a worker, that time would be on the price tag.' },
+    { scene: SceneBuild, crop45: 470, kicker: 'THEN THE BUILD IS YOURS', head: ['A FACTORY JOB,', 'PAID IN SATURDAYS.'], hot: 1, note: 'If IKEA paid a worker, you would pay for that time.' },
     { scene: SceneTest, crop45: 470, kicker: 'THE TWIST · A 2012 STUDY', head: ['BUILDERS BID 63%', 'MORE. SAME BOX.'], hot: 0, note: 'Ready-made: $0.48. Built yourself: $0.78.', facts: ['f_study', 'f_63', 'f_48', 'f_78'] },
     { scene: SceneDone, crop45: 470, kicker: 'NEXT TIME YOU SEE A FLAT BOX', head: ['YOUR SATURDAY', 'HAS A PRICE TOO.'], hot: 1, note: 'Add your hours before you call it cheaper.' },
   ],

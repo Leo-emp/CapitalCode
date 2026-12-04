@@ -185,7 +185,7 @@ export const BUFFET_SMILE = makePost({
   job: '20261119-0335_why-the-buffet-manager-smiles-when-you-walk-in',
   art: 'storybuffet',
   // # the video's sunny buffet: sun-yellow kicker, warm gold hot line, dark brown ink, the counter's teal save pill
-  palette: { kicker: SUN, hot: '#FFD27A', ink: INK, save: TEALC },
+  palette: { kicker: SUN, hot: '#FFD27A', ink: INK, save: TEALC, note: '#8FE8D0' },
   slides: [
     { scene: SceneHook, crop45: 570, kicker: 'YOU PAID $20 TO EAT IT ALL', head: ['YOU PLAN TO WIN.', 'HE JUST SMILES.'], hot: 1, examples: ['$20'] },
     { scene: SceneLine, crop45: 570, kicker: 'TRICK 1: THE LINE', head: ['CHEAP FOOD FIRST.', 'STEAK LAST.'], hot: 1, note: 'Potatoes cost them $0.30 a scoop. Steak: $2.25.', facts: ['f_potato', 'f_steak'], examples: ['1'] },

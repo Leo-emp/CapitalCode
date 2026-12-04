@@ -24,6 +24,7 @@ export const FRAME = {
 
 export const PostFrame: React.FC<{ post: Post; slide: PostSlide; n: number; total: number; ratio: Ratio }> = ({ post, slide, n, total, ratio }) => {
   const { ink, kicker, hot, save } = post.palette
+  const noteC = post.palette.note ?? kicker
   const H = POST_SIZE[ratio].h
   const tall = ratio === '916'
   const { top, bottom, head } = FRAME[ratio]
@@ -43,15 +44,15 @@ export const PostFrame: React.FC<{ post: Post; slide: PostSlide; n: number; tota
         <Scene />
       </svg>
       {/* # a soft dark wash behind the headline so it reads over any set */}
-      <div style={{ position: 'absolute', left: 0, right: 0, top: 0, height: top + 420, background: `linear-gradient(${ink}F0, ${ink}B3 55%, ${ink}00)` }} />
+      <div style={{ position: 'absolute', left: 0, right: 0, top: 0, height: top + (slide.note ? 560 : 420), background: `linear-gradient(${ink}F0, ${ink}C0 65%, ${ink}00)` }} />
       <div style={{ position: 'absolute', left: 64, right: 64, top }}>
         <div style={{ ...inter(32), color: kicker, letterSpacing: 3 }}>{slide.kicker}</div>
         {slide.head.map((l, k) => (
           <div key={k} style={{ ...bebas(head), color: k === slide.hot ? hot : '#FFFFFF', marginTop: k ? 0 : 14, textShadow: `0 6px 0 ${ink}` }}>{l}</div>
         ))}
-        {/* # the note: the post's kicker colour + the headline's dark shadow — pale text blended into light sets;
+        {/* # the note: its own complementary colour (palette.note) + the headlines' plain drop shadow, on a deeper wash — pale text blended into light sets;
             owner 2026-12-04: change the text colour only, no box behind it */}
-        {slide.note && <div style={{ ...inter(36, 800), color: kicker, marginTop: 18, maxWidth: 900, textShadow: `-2px -2px 0 ${ink}, 2px -2px 0 ${ink}, -2px 2px 0 ${ink}, 2px 2px 0 ${ink}, 0 4px 0 ${ink}` }}>{slide.note}</div>}
+        {slide.note && <div style={{ ...inter(36, 700), color: noteC, marginTop: 18, maxWidth: 900, textShadow: `0 3px 0 ${ink}` }}>{slide.note}</div>}
         {pillInText && <div data-pill="text" style={{ ...pillStyle, display: 'inline-block', marginTop: 28 }}>{pill}</div>}
       </div>
       {/* # footer wash, logo + wordmark (top-left on TikTok, like the Shorts) */}
