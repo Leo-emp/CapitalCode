@@ -60,9 +60,8 @@ test('post new starts a fresh topic: post.json, facts.json, empty art folder', a
 
 test('spinOffSources finds story Shorts and skips used ones', () => {
   const src = spinOffSources()
-  expect(src.some((s) => /ikea|buffet/.test(s.job))).toBe(true)
-  // # the Uber Short is used by the uber-rain post
-  expect(src.some((s) => s.job.includes('uber'))).toBe(false)
+  // # Shorts that already have a post (uber-rain, ikea-build, buffet-smile) are skipped
+  for (const k of ['uber', 'ikea', 'buffet']) expect(src.some((s) => s.job.includes(k))).toBe(false)
   // # every source has a story art folder
   for (const s of src) expect(s.art).toMatch(/^story/)
   // # one per topic, no repeats
