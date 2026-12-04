@@ -1,7 +1,7 @@
 # CapitalCode Posts (carousels) — the posts agent
 
 Triggers: "/capitalcode post", "/capitalcode post N", "/capitalcode post <job|topic>".
-Carousels only (owner 2026-12-04: "I wont do single image anymore. only carousel."), 5–7 slides, for
+Carousels only (owner 2026-12-04: "I wont do single image anymore. only carousel."), 5–8 slides, for
 **Instagram + Facebook (4:5, 1080×1350, one shared file)** and **TikTok (9:16, 1080×1920, laid out again, not stretched)**.
 Purpose: grow the audience. A post stands on its own; it is never a trailer for a video.
 Autonomy **B**: fully on its own. The owner only sees finished posts.
@@ -25,7 +25,7 @@ listed in `art/posts/index.ts`), `agent/posts.ts`, `agent/commands/post.ts`, `ag
     (hidden fees, how a business really makes money, "you" stories). Long 16:9 videos count as fresh topics (their scenes
     don't crop to 4:5, so they get fresh art).
   - `npx tsx agent/cli.ts post ledger` — never repeat a topic in it.
-- Score each candidate on: save-worthy takeaway, a "you" hook (r103 formula), the visual story fitting in 5–7 scenes,
+- Score each candidate on: save-worthy takeaway, a "you" hook (r103 formula), the visual story fitting in 5–8 scenes,
   no repeat in the ledger. Keep the top ones.
 
 ## 3. Per post
@@ -33,7 +33,7 @@ listed in `art/posts/index.ts`), `agent/posts.ts`, `agent/commands/post.ts`, `ag
 1. **Research.** Fresh topic: `post new "<title>"` (makes `temp/posts/<slug>/post.json` + `facts.json` and the empty
    `art/posts/<slug>/`). Same sourcing standard as videos: every important number and year (real prices, percentages,
    study results, dates) gets a source in `facts.json`. Spin-off: its video's `facts.json` is used.
-2. **Write** the angle, 5–7 slides (hook → problem → how it works, step by step → twist → takeaway) and the
+2. **Write** the angle, 5–8 slides (hook → problem → how it works, step by step → twist → takeaway) and the
    **captions + tags for IG/FB and TikTok**. Loop the **story rubric** and the **caption rubric** until both pass.
 3. **Draw** every slide's scene: `art/posts/<slug>.tsx` (+ helpers in `art/posts/<slug>/`). Fresh palette and art
    direction for a fresh topic; a spin-off imports only its own video's art (`art/diorama/<its folder>/`) plus the shared
@@ -80,7 +80,7 @@ the memory file `feedback_capitalcode_posts_style.md`.
 
 ## Words (gate + owner 2026-12-03)
 
-- 5–7 slides. Headline ≤ 2 lines that fit the width; kicker ≤ 40 characters; note 1–2 short sentences, ≤ 2 lines.
+- 5–8 slides. Headline ≤ 2 lines that fit the width; kicker ≤ 40 characters; note 1–2 short sentences, ≤ 2 lines.
 - **No hard word count:** each slide's words must make clear, complete sense, and must never read like a long paragraph.
 - **Numbers:** important numbers and years must be fact-checked — a cited fact in `facts.json`, listed in the slide's
   `facts`. Example numbers that only illustrate a point ("$14 → $31", "12 people, 3 drivers") are fine without a source;

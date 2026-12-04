@@ -1,7 +1,7 @@
 // ============================================================
 // POST GATE — checks a carousel post BEFORE it is rendered.
 // Owner rules (2026-12-03/04):
-//   • 5–7 slides, a save line on the last slide
+//   • 5–8 slides, a save line on the last slide
 //   • words make clear sense and never read like a paragraph:
 //     headline ≤ 2 lines that fit the width, kicker ≤ 40 chars,
 //     note 1–2 sentences that fit 2 lines
@@ -73,7 +73,8 @@ export const checkPost = (post: Post, ctx: { facts: FactsDoc; importsFrom?: stri
 
   // # slides
   const n = post.slides.length
-  if (n < 5 || n > 7) p.push(`needs 5–7 slides (got ${n})`)
+  // # 5–8 (owner 2026-12-04: the 5-trick buffet post needs 8)
+  if (n < 5 || n > 8) p.push(`needs 5–8 slides (got ${n})`)
   post.slides.forEach((s: PostSlide, i) => {
     const at = `slide ${i + 1}`
     if (s.head.length < 1 || s.head.length > 2) p.push(`${at}: headline has ${s.head.length} lines (max 2)`)

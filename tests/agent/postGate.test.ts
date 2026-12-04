@@ -20,9 +20,11 @@ const NO_FACTS: FactsDoc = { facts: [] }
 const problems = (p: Post, facts = NO_FACTS, importsFrom?: string[]) => checkPost(p, { facts, importsFrom })
 const set = (k: number, o: Partial<PostSlide>) => { const s = [slide(), slide(), slide(), slide(), slide()]; s[k] = slide(o); return s }
 
-test('slide count 5–7', () => {
-  expect(problems(post({}, [slide(), slide(), slide(), slide()]))).toContain('needs 5–7 slides (got 4)')
-  expect(problems(post({}, Array.from({ length: 8 }, () => slide())))).toContain('needs 5–7 slides (got 8)')
+// # owner 2026-12-04 asked for an 8-slide buffet post (5 tricks): the cap is now 8
+test('slide count 5–8', () => {
+  expect(problems(post({}, [slide(), slide(), slide(), slide()]))).toContain('needs 5–8 slides (got 4)')
+  expect(problems(post({}, Array.from({ length: 8 }, () => slide()))).some((x) => x.includes('slides (got'))).toBe(false)
+  expect(problems(post({}, Array.from({ length: 9 }, () => slide())))).toContain('needs 5–8 slides (got 9)')
   expect(problems(post())).toEqual([])
   expect(problems(post({}, Array.from({ length: 7 }, () => slide())))).toEqual([])
 })

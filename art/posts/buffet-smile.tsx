@@ -165,7 +165,51 @@ const SceneServe: React.FC = () => (
   </g>
 )
 
-// # 6 · the twist: the dining room — she had one small plate and left, he mostly drank coffee; your three plates are the rare one
+// # 6 · trick 5, buying in bulk: the storeroom — steel shelves stacked to the top with cases and sacks, the owner pleased beside them
+const Crate: React.FC<{ x: number; y: number; w?: number; h?: number; label: string; kind: FoodKind; c?: string }> = ({ x, y, w = 150, h = 110, label, kind, c = '#D9A66A' }) => (
+  <g transform={`translate(${x} ${y})`}>
+    <rect x={-w / 2} y={-h} width={w} height={h} rx={6} fill={c} stroke={INK} strokeWidth={4} />
+    <path d={`M${-w / 2} ${-h + 22} H${w / 2}`} stroke="#A8743E" strokeWidth={4} />
+    <rect x={-w / 2 + 14} y={-h + 34} width={w - 28} height={34} rx={4} fill="#FFF7E8" stroke="#A8743E" strokeWidth={2} />
+    <text y={-h + 59} textAnchor="middle" fill={INK} style={{ font: '400 26px "Bebas Neue"', letterSpacing: 2 }}>{label}</text>
+    <Food kind={kind} x={0} y={-4} s={0.38} />
+  </g>
+)
+const Sack: React.FC<{ x: number; y: number; label: string }> = ({ x, y, label }) => (
+  <g transform={`translate(${x} ${y})`}>
+    <path d="M-70 0 Q-84 -80 -54 -140 L-40 -160 Q0 -150 40 -160 L54 -140 Q84 -80 70 0 Z" fill="#E8D6B0" stroke={INK} strokeWidth={4} />
+    <path d="M-40 -160 Q0 -176 40 -160" stroke="#A8743E" strokeWidth={6} fill="none" />
+    <text y={-62} textAnchor="middle" fill="#8A4A24" style={{ font: '400 34px "Bebas Neue"', letterSpacing: 2 }}>{label}</text>
+  </g>
+)
+const Shelf: React.FC<{ x: number; w: number; rows: number[] }> = ({ x, w, rows }) => (
+  <g>
+    {[x, x + w].map((px) => <rect key={px} x={px - 8} y={rows[0] - 260} width={16} height={rows[rows.length - 1] - rows[0] + 300} fill="#8A96A0" stroke={INK} strokeWidth={3} />)}
+    {rows.map((y) => <rect key={y} x={x} y={y} width={w} height={18} fill="#B8C4CC" stroke={INK} strokeWidth={3} />)}
+  </g>
+)
+const SceneBulk: React.FC = () => (
+  <g>
+    <Wall id="b8" top="#F2C46A" bottom="#F8E2B0" />
+    {/* # back room: plain block wall, a caged work light */}
+    {Array.from({ length: 12 }, (_, k) => <path key={k} d={`M0 ${880 + k * 70} H1080`} stroke="#000" strokeWidth={2} opacity={0.06} />)}
+    <rect x={0} y={1700} width={1080} height={220} fill="#C9B79A" />
+    <Pendant id="b8" x={540} y={420} to={1640} spread={520} color="#FFE6B0" />
+    {/* # left shelf: cases of chicken and rolls, stacked to the top */}
+    <Shelf x={40} w={500} rows={[1160, 1420, 1680]} />
+    {/* # every shelf stacked two cases high */}
+    {([[1160, 'CHICKEN', 'chicken', '#D9A66A'], [1420, 'ROLLS', 'bread', '#E2B57A'], [1680, 'FRIES', 'fries', '#E8C27A']] as const).map(([y, label, kind, c], row) =>
+      [0, 1, 2].map((k) => [0, 1].map((h) => <Crate key={`${row}${k}${h}`} x={125 + k * 165} y={y - h * 112} label={label} kind={kind} c={c} />)))}
+    {/* # right: sacks on a pallet, one more crate tower */}
+    <rect x={640} y={1690} width={400} height={30} fill="#A8743E" stroke={INK} strokeWidth={4} />
+    {[[720, 1690], [860, 1690], [790, 1560]].map(([x, y], k) => <Sack key={k} x={x} y={y} label={k === 2 ? 'FLOUR' : 'RICE'} />)}
+    {[0, 1, 2, 3].map((k) => <Crate key={`r${k}`} x={980} y={1690 - k * 112} w={130} label="PASTA" kind="pasta" c="#E2B57A" />)}
+    <Cast who="owner" pose={pose('present', 'smiling')} at={P(600, FEET + 10, 1.15)} f={F} />
+    <Grade id="b8-g" tint="#FFE2A8" tintO={0.06} vig={0.42} />
+  </g>
+)
+
+// # 7 · the twist: the dining room — she had one small plate and left, he mostly drank coffee; your three plates are the rare one
 const Table: React.FC<{ x: number; y: number; w?: number }> = ({ x, y, w = 300 }) => (
   <g transform={`translate(${x} ${y})`}>
     <rect x={-w / 2} y={-24} width={w} height={24} rx={6} fill="#C27A3E" stroke={INK} strokeWidth={5} />
@@ -193,7 +237,7 @@ const SceneRoom: React.FC = () => (
     <Grade id="b5-g" tint="#FFE2A8" tintO={0.06} vig={0.4} />
   </g>
 )
-// # 7 · takeaway: you start at the far end — the steak and lobster station, your plate gets the good stuff first
+// # 8 · takeaway: you start at the far end — the steak and lobster station, your plate gets the good stuff first
 const SceneEnd: React.FC = () => (
   <g>
     <Wall id="b6" top="#FFC94D" bottom="#FFE7A6" />
@@ -227,6 +271,7 @@ export const BUFFET_SMILE = makePost({
     { scene: SceneSoda, crop45: 570, kicker: 'TRICK 2: THE DRINK', head: ['YOU PAY $2.', 'IT COST $0.12.'], hot: 1, note: 'More than 16 times what it cost them.', facts: ['f_sodaprice', 'f_soda'], examples: ['2', '16'] },
     { scene: SceneKitchen, crop45: 570, kicker: 'TRICK 3: THE KITCHEN', head: ['1 COOK MAKES FOOD', 'FOR 200 AN HOUR.'], hot: 1, note: 'A normal restaurant cook serves about 25.', facts: ['f_cook200', 'f_cook25'], examples: ['1', '3'] },
     { scene: SceneServe, crop45: 570, kicker: 'TRICK 4: NO WAITERS', head: ['NO WAITERS.', 'SERVE YOURSELF.'], hot: 1, note: 'You fill and carry your own plates.', examples: ['4'] },
+    { scene: SceneBulk, crop45: 570, kicker: 'TRICK 5: THEY BUY IN BULK', head: ['BIGGER ORDERS.', 'CHEAPER FOOD.'], hot: 1, facts: ['f_bulk'], examples: ['5'] },
     { scene: SceneRoom, crop45: 570, kicker: 'THE TWIST: ONLY 1 IN 20 EAT SO MUCH', head: ['THE BUFFET LOSES', 'MONEY ON THEM.'], hot: 1, note: 'The other 19 already pay for their plates.', facts: ['f_1in20'], examples: ['1', '19'] },
     { scene: SceneEnd, crop45: 570, kicker: 'NEXT TIME YOU PAY $20', head: ['FIND THE STEAK', 'AND LOBSTER FIRST.'], hot: 1, note: "That's how you get your money's worth.", examples: ['$20'] },
   ],
