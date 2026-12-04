@@ -132,7 +132,40 @@ const SceneKitchen: React.FC = () => (
     <Grade id="b4-g" tint="#E8F4FF" tintO={0.05} vig={0.38} />
   </g>
 )
-// # 5 · the twist: the dining room — she had one small plate and left, he mostly drank coffee; your three plates are the rare one
+// # 5 · trick 4, no waiters: the waiter stand is empty; you and another diner carry your own full plates from the self-serve counter
+const WaiterStand: React.FC<{ x: number; y: number }> = ({ x, y }) => (
+  <g transform={`translate(${x} ${y})`}>
+    <ellipse cx={0} cy={250} rx={110} ry={20} fill="#000" opacity={0.15} />
+    <path d="M-80 0 L80 0 L64 250 L-64 250 Z" fill="#8A4A24" stroke={INK} strokeWidth={5} />
+    <rect x={-96} y={-22} width={192} height={26} rx={6} fill="#C27A3E" stroke={INK} strokeWidth={5} />
+    {/* # the order pad and bell, untouched */}
+    <rect x={-60} y={-46} width={56} height={26} rx={4} fill="#FFFFFF" stroke={INK} strokeWidth={3} />
+    <path d="M30 -22 a26 26 0 0 1 52 0 Z" fill="#E9B871" stroke={INK} strokeWidth={4} /><circle cx={56} cy={-52} r={6} fill="#E9B871" stroke={INK} strokeWidth={3} />
+    <g transform="translate(0 110) rotate(-4)"><rect x={-78} y={-36} width={156} height={72} rx={8} fill="#FFFFFF" stroke={CORAL} strokeWidth={5} />
+      <text y={-2} textAnchor="middle" fill={CORAL} style={{ font: '400 32px "Bebas Neue"', letterSpacing: 2 }}>NO WAITERS</text>
+      <text y={24} textAnchor="middle" fill={INK} style={{ font: '700 17px "Inter"' }}>serve yourself →</text></g>
+  </g>
+)
+const SceneServe: React.FC = () => (
+  <g>
+    <Wall id="b7" top="#FFB86B" bottom="#FFE7B8" paper="leaf" />
+    <Wainscot y={1220} wood="#C27A3E" />
+    <Tiles a="#FFF4DE" b="#F3D7AC" />
+    {[200, 540, 880].map((x) => <Pendant key={x} id="b7" x={x} y={420} to={1560} spread={420} color="#FFD27A" />)}
+    {/* # the self-serve counter behind, trays full */}
+    <rect x={560} y={1200} width={520} height={30} fill="#D7E6EE" />
+    <rect x={560} y={1230} width={520} height={190} fill={TEALC} stroke={INK} strokeWidth={4} />
+    {(['chicken', 'pasta', 'rice', 'salad'] as FoodKind[]).map((k, i) => <g key={k}><rect x={590 + i * 120} y={1176} width={100} height={30} rx={6} fill="#B8C4CC" stroke={INK} strokeWidth={3} /><Food kind={k} x={640 + i * 120} y={1186} s={0.7} /></g>)}
+    <WaiterStand x={125} y={1460} />
+    <Cast who="pubB" pose={pose('carry', 'smiling')} at={P(890, FEET, 1.05)} f={F} />
+    <HeldPlate p="carry" at={P(890, FEET, 1.05)} items={['chicken', 'rice', 'salad']} s={1.0} />
+    <Cast who="hero" pose={pose('offer', 'smiling')} at={P(360, FEET, 1.2)} f={F} />
+    <HeldPlate p="offer" at={P(360, FEET, 1.2)} items={['pasta', 'chicken', 'potato', 'salad']} />
+    <Grade id="b7-g" tint="#FFE2A8" tintO={0.06} vig={0.4} />
+  </g>
+)
+
+// # 6 · the twist: the dining room — she had one small plate and left, he mostly drank coffee; your three plates are the rare one
 const Table: React.FC<{ x: number; y: number; w?: number }> = ({ x, y, w = 300 }) => (
   <g transform={`translate(${x} ${y})`}>
     <rect x={-w / 2} y={-24} width={w} height={24} rx={6} fill="#C27A3E" stroke={INK} strokeWidth={5} />
@@ -160,7 +193,7 @@ const SceneRoom: React.FC = () => (
     <Grade id="b5-g" tint="#FFE2A8" tintO={0.06} vig={0.4} />
   </g>
 )
-// # 6 · takeaway: you start at the far end — the steak and lobster station, your plate gets the good stuff first
+// # 7 · takeaway: you start at the far end — the steak and lobster station, your plate gets the good stuff first
 const SceneEnd: React.FC = () => (
   <g>
     <Wall id="b6" top="#FFC94D" bottom="#FFE7A6" />
@@ -192,8 +225,9 @@ export const BUFFET_SMILE = makePost({
     { scene: SceneHook, crop45: 570, kicker: 'YOU PAID $20 TO EAT IT ALL', head: ['YOU PLAN TO WIN.', 'THE OWNER SMILES.'], hot: 1, examples: ['$20'] },
     { scene: SceneLine, crop45: 570, kicker: 'TRICK 1: THE LAYOUT TRICK', head: ['CHEAP FOOD FIRST.', 'STEAK AT THE END.'], hot: 1, note: 'Potatoes cost them $0.30 a scoop. Steak: $2.25.', facts: ['f_potato', 'f_steak'], examples: ['1'] },
     { scene: SceneSoda, crop45: 570, kicker: 'TRICK 2: THE DRINK', head: ['YOU PAY $2.', 'IT COST $0.12.'], hot: 1, note: 'More than 16 times what it cost them.', facts: ['f_sodaprice', 'f_soda'], examples: ['2', '16'] },
-    { scene: SceneKitchen, crop45: 570, kicker: 'TRICK 3: THE KITCHEN', head: ['NO WAITERS.', 'SERVE YOURSELF.'], hot: 1, note: '1 cook feeds 200 an hour. A normal one: about 25.', facts: ['f_cook200', 'f_cook25'], examples: ['1', '3'] },
-    { scene: SceneRoom, crop45: 570, kicker: 'THE TWIST', head: ['1 IN 20 EATS MORE', 'THAN THEY PAY.'], hot: 1, note: 'The other 19 already pay for their plates.', facts: ['f_1in20'], examples: ['1', '19'] },
+    { scene: SceneKitchen, crop45: 570, kicker: 'TRICK 3: THE KITCHEN', head: ['1 COOK MAKES FOOD', 'FOR 200 AN HOUR.'], hot: 1, note: 'A normal restaurant cook serves about 25.', facts: ['f_cook200', 'f_cook25'], examples: ['1', '3'] },
+    { scene: SceneServe, crop45: 570, kicker: 'TRICK 4: NO WAITERS', head: ['NO WAITERS.', 'SERVE YOURSELF.'], hot: 1, note: 'You fill and carry your own plates.', examples: ['4'] },
+    { scene: SceneRoom, crop45: 570, kicker: 'THE TWIST: ONLY 1 IN 20 EAT SO MUCH', head: ['THE BUFFET LOSES', 'MONEY ON THEM.'], hot: 1, note: 'The other 19 already pay for their plates.', facts: ['f_1in20'], examples: ['1', '19'] },
     { scene: SceneEnd, crop45: 570, kicker: 'NEXT TIME YOU PAY $20', head: ['FIND THE STEAK', 'AND LOBSTER FIRST.'], hot: 1, note: "That's how you get your money's worth.", examples: ['$20'] },
   ],
   save: 'Save for your next buffet',
