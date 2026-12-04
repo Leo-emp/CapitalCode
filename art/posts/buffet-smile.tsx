@@ -187,7 +187,7 @@ export const BUFFET_SMILE = makePost({
   // # the video's sunny buffet: sun-yellow kicker, warm gold hot line, dark brown ink, the counter's teal save pill
   palette: { kicker: SUN, hot: '#FFD27A', ink: INK, save: TEALC },
   slides: [
-    { scene: SceneHook, crop45: 570, kicker: 'YOU PAID $20 TO EAT IT ALL', head: ['YOU PLAN TO WIN.', 'THE MANAGER SMILES.'], hot: 1, examples: ['$20'] },
+    { scene: SceneHook, crop45: 570, kicker: 'YOU PAID $20 TO EAT IT ALL', head: ['YOU PLAN TO WIN.', 'HE JUST SMILES.'], hot: 1, examples: ['$20'] },
     { scene: SceneLine, crop45: 570, kicker: 'TRICK 1: THE LINE', head: ['CHEAP FOOD FIRST.', 'STEAK LAST.'], hot: 1, note: 'Potatoes cost them $0.30 a scoop. Steak: $2.25.', facts: ['f_potato', 'f_steak'], examples: ['1'] },
     { scene: SceneSoda, crop45: 570, kicker: 'TRICK 2: THE DRINK', head: ['YOU PAY $2.', 'IT COST $0.12.'], hot: 1, note: 'More than 16 times what it cost them.', facts: ['f_sodaprice', 'f_soda'], examples: ['2', '16'] },
     { scene: SceneKitchen, crop45: 570, kicker: 'TRICK 3: YOU SERVE YOURSELF', head: ['1 COOK MAKES FOOD', 'FOR 200 AN HOUR.'], hot: 1, note: 'A normal restaurant cook serves about 25.', facts: ['f_cook200', 'f_cook25'], examples: ['1', '3'] },

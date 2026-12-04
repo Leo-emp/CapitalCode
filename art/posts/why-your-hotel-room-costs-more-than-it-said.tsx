@@ -354,12 +354,12 @@ export const HOTEL_FEE = makePost({
   // # resort sunset: aqua kicker, flamingo-pink hot line, sea-teal ink, pink save pill
   palette: { kicker: AQUA, hot: PINK_L, ink: INK, save: PINK },
   slides: [
-    { scene: SceneBook, crop45: 570, kicker: 'THE HOTEL SAID $99 A NIGHT', head: ['YOU BOOK IT FAST.', 'THE BILL SAYS MORE.'], hot: 1, examples: ['$99'] },
+    { scene: SceneBook, crop45: 570, kicker: 'THE HOTEL SAID $99 A NIGHT', head: ['YOU BOOK IT FAST.', 'THE BILL IS BIGGER.'], hot: 1, examples: ['$99'] },
     { scene: SceneDesk, crop45: 570, kicker: 'CHECK-OUT, 3 NIGHTS LATER', head: ['A $45 RESORT FEE.', 'EVERY SINGLE NIGHT.'], hot: 1, note: 'On the Las Vegas Strip, these ran $44 to nearly $57 a night.', facts: ['f_lv_low', 'f_lv_high'], examples: ['3', '$45'] },
     { scene: ScenePool, crop45: 570, kicker: 'WHAT THE FEE "COVERS"', head: ['POOL, GYM, WI-FI.', 'USED OR NOT.'], hot: 1, note: "You can't say no to it, so it's really part of the room price." },
     { scene: SceneSearch, crop45: 570, kicker: 'SO WHY SPLIT THE PRICE?', head: ['THE SMALL NUMBER', 'WINS THE SEARCH.'], hot: 1, note: 'With the fee, $99 is $144. The $135 hotel was cheaper.', examples: ['$99', '$144', '$135'] },
     { scene: SceneRule, crop45: 570, kicker: 'THE TWIST · MAY 12, 2025', head: ['THE FTC SAID:', 'SHOW THE TOTAL.'], hot: 1, note: 'US hotels must now put required fees in the first price you see.', facts: ['f_ftc_day', 'f_ftc_year'] },
-    { scene: ScenePack, crop45: 570, kicker: 'NEXT TIME YOU BOOK A ROOM', head: ['COMPARE THE TOTAL', 'FOR THE WHOLE STAY.'], hot: 1, note: 'Nightly rate times nights, plus every fee. Then pick.' },
+    { scene: ScenePack, crop45: 570, kicker: 'NEXT TIME YOU BOOK A ROOM', head: ['COMPARE THE TOTAL', 'FOR ALL NIGHTS.'], hot: 1, note: 'Nightly rate times nights, plus every fee. Then pick.' },
   ],
   save: 'Save for your next trip',
   caption: {
