@@ -1,0 +1,204 @@
+// ============================================================
+// POST — "Why the buffet manager smiles when you walk in" (spin-off of the
+// story Short 20261119-0335, the one the owner liked: acting in real places).
+// Scenes are composed for the post from that video's own art: the sunny
+// yellow buffet line with its teal steam counter (LineSet), the polished
+// buffet food (bfood / luxfood), its wall, wainscot, tiles and pendants;
+// the usual hero as "you" and the video's owner as the manager.
+// Story: you paid $20 to eat it all → cheap food first, steak last → the $2
+// soda that costs them $0.12 → one cook feeds 200 an hour → twist: only 1 in
+// 20 eats at a loss → takeaway: start at the far end of the line.
+// ============================================================
+import React from 'react'
+import { getPose } from '../rig/pose'
+import { act, Cast, Grade, handOf, LightPool, Plate, Steam, type At, type FoodKind } from '../diorama/story/kit'
+import { LineSet, Wall, Wainscot, Tiles, Pendant, Palm, Money } from '../diorama/storybuffet/storybuffet'
+import { Food } from '../diorama/storybuffet/bfood'
+import { LuxSteak, LuxShrimp } from '../diorama/storybuffet/luxfood'
+import { makePost } from './registry'
+
+const P = (x: number, y: number, s = 1.0): At => ({ x, y, scale: s })
+const F = 200
+const pose = (p: string, face: string) => act(F, [[0, p, face as never]])
+const INK = '#2A1A10'
+// # the buffet's own colours: sunny yellow, teal counter, coral
+const SUN = '#FFC94D', TEALC = '#1FA38A', CORAL = '#E8735A'
+// # cast stand in front of the counter, low in the frame, so the headline never covers a face
+const FEET = 1830
+
+// # a plate held in the hands of a pose (food piled on it, newest on top)
+const HeldPlate: React.FC<{ p: string; at: At; items: FoodKind[]; s?: number }> = ({ p, at, items, s = 1.15 }) => {
+  const h = handOf(getPose(p), at)
+  return (
+    <g>
+      <Plate x={h.x + 10} y={h.y - 6} s={s} />
+      {items.map((k, i) => <Food key={i} kind={k} x={h.x + 10 + ((i % 3) - 1) * 34 * s} y={h.y - 16 - Math.floor(i / 3) * 34 * s - (i % 2) * 8} s={0.8 * s} />)}
+    </g>
+  )
+}
+
+// # 1 · hook: you slap down your twenty with an empty plate, ready to win; the manager just smiles
+const SceneHook: React.FC = () => (
+  <g>
+    <LineSet id="b1" f={F} />
+    <Money x={250} y={1470} s={1.6} r={-12} />
+    <Cast who="hero" pose={pose('offer', 'smug')} at={P(440, FEET, 1.25)} f={F} />
+    <HeldPlate p="offer" at={P(440, FEET, 1.25)} items={[]} />
+    <Cast who="owner" pose={pose('armsCrossed', 'smiling')} at={P(850, FEET, 1.2)} f={F} />
+    <Grade id="b1-g" tint="#FFE2A8" tintO={0.06} vig={0.38} />
+  </g>
+)
+// # 2 · the line: bread, rice, potatoes up front — your plate is already full; the steak sign points far down the line
+const SceneLine: React.FC = () => (
+  <g>
+    <LineSet id="b2" f={F} steamAt={0} />
+    <g transform="translate(910 1440)">
+      <rect x={-130} y={-40} width={260} height={80} rx={14} fill={INK} stroke="#C98A4A" strokeWidth={6} />
+      <SteakSign />
+    </g>
+    <Cast who="hero" pose={pose('offer', 'smiling')} at={P(430, FEET, 1.25)} f={F} />
+    <HeldPlate p="offer" at={P(430, FEET, 1.25)} items={['bread', 'rice', 'potato', 'pasta', 'fries', 'bread', 'potato']} />
+    <Grade id="b2-g" tint="#FFE2A8" tintO={0.06} vig={0.38} />
+  </g>
+)
+const SteakSign: React.FC = () => (
+  <g><Food kind="steak" x={-60} y={6} s={0.7} />
+    <path d="M10 0 H90 M66 -22 L94 0 L66 22" stroke="#FFF3DC" strokeWidth={10} strokeLinecap="round" strokeLinejoin="round" fill="none" /></g>
+)
+// # 3 · the drink: at the soda fountain you fill a cup; the price board says $2, what the cup cost them is a tiny tag
+const Fountain: React.FC<{ x: number; y: number }> = ({ x, y }) => (
+  <g transform={`translate(${x} ${y})`}>
+    <rect x={-190} y={-520} width={380} height={520} rx={20} fill="#D8DEE6" stroke={INK} strokeWidth={7} />
+    <rect x={-170} y={-500} width={340} height={200} rx={12} fill={CORAL} stroke={INK} strokeWidth={5} />
+    {[-110, 0, 110].map((dx, k) => <g key={dx}>
+      <circle cx={dx} cy={-400} r={42} fill={['#E8483A', '#3AA0E0', '#F2B83A'][k]} stroke="#FFFFFF" strokeWidth={6} />
+      <rect x={dx - 16} y={-290} width={32} height={60} rx={6} fill="#8A929E" stroke={INK} strokeWidth={4} />
+      <rect x={dx - 40} y={-220} width={80} height={14} rx={4} fill="#5A616B" /></g>)}
+    <rect x={-190} y={-90} width={380} height={90} fill="#A8B2BE" stroke={INK} strokeWidth={6} />
+    {Array.from({ length: 9 }, (_, k) => <rect key={k} x={-170 + k * 40} y={-80} width={20} height={70} fill="#8A929E" />)}
+  </g>
+)
+const SceneSoda: React.FC = () => (
+  <g>
+    <Wall id="b3" top="#FF9A7A" bottom="#FFD3B8" paper="dot" />
+    <Wainscot y={1200} wood="#B8603A" />
+    <Tiles a="#FFF4DE" b="#F3D7AC" />
+    <Palm x={110} y={1330} s={1.0} />
+    <Fountain x={780} y={1560} />
+    <Cast who="hero" pose={pose('offer', 'smiling')} at={P(430, FEET, 1.2)} f={F} />
+    <SodaCup at={handOf(getPose('offer'), P(430, FEET, 1.2))} />
+    <g transform="translate(780 1515)"><rect x={-120} y={-40} width={240} height={80} rx={12} fill={INK} stroke="#C98A4A" strokeWidth={6} />
+      <text y={22} textAnchor="middle" fill={SUN} style={{ font: '400 64px "Bebas Neue"', letterSpacing: 2 }}>$2 A CUP</text></g>
+    <CostTag at={handOf(getPose('offer'), P(430, FEET, 1.2))} />
+    <Grade id="b3-g" tint="#FFD3B8" tintO={0.06} vig={0.4} />
+  </g>
+)
+// # a soda cup with straw, gripped in the hand (the hand point sits on the cup's side)
+const SodaCup: React.FC<{ at: { x: number; y: number } }> = ({ at }) => (
+  <g transform={`translate(${at.x + 18} ${at.y - 40})`}>
+    <path d="M-38 -70 L38 -70 L30 60 L-30 60 Z" fill="#FFFFFF" stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+    <path d="M-36 -40 L36 -40 L33 0 L-33 0 Z" fill="#E8483A" />
+    <rect x={-42} y={-80} width={84} height={14} rx={5} fill="#E4EAF2" stroke={INK} strokeWidth={4} />
+    <path d="M8 -80 L22 -140" stroke="#3AA0E0" strokeWidth={9} strokeLinecap="round" />
+  </g>
+)
+// # the little tag on a string under your cup: what that cup really cost the buffet
+const CostTag: React.FC<{ at: { x: number; y: number } }> = ({ at }) => (
+  <g transform={`translate(${at.x + 18} ${at.y + 20})`}>
+    <path d="M0 0 L-10 80" stroke={INK} strokeWidth={3} />
+    <g transform="translate(-10 120) rotate(-6)"><rect x={-100} y={-40} width={200} height={80} rx={10} fill="#FFF6D6" stroke={INK} strokeWidth={5} />
+      <text y={-6} textAnchor="middle" fill={INK} style={{ font: '700 24px "Inter"' }}>IT COST THEM</text>
+      <text y={28} textAnchor="middle" fill={CORAL} style={{ font: '400 40px "Bebas Neue"' }}>$0.12</text></g>
+  </g>
+)
+// # 4 · the kitchen: one calm cook beside a steel line of huge trays — enough for 200 people an hour
+const SceneKitchen: React.FC = () => (
+  <g>
+    <rect width={1080} height={1920} fill="#DCE4EA" />
+    {Array.from({ length: 16 }, (_, r) => Array.from({ length: 10 }, (_, k) => <rect key={`${r}-${k}`} x={k * 110 + (r % 2) * 55 - 30} y={r * 86} width={104} height={80} rx={6} fill="#F2F6F9" />))}
+    <rect x={0} y={1340} width={1080} height={580} fill="#B8C2CC" />
+    {Array.from({ length: 6 }, (_, r) => <rect key={r} x={0} y={1380 + r * 90} width={1080} height={4} fill="#9AA6B2" />)}
+    {/* # a steel hood, two shelves of stacked trays, the pass with heat lamps */}
+    <path d="M60 820 L1020 820 L940 960 L140 960 Z" fill="#A8B2BE" stroke={INK} strokeWidth={6} />
+    {[[200, 1120], [880, 1120]].map(([x, y]) => <g key={x} transform={`translate(${x} ${y})`}>{[0, 1, 2, 3].map((k) => <rect key={k} x={-120} y={-k * 26} width={240} height={20} rx={4} fill="#C9D3DE" stroke={INK} strokeWidth={3} />)}</g>)}
+    {[300, 540, 780].map((x) => <g key={x}><rect x={x - 6} y={960} width={12} height={110} fill="#5A616B" /><path d={`M${x - 60} 1070 L${x + 60} 1070 L${x + 40} 1110 L${x - 40} 1110 Z`} fill="#E8483A" stroke={INK} strokeWidth={4} />
+      <rect x={x - 70} y={1110} width={140} height={160} fill="#FF8A4A" opacity={0.18} /></g>)}
+    <rect x={40} y={1290} width={1000} height={36} fill="#E4EAF2" stroke={INK} strokeWidth={6} />
+    {(['chicken', 'pasta', 'rice', 'potato', 'fries', 'salad'] as FoodKind[]).map((k, i) => <g key={i} transform={`translate(${130 + i * 165} 1270)`}>
+      <rect x={-74} y={-30} width={148} height={34} rx={6} fill="#A8B2BE" stroke={INK} strokeWidth={4} />
+      {[-40, 0, 40].map((dx) => <Food key={dx} kind={k} x={dx} y={-30 - (dx === 0 ? 14 : 0)} s={0.75} />)}</g>)}
+    <Steam f={F} at={0} x={300} y={1180} /><Steam f={F} at={6} x={620} y={1180} />
+    <Cast who="rtBarista" pose={pose('present', 'smiling')} at={P(560, FEET, 1.2)} f={F} />
+    <Grade id="b4-g" tint="#E8F4FF" tintO={0.05} vig={0.38} />
+  </g>
+)
+// # 5 · the twist: the dining room — she had one small plate and left, he mostly drank coffee; your three plates are the rare one
+const Table: React.FC<{ x: number; y: number; w?: number }> = ({ x, y, w = 300 }) => (
+  <g transform={`translate(${x} ${y})`}>
+    <rect x={-w / 2} y={-24} width={w} height={24} rx={6} fill="#C27A3E" stroke={INK} strokeWidth={5} />
+    <rect x={-w / 2 + 20} y={0} width={18} height={150} fill="#8A4A24" stroke={INK} strokeWidth={4} /><rect x={w / 2 - 38} y={0} width={18} height={150} fill="#8A4A24" stroke={INK} strokeWidth={4} />
+  </g>
+)
+const SceneRoom: React.FC = () => (
+  <g>
+    <Wall id="b5" top="#FFB86B" bottom="#FFE0B0" paper="diamond" />
+    <Wainscot y={1220} wood="#A85A32" />
+    <Tiles a="#FFF4DE" b="#F3D7AC" />
+    {[180, 540, 900].map((x) => <Pendant key={x} id="b5" x={x} y={420} to={1600} spread={420} color="#FFD27A" />)}
+    {/* # left: one small plate, already leaving */}
+    <Table x={210} y={1560} w={260} />
+    <Plate x={170} y={1530} s={0.8} /><Food kind="salad" x={170} y={1520} s={0.6} />
+    <Cast who="investorF" pose={pose('waveA', 'smiling')} at={P(120, FEET, 1.0)} f={F} />
+    {/* # right: just coffee */}
+    <Table x={910} y={1560} w={180} />
+    <g transform="translate(900 1520)"><rect x={-26} y={-44} width={52} height={50} rx={8} fill="#FFFFFF" stroke={INK} strokeWidth={4} /><path d="M26 -30 q24 0 24 18 t-24 18" stroke={INK} strokeWidth={5} fill="none" /><rect x={-20} y={-38} width={40} height={10} fill="#6A3A1A" /></g>
+    <Cast who="buyer" pose={pose('idle', 'smiling')} at={P(1000, FEET, 1.0)} f={F} />
+    {/* # centre: you, stuffed, three empty plates stacked */}
+    <Table x={660} y={1640} w={220} />
+    {[0, 1, 2].map((k) => <Plate key={k} x={660} y={1614 - k * 12} s={0.9} />)}
+    <Cast who="hero" pose={pose('hug', 'worried')} at={P(470, FEET, 1.15)} f={F} />
+    <Grade id="b5-g" tint="#FFE2A8" tintO={0.06} vig={0.4} />
+  </g>
+)
+// # 6 · takeaway: you start at the far end — the steak and shrimp station, your plate gets the good stuff first
+const SceneEnd: React.FC = () => (
+  <g>
+    <Wall id="b6" top="#FFC94D" bottom="#FFE7A6" />
+    {[200, 540, 880].map((x) => <Pendant key={x} id="b6" x={x} y={360} to={1220} spread={420} color="#FFD27A" />)}
+    <Wainscot y={1180} wood="#C27A3E" />
+    <Tiles a="#FFF4DE" b="#F3D7AC" />
+    <rect x={0} y={1270} width={1080} height={34} fill="#D7E6EE" />
+    <rect x={0} y={1304} width={1080} height={300} fill={TEALC} />
+    {Array.from({ length: 7 }, (_, k) => <rect key={k} x={20 + k * 160} y={1330} width={130} height={240} rx={10} fill="#000" opacity={0.1} />)}
+    <LuxSteak id="b6-st" x={230} y={1240} s={0.85} />
+    <LuxShrimp id="b6-sh" x={830} y={1240} s={0.85} />
+    <LightPool id="b6-l" x={540} y={1300} rx={520} ry={300} color="#FFE6B0" o={0.25} />
+    <Cast who="hero" pose={pose('offer', 'smiling')} at={P(470, FEET, 1.25)} f={F} />
+    <HeldPlate p="offer" at={P(470, FEET, 1.25)} items={['steak', 'shrimp', 'steak']} />
+    <Grade id="b6-g" tint="#FFE2A8" tintO={0.06} vig={0.38} />
+  </g>
+)
+
+export const BUFFET_SMILE = makePost({
+  id: 'buffet-smile',
+  title: 'Why the buffet manager smiles when you walk in',
+  job: '20261119-0335_why-the-buffet-manager-smiles-when-you-walk-in',
+  art: 'storybuffet',
+  // # the video's sunny buffet: sun-yellow kicker, warm gold hot line, dark brown ink, the counter's teal save pill
+  palette: { kicker: SUN, hot: '#FFD27A', ink: INK, save: TEALC },
+  slides: [
+    { scene: SceneHook, crop45: 570, kicker: 'YOU PAID $20 TO EAT IT ALL', head: ['YOU PLAN TO WIN.', 'THE MANAGER SMILES.'], hot: 1, examples: ['$20'] },
+    { scene: SceneLine, crop45: 570, kicker: 'TRICK 1: THE LINE', head: ['CHEAP FOOD FIRST.', 'STEAK LAST.'], hot: 1, note: 'Potatoes cost them $0.30 a scoop. Steak: $2.25.', facts: ['f_potato', 'f_steak'], examples: ['1'] },
+    { scene: SceneSoda, crop45: 570, kicker: 'TRICK 2: THE DRINK', head: ['YOU PAY $2.', 'IT COST $0.12.'], hot: 1, note: 'More than 16 times what it cost them.', facts: ['f_sodaprice', 'f_soda'], examples: ['2', '16'] },
+    { scene: SceneKitchen, crop45: 570, kicker: 'TRICK 3: YOU SERVE YOURSELF', head: ['1 COOK MAKES FOOD', 'FOR 200 AN HOUR.'], hot: 1, note: 'A normal restaurant cook serves about 25.', facts: ['f_cook200', 'f_cook25'], examples: ['1', '3'] },
+    { scene: SceneRoom, crop45: 570, kicker: 'THE TWIST', head: ['ONLY 1 IN 20', 'EATS AT A LOSS.'], hot: 1, note: 'The other 19 already paid for your plates.', facts: ['f_1in20'], examples: ['1', '19'] },
+    { scene: SceneEnd, crop45: 570, kicker: 'NEXT TIME YOU PAY $20', head: ['START AT THE', 'END OF THE LINE.'], hot: 1, note: 'Steak and shrimp first, water to drink.', examples: ['$20'] },
+  ],
+  save: 'Save for your next buffet',
+  caption: {
+    ig: 'You walked in planning to eat so much the buffet loses money on you. The line, the drinks and the kitchen were built for exactly that plan.',
+    tiktok: 'Your all-you-can-eat plan was the buffet\'s plan all along.',
+    tags: ['#money', '#personalfinance', '#buffet', '#allyoucaneat', '#business', '#moneytips', '#foodie'],
+    tiktokTags: ['#moneytok', '#buffet', '#allyoucaneat', '#business'],
+  },
+})

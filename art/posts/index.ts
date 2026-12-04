@@ -2,10 +2,12 @@
 import type { Post } from './registry'
 import { UBER_RAIN } from './uber-rain'
 import { IKEA_BUILD } from './ikea-build'
+import { BUFFET_SMILE } from './buffet-smile'
 
 export const POSTS: Post[] = [
   UBER_RAIN,
   IKEA_BUILD,
+  BUFFET_SMILE,
 ]
 
 export const getPost = (id: string): Post => {
