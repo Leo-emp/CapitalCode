@@ -21,7 +21,8 @@ import type { Post, PostSlide } from '../../art/posts/registry'
 const CROP_MAX = 1920 - 1350
 const KICKER_MAX = 40
 const NOTE_MAX = 90          // # ≈ 2 lines of 36 px Inter in the 820 px note column
-const HEAD_SIZE = 132        // # 4:5 headline size (the 9:16 one is bigger but has the same line count)
+// # the largest headline size of the two layouts (4:5 = 132, 9:16 = 150): a line must fit both without wrapping
+const HEAD_SIZE = 150 // # = FRAME["916"].head in art/posts/frame.tsx (4:5 is 132)
 const TEXT_W = 952           // # 1080 − 64 − 64 side margins
 const POST_MAX = 2200        // # Instagram / TikTok caption limit
 const BANNED = ['follow', 'see you next time', 'next time on', 'not investment advice']
@@ -35,11 +36,21 @@ const bare = (t: string) => t.replace(/[$,%×]/g, '')
 // # equal as numbers when both are numbers ($0.30 = 0.3), else as text
 const same = (a: string, b: string) => { const x = Number(bare(a)), y = Number(bare(b)); return bare(a) === bare(b) || (Number.isFinite(x) && Number.isFinite(y) && x === y) }
 
-// # does one headline line fit the width? Bebas Neue ≈ 0.40 em per letter/digit, 0.22 em per space or mark
+// # Bebas Neue advance widths in em, read from public/fonts/BebasNeue-Regular.ttf (hmtx); upper case only — headlines are caps
+const BEBAS_EM: Record<string, number> = {
+  ' ': 0.16, '!': 0.21, '"': 0.336, '#': 0.412, '$': 0.4, '%': 0.589, '&': 0.417, "'": 0.188, '(': 0.276, ')': 0.276, '+': 0.4, ',': 0.188, '-': 0.27, '.': 0.188, '/': 0.389,
+  ':': 0.188, ';': 0.188, '?': 0.363, '×': 0.4, '·': 0.188,
+  A: 0.401, B: 0.404, C: 0.383, D: 0.406, E: 0.363, F: 0.344, G: 0.391, H: 0.42, I: 0.192, J: 0.265, K: 0.414, L: 0.344, M: 0.538, N: 0.427, O: 0.4, P: 0.386, Q: 0.4, R: 0.403, S: 0.372,
+  T: 0.364, U: 0.402, V: 0.382, W: 0.557, X: 0.406, Y: 0.394, Z: 0.362,
+}
+// # the frame's headline letterSpacing (art/posts/frame.tsx bebas()) and the slack measured on real renders:
+// # "EVERY SINGLE NIGHT." (≈962 px at 150) stayed on one line in the 952 px column, "THE MANAGER SMILES." (≈1032) wrapped
+const HEAD_TRACK = 1, HEAD_SLACK = 16
+// # does one headline line fit the width without wrapping?
 export const headFits = (line: string, size: number, width = TEXT_W): boolean => {
-  let em = 0
-  for (const ch of line) em += /[A-Z0-9$]/i.test(ch) ? 0.4 : 0.22
-  return em * size <= width
+  const chars = [...line.toUpperCase()]
+  const px = chars.reduce((w, ch) => w + (BEBAS_EM[ch] ?? (/[0-9]/.test(ch) ? 0.4 : 0.45)) * size, 0) + Math.max(0, chars.length - 1) * HEAD_TRACK
+  return px <= width + HEAD_SLACK
 }
 
 // # sentences end at . ! ? followed by a space or the end (so $1.50 is not a sentence end)

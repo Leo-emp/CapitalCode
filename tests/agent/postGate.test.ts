@@ -137,3 +137,16 @@ test('a cited number matches its fact by value, so $0.30 matches 0.3 and $2.25 m
   const facts: FactsDoc = { facts: [{ id: 'f_p', value: 0.3, asOf: '2020', source: 's', url: 'u' }, { id: 'f_s', value: 2.25, asOf: '2020', source: 's', url: 'u' }] }
   expect(checkPost(post({}, set(1, { note: 'Potatoes: $0.30. Steak: $2.25.', facts: ['f_p', 'f_s'] })), { facts })).toEqual([])
 })
+
+test('a headline line must fit at the 9:16 size too (150 px), not only 4:5 (132 px)', () => {
+  // # fits at 132 (≈908 px) but wraps at 150 (≈1032 px) — the TikTok slide wrapped to 3 lines
+  expect(checkPost(post({}, set(1, { head: ['A SHARE BUYS MONEY.', 'NOT A SAY.'] })), { facts: { facts: [] } }).join('\n')).toContain('too wide')
+})
+
+test('headFits uses real Bebas widths: matches what the 9:16 renders did', () => {
+  // # rendered on one line at 150 px
+  expect(headFits('EVERY SINGLE NIGHT.', 150)).toBe(true)
+  expect(headFits('TO DRIVERS AT HOME', 150)).toBe(true)
+  // # wrapped to two lines at 150 px (wide M's)
+  expect(headFits('THE MANAGER SMILES.', 150)).toBe(false)
+})
