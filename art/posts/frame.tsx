@@ -49,8 +49,9 @@ export const PostFrame: React.FC<{ post: Post; slide: PostSlide; n: number; tota
         {slide.head.map((l, k) => (
           <div key={k} style={{ ...bebas(head), color: k === slide.hot ? hot : '#FFFFFF', marginTop: k ? 0 : 14, textShadow: `0 6px 0 ${ink}` }}>{l}</div>
         ))}
-        {/* # the note: dark ink on a solid chip in the post's kicker colour — light text blended into pale sets (owner 2026-12-04) */}
-        {slide.note && <div style={{ ...inter(36, 700), color: ink, background: kicker, display: 'inline-block', padding: '8px 18px', borderRadius: 12, marginTop: 18, maxWidth: 900 }}>{slide.note}</div>}
+        {/* # the note: the post's kicker colour + the headline's dark shadow — pale text blended into light sets;
+            owner 2026-12-04: change the text colour only, no box behind it */}
+        {slide.note && <div style={{ ...inter(36, 800), color: kicker, marginTop: 18, maxWidth: 900, textShadow: `-2px -2px 0 ${ink}, 2px -2px 0 ${ink}, -2px 2px 0 ${ink}, 2px 2px 0 ${ink}, 0 4px 0 ${ink}` }}>{slide.note}</div>}
         {pillInText && <div data-pill="text" style={{ ...pillStyle, display: 'inline-block', marginTop: 28 }}>{pill}</div>}
       </div>
       {/* # footer wash, logo + wordmark (top-left on TikTok, like the Shorts) */}
