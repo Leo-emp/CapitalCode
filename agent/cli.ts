@@ -64,6 +64,7 @@ const loadCommands = async () => {
   await import('./commands/archive')
   await import('./commands/post')
   await import('./commands/ink')
+  await import('./commands/s3d')
 }
 
 const main = async () => {
