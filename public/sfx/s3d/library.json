@@ -1,0 +1,402 @@
+{
+ "bank_lobby": {
+  "category": "ambience",
+  "files": [
+   "sfx/s3d/ambience/bank_lobby_1.wav",
+   "sfx/s3d/ambience/bank_lobby_2.wav"
+  ],
+  "license": "Mixkit Sound Effects Free License (free for commercial use, no attribution) \u2014 https://mixkit.co/license/#sfxFree",
+  "source": "https://mixkit.co/free-sound-effects/lobby/ #454 | https://mixkit.co/free-sound-effects/lobby/ #453"
+ },
+ "bar_grow": {
+  "category": "ui",
+  "files": [
+   "sfx/s3d/ui/bar_grow_1.wav",
+   "sfx/s3d/ui/bar_grow_2.wav",
+   "sfx/s3d/ui/bar_grow_3.wav",
+   "sfx/s3d/ui/bar_grow_4.wav"
+  ],
+  "license": "Mixkit Sound Effects Free License (free for commercial use, no attribution) \u2014 https://mixkit.co/license/#sfxFree",
+  "source": "https://mixkit.co/free-sound-effects/magic/ #2888 | https://mixkit.co/free-sound-effects/magic/ #1528 | https://mixkit.co/free-sound-effects/magic/ #2600 | https://mixkit.co/free-sound-effects/magic/ #2583"
+ },
+ "break_glass": {
+  "category": "impact",
+  "files": [
+   "sfx/s3d/impact/break_glass_1.wav",
+   "sfx/s3d/impact/break_glass_2.wav",
+   "sfx/s3d/impact/break_glass_3.wav"
+  ],
+  "license": "Mixkit Sound Effects Free License (free for commercial use, no attribution) \u2014 https://mixkit.co/license/#sfxFree",
+  "source": "https://mixkit.co/free-sound-effects/glass/ #759 | https://mixkit.co/free-sound-effects/glass/ #172 | https://mixkit.co/free-sound-effects/glass/ #677"
+ },
+ "cafe": {
+  "category": "ambience",
+  "files": [
+   "sfx/s3d/ambience/cafe_1.wav",
+   "sfx/s3d/ambience/cafe_2.wav"
+  ],
+  "license": "Mixkit Sound Effects Free License (free for commercial use, no attribution) \u2014 https://mixkit.co/license/#sfxFree",
+  "source": "https://mixkit.co/free-sound-effects/restaurant/ #444 | https://mixkit.co/free-sound-effects/restaurant/ #452"
+ },
+ "card_tap": {
+  "category": "ui",
+  "files": [
+   "sfx/s3d/ui/card_tap_1.wav",
+   "sfx/s3d/ui/card_tap_2.wav",
+   "sfx/s3d/ui/card_tap_3.wav",
+   "sfx/s3d/ui/card_tap_4.wav"
+  ],
+  "license": "Mixkit Sound Effects Free License (free for commercial use, no attribution) \u2014 https://mixkit.co/license/#sfxFree",
+  "source": "https://mixkit.co/free-sound-effects/notification/ #1073 | https://mixkit.co/free-sound-effects/notification/ #221 | https://mixkit.co/free-sound-effects/notification/ #2844 | https://mixkit.co/free-sound-effects/notification/ #2866"
+ },
+ "cash_count": {
+  "category": "foley",
+  "files": [
+   "sfx/s3d/foley/cash_count_1.wav",
+   "sfx/s3d/foley/cash_count_2.wav",
+   "sfx/s3d/foley/cash_count_3.wav",
+   "sfx/s3d/foley/cash_count_4.wav"
+  ],
+  "license": "Mixkit Sound Effects Free License (free for commercial use, no attribution) \u2014 https://mixkit.co/license/#sfxFree",
+  "source": "https://mixkit.co/free-sound-effects/paper/ #1102 | https://mixkit.co/free-sound-effects/paper/ #1102 | https://mixkit.co/free-sound-effects/paper/ #1102 | https://mixkit.co/free-sound-effects/paper/ #2380"
+ },
+ "chair": {
+  "category": "foley",
+  "files": [
+   "sfx/s3d/foley/chair_1.wav",
+   "sfx/s3d/foley/chair_2.wav",
+   "sfx/s3d/foley/chair_3.wav",
+   "sfx/s3d/foley/chair_4.wav"
+  ],
+  "license": "Mixkit Sound Effects Free License (free for commercial use, no attribution) \u2014 https://mixkit.co/license/#sfxFree",
+  "source": "https://mixkit.co/free-sound-effects/wood/ #1016 | https://mixkit.co/free-sound-effects/wood/ #178 | https://mixkit.co/free-sound-effects/wood/ #3157 | https://mixkit.co/free-sound-effects/wood/ #176"
+ },
+ "coin_drop": {
+  "category": "foley",
+  "files": [
+   "sfx/s3d/foley/coin_drop_1.wav",
+   "sfx/s3d/foley/coin_drop_2.wav",
+   "sfx/s3d/foley/coin_drop_3.wav",
+   "sfx/s3d/foley/coin_drop_4.wav"
+  ],
+  "license": "Mixkit Sound Effects Free License (free for commercial use, no attribution) \u2014 https://mixkit.co/license/#sfxFree",
+  "source": "https://mixkit.co/free-sound-effects/coin/ #3183 | https://mixkit.co/free-sound-effects/coin/ #2003 | https://mixkit.co/free-sound-effects/coin/ #1993 | https://mixkit.co/free-sound-effects/coin/ #1939"
+ },
+ "coin_pile": {
+  "category": "foley",
+  "files": [
+   "sfx/s3d/foley/coin_pile_1.wav",
+   "sfx/s3d/foley/coin_pile_2.wav",
+   "sfx/s3d/foley/coin_pile_3.wav",
+   "sfx/s3d/foley/coin_pile_4.wav"
+  ],
+  "license": "Mixkit Sound Effects Free License (free for commercial use, no attribution) \u2014 https://mixkit.co/license/#sfxFree",
+  "source": "https://mixkit.co/free-sound-effects/coins/ #3187 | https://mixkit.co/free-sound-effects/coins/ #1989 | https://mixkit.co/free-sound-effects/coins/ #1993 | https://mixkit.co/free-sound-effects/coins/ #2003"
+ },
+ "confetti": {
+  "category": "impact",
+  "files": [
+   "sfx/s3d/impact/confetti_1.wav",
+   "sfx/s3d/impact/confetti_2.wav",
+   "sfx/s3d/impact/confetti_3.wav",
+   "sfx/s3d/impact/confetti_4.wav"
+  ],
+  "license": "Mixkit Sound Effects Free License (free for commercial use, no attribution) \u2014 https://mixkit.co/license/#sfxFree",
+  "source": "https://mixkit.co/free-sound-effects/party/ #530 | https://mixkit.co/free-sound-effects/party/ #979 | https://mixkit.co/free-sound-effects/party/ #980 | https://mixkit.co/free-sound-effects/party/ #2359"
+ },
+ "counter_tick": {
+  "category": "ui",
+  "files": [
+   "sfx/s3d/ui/counter_tick_1.wav",
+   "sfx/s3d/ui/counter_tick_2.wav",
+   "sfx/s3d/ui/counter_tick_3.wav",
+   "sfx/s3d/ui/counter_tick_4.wav"
+  ],
+  "license": "Mixkit Sound Effects Free License (free for commercial use, no attribution) \u2014 https://mixkit.co/license/#sfxFree",
+  "source": "https://mixkit.co/free-sound-effects/tick/ #1061 | https://mixkit.co/free-sound-effects/tick/ #1054 | https://mixkit.co/free-sound-effects/tick/ #1053 | https://mixkit.co/free-sound-effects/tick/ #1062"
+ },
+ "crack": {
+  "category": "impact",
+  "files": [
+   "sfx/s3d/impact/crack_1.wav",
+   "sfx/s3d/impact/crack_2.wav",
+   "sfx/s3d/impact/crack_3.wav",
+   "sfx/s3d/impact/crack_4.wav"
+  ],
+  "license": "Mixkit Sound Effects Free License (free for commercial use, no attribution) \u2014 https://mixkit.co/license/#sfxFree",
+  "source": "https://mixkit.co/free-sound-effects/wood/ #2945 | https://mixkit.co/free-sound-effects/wood/ #2943 | https://mixkit.co/free-sound-effects/wood/ #3208 | https://mixkit.co/free-sound-effects/wood/ #3143"
+ },
+ "crowd_cheer_small": {
+  "category": "foley",
+  "files": [
+   "sfx/s3d/foley/crowd_cheer_small_1.wav",
+   "sfx/s3d/foley/crowd_cheer_small_2.wav",
+   "sfx/s3d/foley/crowd_cheer_small_3.wav",
+   "sfx/s3d/foley/crowd_cheer_small_4.wav"
+  ],
+  "license": "Mixkit Sound Effects Free License (free for commercial use, no attribution) \u2014 https://mixkit.co/license/#sfxFree",
+  "source": "https://mixkit.co/free-sound-effects/cheering/ #518 | https://mixkit.co/free-sound-effects/cheering/ #531 | https://mixkit.co/free-sound-effects/cheering/ #459 | https://mixkit.co/free-sound-effects/cheering/ #437"
+ },
+ "cup_set": {
+  "category": "foley",
+  "files": [
+   "sfx/s3d/foley/cup_set_1.wav",
+   "sfx/s3d/foley/cup_set_2.wav",
+   "sfx/s3d/foley/cup_set_3.wav",
+   "sfx/s3d/foley/cup_set_4.wav"
+  ],
+  "license": "Mixkit Sound Effects Free License (free for commercial use, no attribution) \u2014 https://mixkit.co/license/#sfxFree",
+  "source": "https://mixkit.co/free-sound-effects/kitchen/ #1799 | https://mixkit.co/free-sound-effects/kitchen/ #2934 | https://mixkit.co/free-sound-effects/kitchen/ #2933 | https://mixkit.co/free-sound-effects/kitchen/ #2935"
+ },
+ "door_close": {
+  "category": "foley",
+  "files": [
+   "sfx/s3d/foley/door_close_1.wav",
+   "sfx/s3d/foley/door_close_2.wav",
+   "sfx/s3d/foley/door_close_3.wav",
+   "sfx/s3d/foley/door_close_4.wav"
+  ],
+  "license": "Mixkit Sound Effects Free License (free for commercial use, no attribution) \u2014 https://mixkit.co/license/#sfxFree",
+  "source": "https://mixkit.co/free-sound-effects/door/ #196 | https://mixkit.co/free-sound-effects/door/ #194 | https://mixkit.co/free-sound-effects/door/ #189 | https://mixkit.co/free-sound-effects/door/ #192"
+ },
+ "door_open": {
+  "category": "foley",
+  "files": [
+   "sfx/s3d/foley/door_open_1.wav",
+   "sfx/s3d/foley/door_open_2.wav",
+   "sfx/s3d/foley/door_open_3.wav",
+   "sfx/s3d/foley/door_open_4.wav"
+  ],
+  "license": "Mixkit Sound Effects Free License (free for commercial use, no attribution) \u2014 https://mixkit.co/license/#sfxFree",
+  "source": "https://mixkit.co/free-sound-effects/door/ #195 | https://mixkit.co/free-sound-effects/door/ #191 | https://mixkit.co/free-sound-effects/door/ #199 | https://mixkit.co/free-sound-effects/door/ #193"
+ },
+ "footsteps_street": {
+  "category": "foley",
+  "files": [
+   "sfx/s3d/foley/footsteps_street_1.wav",
+   "sfx/s3d/foley/footsteps_street_2.wav",
+   "sfx/s3d/foley/footsteps_street_3.wav",
+   "sfx/s3d/foley/footsteps_street_4.wav"
+  ],
+  "license": "Mixkit Sound Effects Free License (free for commercial use, no attribution) \u2014 https://mixkit.co/license/#sfxFree",
+  "source": "https://mixkit.co/free-sound-effects/footsteps/ #542 | https://mixkit.co/free-sound-effects/footsteps/ #1274 | https://mixkit.co/free-sound-effects/footsteps/ #1274 | https://mixkit.co/free-sound-effects/footsteps/ #535"
+ },
+ "footsteps_wood": {
+  "category": "foley",
+  "files": [
+   "sfx/s3d/foley/footsteps_wood_1.wav",
+   "sfx/s3d/foley/footsteps_wood_2.wav",
+   "sfx/s3d/foley/footsteps_wood_3.wav",
+   "sfx/s3d/foley/footsteps_wood_4.wav"
+  ],
+  "license": "Mixkit Sound Effects Free License (free for commercial use, no attribution) \u2014 https://mixkit.co/license/#sfxFree",
+  "source": "https://mixkit.co/free-sound-effects/footsteps/ #543 | https://mixkit.co/free-sound-effects/footsteps/ #543 | https://mixkit.co/free-sound-effects/footsteps/ #1270 | https://mixkit.co/free-sound-effects/footsteps/ #1269"
+ },
+ "glass_set": {
+  "category": "foley",
+  "files": [
+   "sfx/s3d/foley/glass_set_1.wav",
+   "sfx/s3d/foley/glass_set_2.wav",
+   "sfx/s3d/foley/glass_set_3.wav",
+   "sfx/s3d/foley/glass_set_4.wav"
+  ],
+  "license": "Mixkit Sound Effects Free License (free for commercial use, no attribution) \u2014 https://mixkit.co/license/#sfxFree",
+  "source": "https://mixkit.co/free-sound-effects/glass/ #2836 | https://mixkit.co/free-sound-effects/glass/ #154 | https://mixkit.co/free-sound-effects/glass/ #2936 | https://mixkit.co/free-sound-effects/glass/ #2183"
+ },
+ "home_quiet": {
+  "category": "ambience",
+  "files": [
+   "sfx/s3d/ambience/home_quiet_1.wav",
+   "sfx/s3d/ambience/home_quiet_2.wav"
+  ],
+  "license": "Mixkit Sound Effects Free License (free for commercial use, no attribution) \u2014 https://mixkit.co/license/#sfxFree",
+  "source": "https://mixkit.co/free-sound-effects/room-tone/ #3080 | https://mixkit.co/free-sound-effects/room-tone/ #371"
+ },
+ "keys": {
+  "category": "foley",
+  "files": [
+   "sfx/s3d/foley/keys_1.wav",
+   "sfx/s3d/foley/keys_2.wav",
+   "sfx/s3d/foley/keys_3.wav",
+   "sfx/s3d/foley/keys_4.wav"
+  ],
+  "license": "Mixkit Sound Effects Free License (free for commercial use, no attribution) \u2014 https://mixkit.co/license/#sfxFree",
+  "source": "https://mixkit.co/free-sound-effects/keys/ #2839 | https://mixkit.co/free-sound-effects/keys/ #1558 | https://mixkit.co/free-sound-effects/keys/ #2838 | https://mixkit.co/free-sound-effects/keys/ #1625"
+ },
+ "label_pop": {
+  "category": "ui",
+  "files": [
+   "sfx/s3d/ui/label_pop_1.wav",
+   "sfx/s3d/ui/label_pop_2.wav",
+   "sfx/s3d/ui/label_pop_3.wav",
+   "sfx/s3d/ui/label_pop_4.wav"
+  ],
+  "license": "Mixkit Sound Effects Free License (free for commercial use, no attribution) \u2014 https://mixkit.co/license/#sfxFree",
+  "source": "https://mixkit.co/free-sound-effects/click/ #3005 | https://mixkit.co/free-sound-effects/click/ #1124 | https://mixkit.co/free-sound-effects/click/ #2568 | https://mixkit.co/free-sound-effects/click/ #1120"
+ },
+ "notification": {
+  "category": "ui",
+  "files": [
+   "sfx/s3d/ui/notification_1.wav",
+   "sfx/s3d/ui/notification_2.wav",
+   "sfx/s3d/ui/notification_3.wav",
+   "sfx/s3d/ui/notification_4.wav"
+  ],
+  "license": "Mixkit Sound Effects Free License (free for commercial use, no attribution) \u2014 https://mixkit.co/license/#sfxFree",
+  "source": "https://mixkit.co/free-sound-effects/notification/ #2354 | https://mixkit.co/free-sound-effects/notification/ #2357 | https://mixkit.co/free-sound-effects/notification/ #2356 | https://mixkit.co/free-sound-effects/notification/ #951"
+ },
+ "office": {
+  "category": "ambience",
+  "files": [
+   "sfx/s3d/ambience/office_1.wav"
+  ],
+  "license": "Mixkit Sound Effects Free License (free for commercial use, no attribution) \u2014 https://mixkit.co/license/#sfxFree",
+  "source": "https://mixkit.co/free-sound-effects/office/ #447"
+ },
+ "page_flip": {
+  "category": "foley",
+  "files": [
+   "sfx/s3d/foley/page_flip_1.wav",
+   "sfx/s3d/foley/page_flip_2.wav",
+   "sfx/s3d/foley/page_flip_3.wav",
+   "sfx/s3d/foley/page_flip_4.wav"
+  ],
+  "license": "Mixkit Sound Effects Free License (free for commercial use, no attribution) \u2014 https://mixkit.co/license/#sfxFree",
+  "source": "https://mixkit.co/free-sound-effects/page/ #1104 | https://mixkit.co/free-sound-effects/page/ #1105 | https://mixkit.co/free-sound-effects/page/ #1101 | https://mixkit.co/free-sound-effects/page/ #1103"
+ },
+ "paper": {
+  "category": "foley",
+  "files": [
+   "sfx/s3d/foley/paper_1.wav",
+   "sfx/s3d/foley/paper_2.wav",
+   "sfx/s3d/foley/paper_3.wav",
+   "sfx/s3d/foley/paper_4.wav"
+  ],
+  "license": "Mixkit Sound Effects Free License (free for commercial use, no attribution) \u2014 https://mixkit.co/license/#sfxFree",
+  "source": "https://mixkit.co/free-sound-effects/paper/ #1530 | https://mixkit.co/free-sound-effects/paper/ #2386 | https://mixkit.co/free-sound-effects/paper/ #2384 | https://mixkit.co/free-sound-effects/paper/ #2379"
+ },
+ "park": {
+  "category": "ambience",
+  "files": [
+   "sfx/s3d/ambience/park_1.wav",
+   "sfx/s3d/ambience/park_2.wav"
+  ],
+  "license": "Mixkit Sound Effects Free License (free for commercial use, no attribution) \u2014 https://mixkit.co/license/#sfxFree",
+  "source": "https://mixkit.co/free-sound-effects/park/ #367 | https://mixkit.co/free-sound-effects/park/ #2932"
+ },
+ "phone_buzz": {
+  "category": "ui",
+  "files": [
+   "sfx/s3d/ui/phone_buzz_1.wav",
+   "sfx/s3d/ui/phone_buzz_2.wav",
+   "sfx/s3d/ui/phone_buzz_3.wav"
+  ],
+  "license": "own work (ffmpeg synthesis)",
+  "source": "synthesised (own work) | synthesised (own work) | synthesised (own work)"
+ },
+ "pop": {
+  "category": "ui",
+  "files": [
+   "sfx/s3d/ui/pop_1.wav",
+   "sfx/s3d/ui/pop_2.wav",
+   "sfx/s3d/ui/pop_3.wav",
+   "sfx/s3d/ui/pop_4.wav",
+   "sfx/s3d/ui/pop_5.wav"
+  ],
+  "license": "Mixkit Sound Effects Free License (free for commercial use, no attribution) \u2014 https://mixkit.co/license/#sfxFree",
+  "source": "https://mixkit.co/free-sound-effects/pop/ #2358 | https://mixkit.co/free-sound-effects/pop/ #2364 | https://mixkit.co/free-sound-effects/pop/ #3192 | https://mixkit.co/free-sound-effects/pop/ #731 | https://mixkit.co/free-sound-effects/pop/ #3069"
+ },
+ "register": {
+  "category": "foley",
+  "files": [
+   "sfx/s3d/foley/register_1.wav",
+   "sfx/s3d/foley/register_2.wav",
+   "sfx/s3d/foley/register_3.wav",
+   "sfx/s3d/foley/register_4.wav"
+  ],
+  "license": "Mixkit Sound Effects Free License (free for commercial use, no attribution) \u2014 https://mixkit.co/license/#sfxFree",
+  "source": "https://mixkit.co/free-sound-effects/money/ #2000 | https://mixkit.co/free-sound-effects/money/ #1999 | https://mixkit.co/free-sound-effects/money/ #1936 | https://mixkit.co/free-sound-effects/money/ #1992"
+ },
+ "sigh_room": {
+  "category": "foley",
+  "files": [
+   "sfx/s3d/foley/sigh_room_1.wav",
+   "sfx/s3d/foley/sigh_room_2.wav",
+   "sfx/s3d/foley/sigh_room_3.wav"
+  ],
+  "license": "Mixkit Sound Effects Free License (free for commercial use, no attribution) \u2014 https://mixkit.co/license/#sfxFree",
+  "source": "https://mixkit.co/free-sound-effects/crowd/ #469 | https://mixkit.co/free-sound-effects/crowd/ #469 | https://mixkit.co/free-sound-effects/crowd/ #469"
+ },
+ "sparkle": {
+  "category": "ui",
+  "files": [
+   "sfx/s3d/ui/sparkle_1.wav",
+   "sfx/s3d/ui/sparkle_2.wav",
+   "sfx/s3d/ui/sparkle_3.wav",
+   "sfx/s3d/ui/sparkle_4.wav"
+  ],
+  "license": "Mixkit Sound Effects Free License (free for commercial use, no attribution) \u2014 https://mixkit.co/license/#sfxFree",
+  "source": "https://mixkit.co/free-sound-effects/sparkle/ #3083 | https://mixkit.co/free-sound-effects/sparkle/ #3062 | https://mixkit.co/free-sound-effects/sparkle/ #871 | https://mixkit.co/free-sound-effects/sparkle/ #866"
+ },
+ "squash_bounce": {
+  "category": "impact",
+  "files": [
+   "sfx/s3d/impact/squash_bounce_1.wav",
+   "sfx/s3d/impact/squash_bounce_2.wav",
+   "sfx/s3d/impact/squash_bounce_3.wav",
+   "sfx/s3d/impact/squash_bounce_4.wav"
+  ],
+  "license": "Mixkit Sound Effects Free License (free for commercial use, no attribution) \u2014 https://mixkit.co/license/#sfxFree",
+  "source": "https://mixkit.co/free-sound-effects/cartoon/ #2894 | https://mixkit.co/free-sound-effects/cartoon/ #2895 | https://mixkit.co/free-sound-effects/cartoon/ #1013 | https://mixkit.co/free-sound-effects/cartoon/ #1018"
+ },
+ "stamp": {
+  "category": "impact",
+  "files": [
+   "sfx/s3d/impact/stamp_1.wav",
+   "sfx/s3d/impact/stamp_2.wav",
+   "sfx/s3d/impact/stamp_3.wav",
+   "sfx/s3d/impact/stamp_4.wav"
+  ],
+  "license": "Mixkit Sound Effects Free License (free for commercial use, no attribution) \u2014 https://mixkit.co/license/#sfxFree",
+  "source": "https://mixkit.co/free-sound-effects/hit/ #2182 | https://mixkit.co/free-sound-effects/hit/ #2167 | https://mixkit.co/free-sound-effects/hit/ #2073 | https://mixkit.co/free-sound-effects/hit/ #2150"
+ },
+ "street_day": {
+  "category": "ambience",
+  "files": [
+   "sfx/s3d/ambience/street_day_1.wav",
+   "sfx/s3d/ambience/street_day_2.wav"
+  ],
+  "license": "Mixkit Sound Effects Free License (free for commercial use, no attribution) \u2014 https://mixkit.co/license/#sfxFree",
+  "source": "https://mixkit.co/free-sound-effects/street/ #2505 | https://mixkit.co/free-sound-effects/street/ #375"
+ },
+ "street_night": {
+  "category": "ambience",
+  "files": [
+   "sfx/s3d/ambience/street_night_1.wav"
+  ],
+  "license": "Mixkit Sound Effects Free License (free for commercial use, no attribution) \u2014 https://mixkit.co/license/#sfxFree",
+  "source": "https://mixkit.co/free-sound-effects/night/ #2678"
+ },
+ "thud_soft": {
+  "category": "impact",
+  "files": [
+   "sfx/s3d/impact/thud_soft_1.wav",
+   "sfx/s3d/impact/thud_soft_2.wav",
+   "sfx/s3d/impact/thud_soft_3.wav",
+   "sfx/s3d/impact/thud_soft_4.wav"
+  ],
+  "license": "Mixkit Sound Effects Free License (free for commercial use, no attribution) \u2014 https://mixkit.co/license/#sfxFree",
+  "source": "https://mixkit.co/free-sound-effects/thud/ #754 | https://mixkit.co/free-sound-effects/thud/ #2498 | https://mixkit.co/free-sound-effects/thud/ #3088 | https://mixkit.co/free-sound-effects/thud/ #2151"
+ },
+ "typing": {
+  "category": "foley",
+  "files": [
+   "sfx/s3d/foley/typing_1.wav",
+   "sfx/s3d/foley/typing_2.wav",
+   "sfx/s3d/foley/typing_3.wav",
+   "sfx/s3d/foley/typing_4.wav"
+  ],
+  "license": "Mixkit Sound Effects Free License (free for commercial use, no attribution) \u2014 https://mixkit.co/license/#sfxFree",
+  "source": "https://mixkit.co/free-sound-effects/typing/ #1391 | https://mixkit.co/free-sound-effects/typing/ #2532 | https://mixkit.co/free-sound-effects/typing/ #1386 | https://mixkit.co/free-sound-effects/typing/ #2531"
+ }
+}
