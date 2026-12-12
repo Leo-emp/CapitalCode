@@ -13,7 +13,7 @@ import { execFileSync, spawnSync } from 'node:child_process'
 import { join } from 'node:path'
 import { register } from '../cli'
 import { loadJob, markStep, readJson } from '../jobs'
-import { beatsCheck, chunkRanges, FINAL_LUFS, JOBS_ROOT, prepS3d, REF7_FRAMES } from '../s3d'
+import { beatsCheck, chunkRanges, FINAL_LUFS, JOBS_ROOT, prepS3d, REF7_FRAMES, REF7_VIDEO } from '../s3d'
 import { refuse, result } from '../result'
 import { checkIsolation } from '../gates/s3dIsolation'
 import { duration, lufs, normalize, SLOW_LIMIT } from '../audio'
@@ -31,6 +31,22 @@ const bundle = (dir: string) => {
   if (!run(['remotion', 'bundle', 'art/s3d/index.tsx', `--out-dir=${out}`, '--log=error'])) refuse('bundle failed')
   return out
 }
+
+// # motion meter (scripts/motion-meter.py): still windows vs 0.35 × ref7's median motion
+const motionStill = (file: string, out: string) => {
+  const r = JSON.parse(execFileSync('python', ['scripts/motion-meter.py', file, '--ref', REF7_VIDEO], { encoding: 'utf8', maxBuffer: 64 << 20 }))
+  writeFileSync(out, JSON.stringify(r, null, 1))
+  return r.still as { from: number; to: number }[]
+}
+
+register('s3d-motion', 's3d-motion <job> [video]  — motion meter: lists any still 1 s stretches (default: <job>/final.mp4)', (a) => {
+  const [dir, file] = a
+  if (!dir) refuse('usage: s3d-motion <job> [video]')
+  mkdirSync(join(dir, 'qa'), { recursive: true })
+  const still = motionStill(file ?? join(dir, 'final.mp4'), join(dir, 'qa', 'motion.json'))
+  if (still.length) refuse(`still stretches: ${still.map((x) => `${x.from}–${x.to} s`).join(', ')}`)
+  result({ ok: true, report: join(dir, 'qa', 'motion.json') })
+})
 
 register('s3d-prep', 's3d-prep <job> <name>  — 3D Short: voice + timings → public/s3d/<name>/ + art/s3d/jobs/<name>/data.json', (a) => {
   const [dir, name] = a
@@ -98,6 +114,8 @@ register('s3d-render', 's3d-render <job> <CompId>  — chunked silent render, so
   execFileSync('python', ['scripts/ink-sheet.py', '--video', fin, join(dir, 'qa', 'sheet_1fps.jpg')], { stdio: 'inherit' })
   const got = lufs(fin)
   if (!(Math.abs(got - FINAL_LUFS) <= 0.7)) refuse(`final loudness ${got} LUFS, wanted ${FINAL_LUFS} ±0.7`)
+  const still = motionStill(fin, join(dir, 'qa', 'motion.json'))
+  if (still.length) refuse(`final.mp4 written, but still stretches (motion meter, spec §6b): ${still.map((x) => `${x.from}–${x.to} s`).join(', ')} — add action/camera/life there and re-render`)
   markStep(dir, 'render', { s3d: true, seconds: duration(fin), lufs: got })
   result({ ok: true, final: fin, seconds: duration(fin), lufs: got, sheet: join(dir, 'qa', 'sheet_1fps.jpg') })
 })

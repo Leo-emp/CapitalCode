@@ -11,6 +11,7 @@ import { allSentences, type ScriptDoc, type TimedWord } from './schema'
 
 export const JOBS_ROOT = join('art', 's3d', 'jobs')
 export const REF7_FRAMES = join('research', 'references', 'viral_short', 'owner_refs', 'ref7', 'frames')
+export const REF7_VIDEO = join('research', 'references', 'viral_short', 'owner_refs', 'ref7', 'ref7.mp4')
 export const FINAL_LUFS = -14
 
 // # frame ranges for a chunked render (inclusive ends)
