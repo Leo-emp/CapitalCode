@@ -108,11 +108,13 @@ register('s3d-render', 's3d-render <job> <CompId>  — chunked silent render, so
   const b = bundle(dir), cdir = join(dir, 's3d_chunks')
   mkdirSync(cdir, { recursive: true })
   const list: string[] = []
-  for (const [s, e] of chunkRanges(data.frames)) {
+  // # low-memory laptop: S3D_CONCURRENCY (default 1) + S3D_CHUNK (default 300 frames)
+  const conc = process.env.S3D_CONCURRENCY ?? '1'
+  for (const [s, e] of chunkRanges(data.frames, Number(process.env.S3D_CHUNK ?? 300))) {
     const f = join(cdir, `c_${s}-${e}.mp4`)
     let ok = existsSync(f)
     for (let tryN = 1; !ok && tryN <= 3; tryN++) {
-      ok = run(['remotion', 'render', b, id, f, `--frames=${s}-${e}`, '--gl=angle', '--concurrency=3', '--muted', '--log=error'])
+      ok = run(['remotion', 'render', b, id, f, `--frames=${s}-${e}`, '--gl=angle', `--concurrency=${conc}`, '--muted', '--log=error'])
       if (!ok) rmSync(f, { force: true })
     }
     if (!ok) refuse(`chunk ${s}-${e} failed 3 times — nothing stitched`)
