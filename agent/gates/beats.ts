@@ -10,10 +10,12 @@ import { allSentences, type ScriptDoc, type TimedWord } from '../schema'
 
 export type Overlay = { kind: 'hud' | 'label' | 'badge'; text: string }
 // # a moment = a second action inside the same sentence, on a spoken word (nth occurrence, default 1)
-export type Moment = { word: string; nth?: number; state?: string; action: string }
+export type Moment = { word: string; nth?: number; state?: string; action: string; sfx?: string }
 export type Beat = {
   sid: string; set: string; state: string; action: string; cam: string
   overlays?: Overlay[]; moments?: Moment[]
+  sfx?: { cue: string; word?: string; nth?: number; at?: number }[] // # sound cues (agent/sound.ts): on a word, or `at` s after the line starts
+  ambience?: string                                               // # ambience bed for this line (library.json, category ambience)
 }
 
 export const CAMS = ['drift', 'dollyIn', 'orbit', 'craneUp', 'follow', 'chain', 'hold-change'] as const

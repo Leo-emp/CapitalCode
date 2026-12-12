@@ -13,7 +13,10 @@ import { execFileSync, spawnSync } from 'node:child_process'
 import { join } from 'node:path'
 import { register } from '../cli'
 import { loadJob, markStep, readJson } from '../jobs'
-import { beatsCheck, chunkRanges, FINAL_LUFS, JOBS_ROOT, prepS3d, REF7_FRAMES, REF7_VIDEO } from '../s3d'
+import { beatsCheck, chunkRanges, FINAL_LUFS, JOBS_ROOT, prepS3d, REF7_FRAMES, REF7_VIDEO, SFX_LIBRARY } from '../s3d'
+import { mixSound, planSound, type Library } from '../sound'
+import type { Beat } from '../gates/beats'
+import type { TimedWord } from '../schema'
 import { refuse, result } from '../result'
 import { checkIsolation } from '../gates/s3dIsolation'
 import { duration, lufs, normalize, SLOW_LIMIT } from '../audio'
@@ -61,6 +64,20 @@ register('s3d-beats', 's3d-beats <job>  — beat sheet gate: an action per line,
   const r = beatsCheck(dir)
   if (!r.ok) refuse(r.problems.join('\n'))
   result({ ok: true })
+})
+
+register('s3d-sound', 's3d-sound <job> [seed]  — sound plan + mix (voice, beds, hits) → <job>/sound/plan.json + mix.wav', (a) => {
+  const [dir, seedArg] = a
+  if (!dir) refuse('usage: s3d-sound <job> [seed]')
+  const r = beatsCheck(dir)
+  if (!r.ok) refuse(r.problems.join('\n'))
+  const name = nameOf(dir)
+  const data = readJson<{ frames: number; voice: string }>(join(JOBS_ROOT, name, 'data.json'))
+  const plan = planSound(readJson<Beat[]>(join(dir, 'beats.json')), readJson<TimedWord[]>(join(dir, 'words.json')), readJson<Library>(SFX_LIBRARY), Number(seedArg ?? 1))
+  mkdirSync(join(dir, 'sound'), { recursive: true })
+  writeFileSync(join(dir, 'sound', 'plan.json'), JSON.stringify(plan, null, 1))
+  mixSound(plan, join('public', data.voice), data.frames / 30, join(dir, 'sound', 'mix.wav'))
+  result({ ok: true, hits: plan.hits.length, beds: plan.beds.length, mix: join(dir, 'sound', 'mix.wav') })
 })
 
 register('s3d-stills', 's3d-stills <job> <CompId> <frame…> [--ref=i,j…]  — stills + compare.jpg beside ref7 frames', (a) => {

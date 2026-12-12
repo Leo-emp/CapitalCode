@@ -7,12 +7,14 @@ import { join } from 'node:path'
 import { isDone, loadJob, readJson, writeJson } from './jobs'
 import { refuse } from './result'
 import { gateBeats, type Beat } from './gates/beats'
+import { soundProblems, type Library } from './sound'
 import { allSentences, type ScriptDoc, type TimedWord } from './schema'
 
 export const JOBS_ROOT = join('art', 's3d', 'jobs')
 export const REF7_FRAMES = join('research', 'references', 'viral_short', 'owner_refs', 'ref7', 'frames')
 export const REF7_VIDEO = join('research', 'references', 'viral_short', 'owner_refs', 'ref7', 'ref7.mp4')
 export const FINAL_LUFS = -14
+export const SFX_LIBRARY = join('public', 'sfx', 's3d', 'library.json')
 
 // # frame ranges for a chunked render (inclusive ends)
 export function chunkRanges(frames: number, size = 600): [number, number][] {
@@ -40,8 +42,12 @@ export function prepS3d(dir: string, name: string, root = '.') {
   return data
 }
 
-export function beatsCheck(dir: string) {
+export function beatsCheck(dir: string, lib = SFX_LIBRARY) {
   if (!existsSync(join(dir, 'beats.json'))) return { ok: false, problems: ['beats.json missing — write one beat per sentence'] }
-  return gateBeats(readJson<Beat[]>(join(dir, 'beats.json')), readJson<ScriptDoc>(join(dir, 'script.json')), readJson<TimedWord[]>(join(dir, 'words.json')))
+  const beats = readJson<Beat[]>(join(dir, 'beats.json'))
+  const r = gateBeats(beats, readJson<ScriptDoc>(join(dir, 'script.json')), readJson<TimedWord[]>(join(dir, 'words.json')))
+  // # sound rules (spec §6c) whenever the library is there: physical actions are heard, cues exist, no camera whooshes
+  const problems = existsSync(lib) ? [...r.problems, ...soundProblems(beats, readJson<Library>(lib))] : r.problems
+  return { ok: problems.length === 0, problems }
 }
 
