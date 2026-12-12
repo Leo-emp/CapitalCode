@@ -398,5 +398,15 @@
   ],
   "license": "Mixkit Sound Effects Free License (free for commercial use, no attribution) \u2014 https://mixkit.co/license/#sfxFree",
   "source": "https://mixkit.co/free-sound-effects/typing/ #1391 | https://mixkit.co/free-sound-effects/typing/ #2532 | https://mixkit.co/free-sound-effects/typing/ #1386 | https://mixkit.co/free-sound-effects/typing/ #2531"
+ },
+ "rain": {
+  "category": "foley",
+  "files": [
+   "sfx/s3d/foley/rain_1.wav",
+   "sfx/s3d/foley/rain_2.wav",
+   "sfx/s3d/foley/rain_3.wav"
+  ],
+  "license": "own work (ffmpeg synthesis)",
+  "source": "synthesised (own work) | synthesised (own work) | synthesised (own work)"
  }
 }

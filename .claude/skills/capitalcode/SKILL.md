@@ -13,6 +13,8 @@ only job is the final review, so run the whole pipeline without asking.
 
 **For posts/carousels ("/capitalcode post", "/capitalcode post N", "/capitalcode post <job|topic>") read `posts.md` and follow it instead of the video steps.**
 
+**For 3D Shorts Studio Shorts (owner 2026-12-12: ref7 Fintoonz look, real 3D sets + our 2D HD cast, moving camera, rich sound; "/capitalcode 3d <topic>") read `s3d.md` and follow it. Every set is written fresh for that script; never ask the owner mid-run.**
+
 - Run everything from `C:\Users\User\capitalcode`: `npx tsx agent/cli.ts <cmd>`
   (below written as `cc <cmd>`).
 - Every command ends with `RESULT_JSON: {...}`. `[REFUSED] reason` (exit 1) means
