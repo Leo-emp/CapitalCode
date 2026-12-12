@@ -6,20 +6,24 @@
 // ============================================================
 import { copyFileSync, cpSync, existsSync } from 'node:fs'
 import { join } from 'node:path'
-import { latestJob, loadJob, newJob, nextStep } from './jobs'
+import { latestJob, loadJob, newJob, nextStep, writeJson } from './jobs'
 import { refuse, result, runCommand } from './result'
+import { formatFields } from './formats'
 
 type Handler = (args: string[]) => Promise<void> | void
 export const COMMANDS: Record<string, { help: string; run: Handler }> = {
   new: {
-    help: 'new "<topic>" [--short] [--minutes=N] [--from=<long job>]  — create a job folder (--from copies that job’s sourced facts, never its footage)',
+    help: 'new "<topic>" [--short | --hero | --ink | --s3d] [--minutes=N] [--from=<long job>]  — create a job folder (--from copies that job’s sourced facts, never its footage)',
     run: (a) => {
       const from = a.find((x) => x.startsWith('--from='))?.slice(7)
       const topic = a.filter((x) => !x.startsWith('--')).join(' ').trim() || refuse('give a topic: new "<topic>"')
       if (from && !existsSync(join(from, 'facts.json'))) refuse(`--from: no facts.json in ${from}`)
       const minutes = Number(a.find((x) => x.startsWith('--minutes='))?.slice(10)) || undefined
       if (minutes !== undefined && (minutes < 3 || minutes > 15)) refuse('--minutes must be between 3 and 15')
-      const dir = newJob(topic, { kind: a.includes('--short') ? 'short' : 'long', minutes })
+      // # format flags (--hero / --ink / --s3d / --short) → job kind + job.json fields (agent/formats.ts)
+      const fmt = formatFields(a)
+      const dir = newJob(topic, { kind: fmt.short ? 'short' : 'long', minutes })
+      if (fmt.fields.format) writeJson(join(dir, 'job.json'), { ...loadJob(dir), ...fmt.fields })
       if (from) {
         copyFileSync(join(from, 'facts.json'), join(dir, 'facts.json'))
         if (existsSync(join(from, 'sources'))) cpSync(join(from, 'sources'), join(dir, 'sources'), { recursive: true })
@@ -46,6 +50,7 @@ const loadCommands = async () => {
   await import('./commands/voice')
   await import('./commands/plan')
   await import('./commands/render')
+  await import('./commands/stills')
   await import('./commands/cloud')
   await import('./commands/qa')
   await import('./commands/package')
@@ -58,6 +63,7 @@ const loadCommands = async () => {
   await import('./commands/stylebible')
   await import('./commands/archive')
   await import('./commands/post')
+  await import('./commands/ink')
 }
 
 const main = async () => {
