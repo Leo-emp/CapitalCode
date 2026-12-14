@@ -39,6 +39,10 @@ const bundle = (dir: string) => {
 const motionStill = (file: string, out: string) => {
   const r = JSON.parse(execFileSync('python', ['scripts/motion-meter.py', file, '--ref', REF7_VIDEO], { encoding: 'utf8', maxBuffer: 64 << 20 }))
   writeFileSync(out, JSON.stringify(r, null, 1))
+  // # glitches (blank frames, one-frame flashes) count as problems too: an empty frame at a shot
+  // # gap flashed in incomes3 v2 (2026-12-14) and passed every other gate
+  const g = (r.glitches ?? []) as { frame: number; kind: string }[]
+  if (g.length) refuse(`glitch frames (motion meter): ${g.slice(0, 12).map((x) => `f${x.frame} ${x.kind}`).join(', ')} — look at them, fix the cause, re-render that chunk`)
   return r.still as { from: number; to: number }[]
 }
 
