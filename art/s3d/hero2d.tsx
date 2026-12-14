@@ -78,14 +78,17 @@ export function HeroCard({ id, who = 'hero', pose, expression, frame, p, h = 1.7
   useEffect(() => {
     const handle = delayRender(`hero card ${id}`)
     const img = new Image()
+    // # bridge (Blender export) waits until no hero picture is still loading
+    const w = window as unknown as { __s3dPending?: number }; w.__s3dPending = (w.__s3dPending ?? 0) + 1
     img.onload = () => {
+      w.__s3dPending = Math.max(0, (w.__s3dPending ?? 1) - 1)
       const g = canvas.getContext('2d')!
       g.clearRect(0, 0, PX_W, PX_H); g.drawImage(img, 0, 0, PX_W, PX_H)
       texture.needsUpdate = true
       advance(performance.now()) // # draw the 3D frame again with the new picture
       continueRender(handle)
     }
-    img.onerror = () => continueRender(handle)
+    img.onerror = () => { w.__s3dPending = Math.max(0, (w.__s3dPending ?? 1) - 1); continueRender(handle) }
     img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg)
   }, [svg]) // eslint-disable-line react-hooks/exhaustive-deps
 

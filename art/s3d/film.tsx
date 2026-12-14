@@ -6,6 +6,7 @@
 //     camera is never dead still (ref6: measured motion in every shot)
 //   - S3DFilm lays shots end to end as Sequences and draws the 2D overlay
 // -----------------------------------------------------------------------------
+import { s3dMode } from './bridge'
 import React from 'react'
 import { AbsoluteFill, Sequence, useCurrentFrame, useVideoConfig, Easing } from 'remotion'
 import { S3DCanvas, type V3, type PostFXProps } from './look'
@@ -33,7 +34,7 @@ export function camAt(keys: CamKey[], u: number, ease = EASE) {
   return { pos: lerp3(a.pos, b.pos, k), look: lerp3(a.look, b.look, k), fov: lerp(a.fov ?? 35, b.fov ?? 35, k) }
 }
 
-function ShotView({ shot }: { shot: Shot }) {
+function ShotView({ shot, start = 0 }: { shot: Shot; start?: number }) {
   const frame = useCurrentFrame()
   const { fps } = useVideoConfig()
   const dur = (shot.to - shot.from) * fps
@@ -47,7 +48,8 @@ function ShotView({ shot }: { shot: Shot }) {
   const look: V3 = [c.look[0] + Math.sin(tt * 1.1 + 3) * 0.008 * s, c.look[1] + Math.sin(tt * 0.8 + 1) * 0.006 * s, c.look[2]]
   const ctx: ShotCtx = { f: frame, t, u, T: (sec: number) => Math.round((sec - shot.from) * fps) }
   return (
-    <S3DCanvas pos={pos} look={look} fov={c.fov} exposure={shot.exposure ?? 1} post={{ ...shot.post, ...(shot.postAt?.(u) ?? {}), frame }}>
+    <S3DCanvas pos={pos} look={look} fov={c.fov} exposure={shot.exposure ?? 1} post={{ ...shot.post, ...(shot.postAt?.(u) ?? {}), frame }}
+      dump={s3dMode() === 'dump' ? { frame: start + frame, shot: shot.id, post: { ...(shot.postAt?.(u) ?? {}), look } } : undefined}>
       {shot.scene(ctx)}
     </S3DCanvas>
   )
@@ -68,14 +70,16 @@ export function shotSpans(shots: Shot[], fps: number, total: number) {
 export function S3DFilm({ shots, overlay }: { shots: Shot[]; overlay?: React.ReactNode }) {
   const { fps, durationInFrames } = useVideoConfig()
   const spans = shotSpans(shots, fps, durationInFrames)
+  // # bridge modes: "overlay" = only the 2D layer on transparent (laid over the Blender video)
+  if (s3dMode() === 'overlay') return <AbsoluteFill>{overlay}</AbsoluteFill>
   return (
     <AbsoluteFill style={{ background: '#1b1410' }}>
       {shots.map((s, i) => (
         <Sequence key={s.id} from={spans[i].start} durationInFrames={spans[i].dur}>
-          <ShotView shot={s} />
+          <ShotView shot={s} start={spans[i].start} />
         </Sequence>
       ))}
-      {overlay}
+      {s3dMode() === 'dump' ? null : overlay}
     </AbsoluteFill>
   )
 }

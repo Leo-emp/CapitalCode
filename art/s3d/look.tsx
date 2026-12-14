@@ -10,6 +10,7 @@
 //   - S3DCanvas: Three.js canvas inside Remotion + camera rig + our own PostFX
 //     (bloom, optional depth-of-field, warm grade, vignette, film grain)
 // -----------------------------------------------------------------------------
+import { Dumper } from './bridge'
 import React, { useEffect, useMemo } from 'react'
 import * as THREE from 'three'
 import { ThreeCanvas } from '@remotion/three'
@@ -240,8 +241,9 @@ function GLSetup({ exposure }: { exposure: number }) {
   return null
 }
 
-export function S3DCanvas({ pos, look, fov = 35, near = 0.05, far = 300, exposure = 0.72, post, children }: {
+export function S3DCanvas({ pos, look, fov = 35, near = 0.05, far = 300, exposure = 0.72, post, dump, children }: {
   pos: V3; look: V3; fov?: number; near?: number; far?: number; exposure?: number; post?: PostFXProps; children: React.ReactNode
+  dump?: { frame: number; shot: string; post?: Record<string, unknown> } // # Blender bridge: record this frame (no post FX)
 }) {
   const { width, height } = useVideoConfig()
   return (
@@ -249,7 +251,7 @@ export function S3DCanvas({ pos, look, fov = 35, near = 0.05, far = 300, exposur
       <GLSetup exposure={exposure} />
       <CameraRig pos={pos} look={look} fov={fov} />
       {children}
-      <PostFX {...post} />
+      {dump ? <Dumper {...dump} /> : <PostFX {...post} />}
     </ThreeCanvas>
   )
 }
