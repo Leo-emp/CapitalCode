@@ -26,7 +26,7 @@ const T = {
 function panels(t: number): PanelSpec[] {
   // # JOB: counts to $120 on "twenty", then to $2,400 on "two"; greys out on "stops", back on at the machine
   const job = t < T.jobOn ? null : t < T.jobDay ? 15 * easeOut((t - T.jobOn) / 0.6) : t < T.jobMonth ? 15 + 105 * easeOut((t - T.jobDay) / 0.5) : 120 + 2280 * easeOut((t - T.jobMonth) / 0.9)
-  const jobStopped = t > T.jobStop && t < S('s15')
+  const jobStopped = t > T.jobStop && t < S('s8') // # off only while you're out the door; it's back on next shift
   // # DRIVEWAY: $100 / month on "one hundred"; flashes on "same hundred"
   const drive = t < T.driveOn ? null : 100 * easeOut((t - T.driveOn) / 0.4)
   const driveFlash = Math.abs(t - T.driveAgain) < 0.35

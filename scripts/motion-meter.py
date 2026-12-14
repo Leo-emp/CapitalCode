@@ -23,8 +23,9 @@ def scores(path):
     num, den = st['r_frame_rate'].split('/')
     fps = float(num) / float(den)
     raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', path, '-vf', f'scale={W}:{h},format=gray', '-f', 'rawvideo', '-'], capture_output=True, check=True).stdout
-    frames = np.frombuffer(raw, np.uint8).reshape(-1, h, W).astype(np.float32)
-    diff = np.abs(frames[2:] - frames[:-2]).mean(axis=(1, 2)) if len(frames) > 2 else np.zeros(1)
+    # keep frames as uint8 and diff one pair at a time (a full float32 copy ran the laptop out of memory)
+    frames = np.frombuffer(raw, np.uint8).reshape(-1, h, W)
+    diff = np.array([np.abs(frames[i + 2].astype(np.int16) - frames[i].astype(np.int16)).mean() for i in range(len(frames) - 2)]) if len(frames) > 2 else np.zeros(1)
     out, t = [], 0.0
     dur = len(frames) / fps
     while t + 1.0 <= dur + 1e-6:
