@@ -47,6 +47,11 @@ def fetch(sid, dl):
 
 
 def synth(item, out):
+    if item.get('synth') == 'snore':
+        # inhale: 70 Hz buzz under low noise (1.1 s), exhale: airy filtered noise (0.9 s); two breaths; own work
+        expr = "(0.55*sin(2*PI*70*t)*(0.5+0.5*sin(2*PI*23*t))*lt(mod(t\\,2.2)\\,1.1)+0.35*(random(0)*2-1)*gte(mod(t\\,2.2)\\,1.1)*lt(mod(t\\,2.2)\\,2.0))*sin(PI*mod(t\\,1.1)/1.1)"
+        ff('-f', 'lavfi', '-i', f"aevalsrc={expr}:s=48000:d=4.4", '-af', 'lowpass=f=700,highpass=f=50', '-ac', '1', '-c:a', 'pcm_s24le', out)
+        return
     # phone vibration: low hum with a buzz harmonic, `pulses` bursts of 0.35 s, 0.15 s gaps
     hz, n = item.get('hz', 165), item.get('pulses', 2)
     # commas inside the expression are escaped (\\,) so the filter parser keeps them

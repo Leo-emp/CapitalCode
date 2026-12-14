@@ -71,6 +71,8 @@ export function planSound(beats: Beat[], words: Word[], lib: Library, seed: numb
     const fresh = e.files.filter((f) => !(lastPlayed.has(f) && w.t - lastPlayed.get(f)! < NO_REPEAT_S))
     const pool = fresh.length ? fresh : [...e.files].sort((a, b) => (lastPlayed.get(a) ?? -1e9) - (lastPlayed.get(b) ?? -1e9)).slice(0, 1)
     const file = pool[Math.floor(r() * pool.length)]
+    // # the same file twice on one moment just doubles its volume (+6 dB): keep one (different takes still layer)
+    if (hits.some((h) => h.file === file && Math.abs(h.t - w.t) < 0.05)) continue
     lastPlayed.set(file, w.t)
     hits.push({ file, cue: w.cue, t: +w.t.toFixed(3), gainDb: +((CAT_DB[e.category] ?? -12) + (r() * 4 - 2)).toFixed(2), rate: +(0.97 + r() * 0.06).toFixed(4) })
   }

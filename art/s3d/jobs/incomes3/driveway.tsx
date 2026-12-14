@@ -141,6 +141,14 @@ function House({ t }: { t: number }) {
         <M g={box(w, 0.06, 0.1)} m={trim} p={[x, y + h / 2, z]} /><M g={box(w, 0.06, 0.1)} m={trim} p={[x, y - h / 2, z]} />
         <M g={box(0.05, h, 0.1)} m={trim} p={[x, y, z]} />
       </group>)}
+      {/* # v3 gag: snoring Zs drift out of the dark upstairs window after "sleep" */}
+      {t > T_SLEEP + 0.2 && [0, 1, 2].map((i) => {
+        const ph = ((t - T_SLEEP - 0.2) / 1.6 + i / 3) % 1
+        const zt = label('i3zz', 128, 128, (g) => { g.fillStyle = '#ffffff'; g.font = '900 110px Montserrat, Arial Black'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('Z', 64, 70) })
+        return <mesh key={'z' + i} position={[-0.3 + ph * 0.5 + Math.sin(ph * 6 + i) * 0.06, 4.05 + ph * 0.9, -0.55]} scale={0.12 + ph * 0.16}>
+          <planeGeometry args={[1, 1]} /><meshBasicMaterial map={zt} transparent opacity={Math.min(1, ph * 4) * (1 - ph)} depthWrite={false} toneMapped={false} />
+        </mesh>
+      })}
       {/* # ON HOLIDAY note on the door */}
       <group position={[-1.45, 1.45, -0.41]} scale={[hol.s, hol.sy, 1]}>
         <mesh><planeGeometry args={[0.5, 0.3]} /><meshStandardMaterial map={label('i3hol', 256, 154, (g) => { g.fillStyle = '#fff6dc'; g.fillRect(0, 0, 256, 154); g.fillStyle = C.navy; g.font = '900 40px Montserrat, Arial Black'; g.textAlign = 'center'; g.fillText('ON', 128, 62); g.fillText('HOLIDAY', 128, 112) })} roughness={0.8} /></mesh>

@@ -225,6 +225,7 @@ export function Fund({ t, f }: { t: number; f: number }) {
       <Paycheck t={t} />
       <Tap3 t={t} />
       <Hero t={t} f={f} />
+      <Burst t={t} t0={T_500 + 0.1} p={[DOME[0], DOME[1] + 0.55, DOME[2]]} kind="sparkle" n={26} seed={12} geometry={sph(0.018, 6)} colors={['#fff3b0', '#ffffff', '#9fe8ff']} size={1} />
       <Tag t={t} t0={T_500} t1={T_GROW - 0.1} p={[DOME[0], DOME[1] + 0.85, DOME[2] + 0.2]} text="500 COMPANIES" col={C.gold} w={0.85} />
       <Tag t={t} t0={T_GROWS - 0.1} t1={T_PROFITS - 0.1} p={[DOME[0], DOME[1] + 0.85, DOME[2] + 0.2]} text="YOUR SHARE +" col={C.gold} w={0.75} />
       <Tag t={t} t0={T_LANDS} t1={T_BUY - 0.1} p={[FUND_JAR[0] - 0.35, FUND_JAR[1] + 0.55, FUND_JAR[2] + 0.35]} text="+ PROFITS" col="#5ee08a" w={0.6} />

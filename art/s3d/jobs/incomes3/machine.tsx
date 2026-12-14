@@ -18,7 +18,8 @@ import { react } from '../../acting'
 import { HeroCard } from '../../hero2d'
 import { cyclePose, getPose } from '../../../rig/pose'
 import { Burst } from '../../particles'
-import { C, TAPCOL, W, S, END, box, cyl, sph, Jar, Tap, SPOUT, CoinStream, landed, Shell, Tag, coinGeo, coinMat, easeOut, smooth, Foliage } from './kit'
+import { steam } from '../../life'
+import { C, TAPCOL, W, S, END, box, cyl, sph, Jar, Tap, SPOUT, CoinStream, landed, Shell, Tag, coinGeo, coinMat, easeOut, smooth, Foliage, lumpGeo } from './kit'
 
 const T_ONE = W('s15', 'one'), T_THREE = W('s15', 'three')
 const T_FEEDS = W('s16', 'feeds'), T_DRIVE = W('s16', 'driveway'), T_SLEEP = W('s16', 'sleep'), T_GROWING = W('s16', 'growing')
@@ -194,6 +195,23 @@ function Hero({ t, f }: { t: number; f: number }) {
   )
 }
 
+// # v3 gag: a little grey rain cloud parks over the fund tap for the bad year ("drop"), then blows away
+function BadYearCloud({ t }: { t: number }) {
+  const t0 = T_DROP - 0.05, t1 = T_FIRST - 0.3
+  if (t < t0 || t > t1 + 0.5) return null
+  const k = popIn(t, t0, 0.35), out = smooth(t, t1, 0.5)
+  const p: V3 = [TAPS[2][0] + 0.05 + out * 1.6, 2.3 + Math.sin(t * 2) * 0.02, WALL_Z + 0.5]
+  const grey = std('i3cloud', '#8a93a3', { rough: 1 })
+  const drop = std('i3drizzle', '#9ec3ff', { emissive: '#9ec3ff', ei: 0.4, transparent: true, opacity: 0.7 })
+  return (
+    <group position={p} scale={[0.5 * k.s * (1 - out * 0.6), 0.5 * k.sy * (1 - out * 0.6), 0.5 * k.s]}>
+      {[[0, 0, 0, 0.16], [-0.15, -0.03, 0, 0.12], [0.15, -0.02, 0.02, 0.13], [0.05, 0.08, -0.02, 0.12]].map(([x, y, z, r], i) => <M key={i} g={lumpGeoC(i)} m={grey} p={[x, y, z]} s={r} />)}
+      {Array.from({ length: 9 }, (_, i) => { const y = -0.16 - ((t * 2.2 + i * 0.37) % 0.6); return <M key={'d' + i} g={box(0.012, 0.12, 0.012)} m={drop} p={[-0.2 + i * 0.05, y, 0.02]} cast={false} /> })}
+    </group>
+  )
+}
+const lumpGeoC = (i: number) => lumpGeo(i + 3)
+
 export function Machine({ t, f, hook = false }: { t: number; f: number; hook?: boolean }) {
   // # coins that reached the jar: everything through the trough
   const total = POURS.flat().reduce((n, [a, b, e]) => n + landed(t, a, b, TAPS[0][1] + SPOUT[1] - TROUGH_Y, e), 0)
@@ -207,6 +225,11 @@ export function Machine({ t, f, hook = false }: { t: number; f: number; hook?: b
       <Gauge t={t} />
       <Jar p={BIG_JAR} coins={10 + total + (t > T_HARD + 1.1 ? 6 : 0)} s={1.7} />
       <Hero t={t} f={f} />
+      {/* # v3 gag: confetti when the three paychecks line up ("three") */}
+      <Burst t={t} t0={T_THREE + 0.05} p={[0, 2.35, WALL_Z + 0.6]} kind="confetti" n={44} seed={15} geometry={box(0.03, 0.018, 0.002)} colors={[C.red, C.blue, C.green, C.gold, '#ffffff']} size={1} />
+      <BadYearCloud t={t} />
+      {/* # kettle steam: the kitchen is lived in */}
+      {steam(t, 4, 5).map((q, i) => <mesh key={'st' + i} position={[-1.3 + q.p[0], COUNTER_Y + 0.25 + q.p[1], -1.25 + q.p[2]]} geometry={sph(q.s, 10)}><meshBasicMaterial color="#ffffff" transparent opacity={q.o * 0.55} depthWrite={false} /></mesh>)}
       {['JOB', 'DRIVEWAY', 'FUND'].map((s, i) => (
         <Tag key={s} t={t} t0={i ? T_THREE - 0.2 + i * 0.15 : T_ONE} t1={T_SLOW - 0.2} p={[TAPS[i][0], TAPS[i][1] + 0.42, TAPS[i][2] + 0.3]} text={s} col={TAPCOL[i] === C.red ? '#ff7a6a' : TAPCOL[i] === C.blue ? '#5eb6ff' : '#5ee08a'} w={0.62} />
       ))}

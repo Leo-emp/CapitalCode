@@ -114,7 +114,23 @@ function Suitcase({ t }: { t: number }) {
         {[-0.2, 0.2].map((x) => <M key={x} g={rbox(0.03, 0.125, 0.5, 0.01)} m={mat.paint('#c8682a', 0.4)} p={[x, 0.06, 0.24]} />)}
       </group>
       <M g={rbox(0.2, 0.03, 0.03, 0.01)} m={mat.paint(C.dark, 0.4)} p={[0, 0.17, 0.25]} />
+      <BeachBall t={t} />
     </group>
+  )
+}
+
+// # v3 gag: a beach ball springs out of the suitcase on "holiday" and bounces away (squash on each landing)
+function BeachBall({ t }: { t: number }) {
+  const tt = t - T_HOL - 0.12
+  if (tt < 0) return null
+  const k = 2.3, hop = Math.exp(-1.6 * tt) * Math.abs(Math.sin(Math.PI * tt * k))
+  const x = 0.05 - 0.95 * (1 - Math.exp(-1.4 * tt)), y = 0.13 + 0.75 * hop // # bounces left, into frame
+  const squash = hop < 0.06 ? 0.82 + hop * 3 : 1
+  const tex = label('i3ball', 256, 128, (g) => { const cs = ['#ffffff', '#e8463a', '#ffffff', '#2f8fe8', '#ffffff', '#ffc93a']; cs.forEach((c, i) => { g.fillStyle = c; g.fillRect(i * 256 / 6, 0, 256 / 6 + 1, 128) }) })
+  return (
+    <mesh position={[x, y, 0.1 + 0.25 * (1 - Math.exp(-1.4 * tt))]} rotation={[0, 0, tt * 6]} scale={[0.13 / squash ** 0.5, 0.13 * squash, 0.13 / squash ** 0.5]} geometry={sph(1, 28)} castShadow>
+      <meshStandardMaterial map={tex} roughness={0.35} />
+    </mesh>
   )
 }
 

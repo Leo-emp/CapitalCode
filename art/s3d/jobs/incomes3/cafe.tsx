@@ -217,7 +217,9 @@ function Machine({ t }: { t: number }) {
 
 // # hero (works → hands the coffee over → walks out the door) + customer
 function Cast({ t, f }: { t: number; f: number }) {
-  const work = mixPose(cyclePose(f, 'hold', 'holdChest', 22), getPose('idle'), 0)
+  // # v3 gag: while the clock spins 8 hours the hero works in fast-forward (pose cycle ×5)
+  const ffwd = t > T_8 && t < T_8 + 1.1
+  const work = mixPose(cyclePose(ffwd ? f * 5 : f, 'hold', 'holdChest', 22), getPose('idle'), 0)
   const ho = handOff(t, T_TRADED, [HERO[0], 0, HERO[2]], [GUEST[0], 0, GUEST[2]], 0.7, 1.05)
   const trading = t >= T_TRADED - 0.3 && t < T_TRADED + 1.1
   const walk = walkPath(t, [
