@@ -14,6 +14,7 @@ import { Cafe, CAFE_JAR } from './cafe'
 import { Driveway, PORCH_JAR } from './driveway'
 import { Fund, DOME, FUND_JAR } from './fund'
 import { Machine, BIG_JAR } from './machine'
+import { Hud } from './hud'
 
 const POST = { bloom: 0.12, bloomThreshold: 1.15, bloomRadius: 18, vignette: 0.1, grain: 0.004, warmth: 0, contrast: 1.1, lift: 0, sat: 1.12 }
 const J = BEDROOM_JAR
@@ -23,10 +24,22 @@ const D = DOME
 const Q = FUND_JAR
 const B = BIG_JAR
 
+const HOOK_SHIFT = S('s19') + 0.6 // # machine state at the very end: all three taps pouring
+
 export const SHOTS: Shot[] = [
   {
-    // # s1–s2: wide over the bed → glide right → push in on the jar for "Here's how it works"
-    id: 'bedroom', from: 0, to: S('s3') - 0.25,
+    // # s1 HOOK = the payoff: the finished three-tap machine pouring (time-shifted to its end state), slow push-in
+    id: 'hook', from: 0, to: S('s1b') - 0.2,
+    cam: [
+      { u: 0, pos: [0.2, 2.6, 5.6], look: [0.0, 1.7, -1.0], fov: 52 },
+      { u: 1, pos: [0.0, 2.2, 4.2], look: [0.0, 1.65, -1.0], fov: 50 },
+    ],
+    exposure: 0.66, shake: 0.5, post: POST,
+    scene: ({ t, f }) => <Machine t={t + HOOK_SHIFT} f={f} hook />,
+  },
+  {
+    // # s1b–s2: wide over the bed → glide right → push in on the jar for "Here's how it works"
+    id: 'bedroom', from: S('s1b') - 0.2, to: S('s3') - 0.25,
     cam: [
       { u: 0, pos: [-0.9, 2.5, 4.6], look: [-0.15, 1.0, -0.6], fov: 52 },
       { u: 0.66, pos: [0.15, 2.3, 4.1], look: [0.2, 0.95, -0.7], fov: 52 },
@@ -141,9 +154,9 @@ export const SHOTS: Shot[] = [
   },
 ]
 
-const KEYS = new Set(['paid', 'slept', 'holiday', 'quit', 'coffee', 'active', 'stops', 'trick', 'driveway', 'sleep', 'passive', 'payday', 'fund', 'grow', 'grows', 'profits', 'portfolio', 'three', 'paychecks', 'slow', 'drop', 'hardest'])
+const KEYS = new Set(['three', 'one', 'pays', 'first', 'paid', 'slept', 'holiday', 'quit', 'coffee', 'active', 'stops', 'trick', 'driveway', 'sleep', 'passive', 'payday', 'fund', 'grow', 'grows', 'profits', 'portfolio', 'three', 'paychecks', 'slow', 'drop', 'hardest'])
 const LINES = buildLines(data.words as DataWord[], KEYS)
 
-export const Incomes3: React.FC = () => <S3DFilm shots={SHOTS} overlay={<Karaoke lines={LINES} top={1480} />} />
+export const Incomes3: React.FC = () => <S3DFilm shots={SHOTS} overlay={<><Hud /><Karaoke lines={LINES} top={1480} /></>} />
 export const INCOMES3_FRAMES = FRAMES
 void W

@@ -21,7 +21,7 @@ const NS: V3 = [1.05, 0, -1.15]            // # nightstand
 const JAR: V3 = [NS[0] - 0.1, 0.62, -1.05]
 const TAP: V3 = [JAR[0], 1.25, -1.42]
 const MOUTH = TAP[1] + SPOUT[1]
-const T_PAID = W('s1', 'paid'), T_SLEPT = W('s1', 'slept'), T_HOL = W('s1', 'holiday'), T_QUIT = W('s1', 'quit'), T_WORKS = W('s2', 'works')
+const T_PAID = W('s1b', 'pays'), T_SLEPT = W('s1b', 'sleep'), T_HOL = W('s1b', 'holiday'), T_QUIT = W('s1b', 'quit'), T_WORKS = W('s2', 'works')
 const FLOW: [number, number] = [T_PAID, T_WORKS + 0.1]
 const EVERY = 0.22
 

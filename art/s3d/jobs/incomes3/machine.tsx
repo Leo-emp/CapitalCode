@@ -161,7 +161,7 @@ function Hero({ t, f }: { t: number; f: number }) {
   if (t >= T_DROP - 0.1 && t < T_DROP + 0.8) ({ pose, squash, hop } = react(t, T_DROP - 0.1, 'worry'))
   if (carrying) { pose = cyclePose(f, 'carryHeavy', 'carryHeavy', 20); squash = 1 - 0.05 * Math.abs(Math.sin(t * 9)); hop = 0 }
   if (t >= haul1 + 0.1 && t < haul1 + 0.9) ({ pose, squash, hop } = react(t, haul1 + 0.1, 'joy'))
-  if (t >= T_FOLLOW) pose = getPose('thumbsUp')
+  if (t >= T_FOLLOW) pose = getPose('present') // # "which would you start first?" — offers the three taps
   // # the giant coin: carried, then lifted and dropped into the jar
   const coinIn = arc(t, haul1, 0.45, [p[0] - 0.15, 1.05, p[2] + 0.1], [BIG_JAR[0], BIG_JAR[1] + 0.55, BIG_JAR[2]], 0.3)
   const tx = label('i3first', 128, 128, (g) => { g.fillStyle = C.gold; g.beginPath(); g.arc(64, 64, 62, 0, 7); g.fill(); g.fillStyle = '#8a5a00'; g.font = '900 44px Montserrat, Arial Black'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('1ST', 64, 68) })
@@ -180,7 +180,7 @@ function Hero({ t, f }: { t: number; f: number }) {
   )
 }
 
-export function Machine({ t, f }: { t: number; f: number }) {
+export function Machine({ t, f, hook = false }: { t: number; f: number; hook?: boolean }) {
   // # coins that reached the jar: everything through the trough
   const total = POURS.flat().reduce((n, [a, b, e]) => n + landed(t, a, b, TAPS[0][1] + SPOUT[1] - TROUGH_Y, e), 0)
   return (
@@ -197,6 +197,7 @@ export function Machine({ t, f }: { t: number; f: number }) {
         <Tag key={s} t={t} t0={i ? T_THREE - 0.2 + i * 0.15 : T_ONE} t1={T_SLOW - 0.2} p={[TAPS[i][0], TAPS[i][1] + 0.42, TAPS[i][2] + 0.3]} text={s} col={TAPCOL[i] === C.red ? '#ff7a6a' : TAPCOL[i] === C.blue ? '#5eb6ff' : '#5ee08a'} w={0.62} />
       ))}
       <Tag t={t} t0={T_FEEDS} t1={T_DRIVE - 0.1} p={[0.3, 2.65, WALL_Z + 0.4]} text="JOB → FUND" col="#ff7a6a" w={0.75} />
+      {!hook && <Tag t={t} t0={T_FOLLOW + 0.1} p={[-0.75, 1.25, 0.15]} text="WHICH FIRST?" col={C.gold} w={1.0} />}
       <Tag t={t} t0={T_FIRST + 0.1} t1={T_FOLLOW - 0.1} p={[0.6, 1.9, 0.1]} text="1ST = HARDEST" col={C.gold} w={0.9} />
       {/* # s16 "feeds": coins arc from tap 1's stream into the fund pipe */}
       {[0, 1, 2, 3].map((k) => {
