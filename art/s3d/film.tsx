@@ -53,12 +53,25 @@ function ShotView({ shot }: { shot: Shot }) {
   )
 }
 
+// Frame span of each shot. Start and end are both rounded from seconds the SAME way, so a shot
+// that ends where the next begins always meets it exactly. (Rounding start and length separately
+// left one-frame gaps: an empty frame flashed mid-video in incomes3 v2 at f873.) The last shot
+// is stretched to the composition's end so the final frame is never empty.
+export function shotSpans(shots: Shot[], fps: number, total: number) {
+  return shots.map((s, i) => {
+    const start = Math.round(s.from * fps)
+    const end = i === shots.length - 1 ? Math.max(total, Math.round(s.to * fps)) : Math.round(s.to * fps)
+    return { start, dur: Math.max(1, end - start) }
+  })
+}
+
 export function S3DFilm({ shots, overlay }: { shots: Shot[]; overlay?: React.ReactNode }) {
-  const { fps } = useVideoConfig()
+  const { fps, durationInFrames } = useVideoConfig()
+  const spans = shotSpans(shots, fps, durationInFrames)
   return (
     <AbsoluteFill style={{ background: '#1b1410' }}>
-      {shots.map((s) => (
-        <Sequence key={s.id} from={Math.round(s.from * fps)} durationInFrames={Math.max(1, Math.round((s.to - s.from) * fps))}>
+      {shots.map((s, i) => (
+        <Sequence key={s.id} from={spans[i].start} durationInFrames={spans[i].dur}>
           <ShotView shot={s} />
         </Sequence>
       ))}
