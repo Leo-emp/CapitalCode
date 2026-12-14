@@ -209,7 +209,8 @@ def build_mat(mid, d):
     opacity = d.get('opacity', 1)
     m.use_backface_culling = d.get('side', 0) == 0
     transparent = d.get('transparent') or d.get('alphaTest', 0) > 0 or opacity < 1
-    try: m.surface_render_method = 'DITHERED' if transparent else 'DITHERED'
+    # # soft see-through (glass, steam, fades) = BLENDED: smooth, no grain; hard cut-outs (hero, alphaTest) stay DITHERED
+    try: m.surface_render_method = 'BLENDED' if (transparent and not d.get('alphaTest', 0) > 0) else 'DITHERED'
     except Exception: pass
     if d['kind'] == 'basic':
         em = n.new('ShaderNodeEmission'); em.inputs['Strength'].default_value = K_GLOW
