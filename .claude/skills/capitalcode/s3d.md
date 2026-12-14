@@ -82,3 +82,11 @@ Every key action in a set gets **wind-up → action → settle**, written as fra
 - Use the engine helpers in `act.ts` / `acting.ts` (settle, overshoot, squash) instead of plain lerps.
 
 **Depth and air pass, per set:** haze toward far things; one soft object near the lens; dust or motes catching the key light; a contact shadow under everything that touches the ground. Before the stills gate, score each still on LIGHT, DEPTH, AIR and CLARITY: 0 (missing), 1 (weak) or 2 (directed). Anything under 2 on CLARITY gets fixed first.
+
+## Surfaces and detail (owner 2026-12-14: "more details and more real natural texture")
+
+- Build set boxes with real-size UVs (`boxUV(w,h,d,1,1)`: one tile = 1 m). A plain 0..1 box smears one plank across a whole floor.
+- Big surfaces always use a textured material: `mat.siding / shingles / brick / stucco / plaster / wallpaper / subway / tile / marble / planks / wood / concrete / asphalt / grass / leaves`. Each carries relief (bump) and shine variation. `mat.paint` has roller marks; `mat.flat` is only for screens, signs and seams.
+- Plants and trees are leafy irregular lumps (a per-video Foliage of `mat.leaves`), never single flat-shaded balls.
+- Every set gets a dressing pass: trim, gutters, sills, handles, seams, bumpers, counter clutter, plants, books. Keep dressing off the key prop (the jar, a tap) and its tags.
+- Ambient occlusion is on by default (`post.ao`, `post.aoRadius`).
