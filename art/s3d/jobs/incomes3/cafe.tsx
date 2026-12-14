@@ -15,7 +15,7 @@ import { handOff, walkPath } from '../../acting'
 import { steam, sway, flicker } from '../../life'
 import { HeroCard } from '../../hero2d'
 import { cyclePose, getPose, mixPose } from '../../../rig/pose'
-import { C, W, box, cyl, sph, Jar, Tap, SPOUT, CoinStream, CoinStack, landed, Shell, Tag, coinGeo, coinMat, easeOut, smooth } from './kit'
+import { C, W, box, cyl, sph, Jar, Tap, SPOUT, CoinStream, CoinStack, landed, Shell, Tag, coinGeo, coinMat, easeOut, smooth, Foliage, torus } from './kit'
 
 // # word clock
 const T_MAKE = W('s3', 'make'), T_15 = W('s3', 'fifteen'), T_8 = W('s4', 'eight'), T_120 = W('s4', 'twenty')
@@ -44,7 +44,7 @@ function Room({ t }: { t: number }) {
       <group position={[DOOR_X, 0, -1.6]}>
         <M g={box(8, 0.1, 4)} m={mat.concrete('#cfc8bc')} p={[0, -0.05, -2.2]} cast={false} />
         <M g={box(9, 4, 0.2)} m={mat.brick('#c46a4a')} p={[0, 2, -4.3]} cast={false} />
-        {[-1.5, 0.6, 2.4].map((x, i) => <group key={x} position={[x, 0, -2.8]}><M g={cyl(0.05, 0.07, 1.1)} m={mat.paint('#6a4a30')} p={[0, 0.55, 0]} /><mesh position={[0, 1.4, 0]} geometry={sph(0.55, 8)} rotation={[0, 0, sway(t, i, 0.03)]}><meshStandardMaterial color="#5fae52" flatShading roughness={0.9} /></mesh></group>)}
+        {[-1.5, 0.6, 2.4].map((x, i) => <group key={x} position={[x, 0, -2.8]}><M g={cyl(0.05, 0.07, 1.1)} m={mat.wood('#6a4a30')} p={[0, 0.55, 0]} /><group rotation={[0, 0, sway(t, i, 0.03)]}><Foliage p={[0, 1.45, 0]} r={0.58} n={7} col="#5fae52" seed={70 + i} t={t} /></group></group>)}
         {/* # door frame + swinging glass door */}
         {[-0.5, 0.5].map((x) => <M key={x} g={box(0.07, 2.2, 0.16)} m={mat.paint(C.ink, 0.4)} p={[x, 1.1, 0]} />)}
         <M g={box(1.07, 0.08, 0.16)} m={mat.paint(C.ink, 0.4)} p={[0, 2.18, 0]} />
@@ -57,7 +57,12 @@ function Room({ t }: { t: number }) {
       </group>
       {/* # green wainscot + shelf of cups along the back wall */}
       <M g={box(6, 1.0, 0.04)} m={mat.wood('#2a6f68')} p={[-0.5, 0.5, -1.56]} />
+      <M g={box(4.3, 0.95, 0.02)} m={mat.subway('#f4f1ea', '#cfc6b8')} p={[-0.45, 1.47, -1.535]} cast={false} />
+      <M g={box(6, 0.05, 0.06)} m={mat.wood('#1f5853')} p={[-0.5, 1.0, -1.53]} />
       <M g={rbox(2.2, 0.04, 0.24, 0.01)} m={mat.wood('#7a4f30')} p={[-0.9, 2.05, -1.48]} />
+      {/* # coffee-bean bags + a trailing plant on the shelf */}
+      {[0, 1, 2].map((i) => <M key={'bag' + i} g={rbox(0.12, 0.2, 0.08, 0.02)} m={mat.card()} p={[0.0 + i * 0.15, 2.17, -1.48]} />)}
+      <group position={[0.75, 2.12, -1.46]}><M g={cyl(0.07, 0.055, 0.12, 16)} m={mat.paint('#e9e2d4', 0.4)} /><Foliage p={[0, 0.1, 0.02]} r={0.11} n={5} col="#4f9a46" seed={77} t={t} /></group>
       {Array.from({ length: 9 }, (_, i) => <M key={i} g={cyl(0.05, 0.04, 0.1)} m={i % 3 === 1 ? std('i3cupt', '#e8463a', { rough: 0.3 }) : std('i3cupw', '#ffffff', { rough: 0.3 })} p={[-1.85 + i * 0.23, 2.12, -1.48]} />)}
       {/* # ceiling pendants */}
       {[-1.1, 0.2].map((x, i) => <group key={x} position={[x, 3.2, -0.3]}>
@@ -137,14 +142,22 @@ function Counters({ t }: { t: number }) {
     <group>
       {/* # back counter + grinder + bottles */}
       <M g={rbox(4.2, 0.95, 0.6, 0.02)} m={mat.wood('#6e4128')} p={[-0.4, 0.475, -1.25]} />
-      <M g={rbox(4.24, 0.05, 0.64, 0.01)} m={mat.paint('#ece4d6', 0.35)} p={[-0.4, 0.975, -1.25]} />
+      <M g={rbox(4.24, 0.05, 0.64, 0.01)} m={mat.marble('#f1ede6', '#9a948c')} p={[-0.4, 0.975, -1.25]} />
       <Espresso t={t} />
       <group position={[-0.35, 1.0, -1.25]}><M g={rbox(0.18, 0.32, 0.22, 0.02)} m={mat.paint(C.dark, 0.4)} p={[0, 0.16, 0]} /><mesh position={[0, 0.42, 0]} geometry={geo2()}><meshStandardMaterial color="#d8c7a0" transparent opacity={0.7} roughness={0.1} /></mesh></group>
       {['#c8362c', '#e8a23a', '#6b3a1e', '#3f7f4a', '#e7d2a8'].map((c, i) => <M key={c} g={cyl(0.035, 0.035, 0.22)} m={std('i3bt' + c, c, { rough: 0.15 })} p={[0.2 + i * 0.1, 1.11, -1.35]} />)}
       {/* # front counter: body + bevelled slats + top */}
       <M g={rbox(2.6, 0.95, 0.62, 0.02)} m={mat.wood('#5e3620')} p={[-0.25, 0.475, 0.1]} />
       {Array.from({ length: 18 }, (_, i) => <M key={i} g={rbox(0.13, 0.86, 0.03, 0.01)} m={slat} p={[-1.47 + i * 0.144, 0.47, 0.42]} />)}
-      <M g={rbox(2.7, 0.06, 0.74, 0.02)} m={mat.paint('#ece4d6', 0.35)} p={[-0.25, 0.98, 0.12]} />
+      <M g={rbox(2.7, 0.06, 0.74, 0.02)} m={mat.marble('#f1ede6', '#9a948c')} p={[-0.25, 0.98, 0.12]} />
+      {/* # counter clutter: croissant basket, sugar jar, napkins, a stack of to-go cups */}
+      <group position={[-0.5, 1.01, 0.3]}>
+        <M g={cyl(0.13, 0.1, 0.07, 20)} m={mat.wood('#a8743e')} p={[0, 0.035, 0]} />
+        {[0, 1, 2].map((i) => <mesh key={i} geometry={torus(0.035, 0.02, Math.PI * 1.3)} position={[-0.05 + i * 0.05, 0.08, (i % 2) * 0.03 - 0.015]} rotation={[Math.PI / 2, 0, i]} scale={[1, 1, 0.8]} castShadow><primitive object={std('i3crois', '#d9933c', { rough: 0.55 })} attach="material" /></mesh>)}
+      </group>
+      <M g={cyl(0.045, 0.045, 0.12, 16)} m={mat.glass('#f4efe6', 0.45)} p={[0.3, 1.07, 0.32]} />
+      <M g={rbox(0.12, 0.1, 0.06, 0.01)} m={mat.metal('#d7dbe2', 0.25)} p={[0.42, 1.06, 0.3]} />
+      {Array.from({ length: 5 }, (_, i) => <M key={'cup' + i} g={cyl(0.05, 0.04, 0.11, 16)} m={mat.paint('#ffffff', 0.45)} p={[-1.35, 1.065 + i * 0.03, 0.28]} />)}
       {/* # register + cake dome + menu stand */}
       <group position={[-0.95, 1.01, 0.2]} rotation={[0, 0.35, 0]}>
         <M g={rbox(0.3, 0.08, 0.26, 0.015)} m={mat.paint(C.dark, 0.4)} p={[0, 0.04, 0]} />
@@ -243,7 +256,7 @@ export function Cafe({ t, f }: { t: number; f: number }) {
       <Machine t={t} />
       <Cast t={t} f={f} />
       {/* # plant by the door, small table front left */}
-      <group position={[1.25, 0, -1.25]}><M g={cyl(0.18, 0.14, 0.4)} m={mat.paint('#e9e2d4', 0.4)} p={[0, 0.2, 0]} />{Array.from({ length: 8 }, (_, i) => <mesh key={i} geometry={sph(0.18, 10)} position={[Math.sin(i * 2.4) * 0.14, 0.6 + (i % 3) * 0.16, Math.cos(i * 2.4) * 0.14]} rotation={[0, 0, sway(t, i, 0.05)]} scale={[0.8, 1.2, 0.8]}><meshStandardMaterial color={i % 2 ? '#4f9a46' : '#5fae52'} flatShading roughness={0.9} /></mesh>)}</group>
+      <group position={[1.25, 0, -1.25]}><M g={cyl(0.18, 0.14, 0.4)} m={mat.paint('#e9e2d4', 0.4)} p={[0, 0.2, 0]} /><Foliage p={[0, 0.72, 0]} r={0.3} n={7} col="#4f9a46" seed={88} t={t} /></group>
       <group position={[-1.75, 0, 1.25]}><M g={cyl(0.32, 0.32, 0.04)} m={mat.wood('#b9774a')} p={[0, 0.74, 0]} /><M g={cyl(0.03, 0.03, 0.72)} m={mat.paint(C.ink)} p={[0, 0.37, 0]} /><M g={cyl(0.2, 0.22, 0.03)} m={mat.paint(C.ink)} p={[0, 0.015, 0]} /></group>
     </group>
   )

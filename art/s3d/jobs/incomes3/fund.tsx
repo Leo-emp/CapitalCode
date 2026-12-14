@@ -20,7 +20,7 @@ import { sway } from '../../life'
 import { Burst } from '../../particles'
 import { HeroCard } from '../../hero2d'
 import { cyclePose, getPose } from '../../../rig/pose'
-import { C, W, box, cyl, sph, torus, Jar, Tap, SPOUT, CoinStream, landed, Shell, Tag, coinGeo, coinMat, easeOut, smooth } from './kit'
+import { C, W, box, cyl, sph, torus, Jar, Tap, SPOUT, CoinStream, landed, Shell, Tag, coinGeo, coinMat, easeOut, smooth, Foliage } from './kit'
 
 const T_PAYDAY = W('s11', 'payday'), T_SLICE = W('s11', 'slice'), T_FUND = W('s11', 'fund'), T_500 = W('s11', 'five')
 const T_GROW = W('s12', 'grow'), T_SHARE = W('s12', 'share'), T_GROWS = W('s12', 'grows')
@@ -63,7 +63,12 @@ const PALETTE = ['#e8463a', '#2f8fe8', '#2fb36a', '#7a5ac8', '#e9e2d4', '#3fc1c9
 function City({ t }: { t: number }) {
   const { im, dummy, col } = React.useMemo(() => {
     const g = new THREE.BoxGeometry(0.026, 1, 0.026); g.translate(0, 0.5, 0)
-    const m = new THREE.MeshStandardMaterial({ roughness: 0.45, metalness: 0.05 })
+    // # v3 detail: each tower is a little office block: window grid + floor bands, tinted by its instance colour
+    const win = label('i3towerwin', 64, 256, (g) => {
+      g.fillStyle = '#ffffff'; g.fillRect(0, 0, 64, 256)
+      for (let y = 6; y < 250; y += 12) { g.fillStyle = 'rgba(20,30,50,0.55)'; for (let x = 6; x < 60; x += 14) g.fillRect(x, y, 9, 7); g.fillStyle = 'rgba(0,0,0,0.12)'; g.fillRect(0, y + 9, 64, 2) }
+    })
+    const m = new THREE.MeshStandardMaterial({ roughness: 0.45, metalness: 0.05, map: win })
     const im = new THREE.InstancedMesh(g, m, TOWERS.length); im.castShadow = true; im.receiveShadow = true
     return { im, dummy: new THREE.Object3D(), col: new THREE.Color() }
   }, [])
@@ -152,7 +157,7 @@ function Tap3({ t }: { t: number }) {
 }
 
 function Room({ t }: { t: number }) {
-  const wall = mat.plaster('#cfe6d8')
+  const wall = mat.wallpaper('#d2e8da', '#c6dece')  // # v3: striped paper, seams + grain
   return (
     <group>
       <Shell w={6} d={3.2} h={4.4} floor={mat.planks('#c08a5a')} wall={wall} hole={{ x: -1.4, y: 0.9, w: 1.6, h: 1.7 }} />
@@ -160,7 +165,7 @@ function Room({ t }: { t: number }) {
       <group position={[-1.4, 0, -1.7]}>
         <M g={box(10, 0.1, 6)} m={mat.grass()} p={[0, 0.3, -3]} cast={false} />
         <mesh position={[0, 5, -9]}><planeGeometry args={[30, 14]} /><meshBasicMaterial color="#8fd0ff" /></mesh>
-        {[-1.6, 0.4, 2.0].map((x, i) => <group key={x} position={[x, 0.3, -2.6 - i * 0.6]}><M g={cyl(0.06, 0.08, 1.1)} m={mat.paint('#6a4a30')} p={[0, 0.55, 0]} /><mesh position={[0, 1.4, 0]} geometry={sph(0.6, 8)} rotation={[0, 0, sway(t, i, 0.04)]}><meshStandardMaterial color="#5fae52" flatShading roughness={0.9} /></mesh></group>)}
+        {[-1.6, 0.4, 2.0].map((x, i) => <group key={x} position={[x, 0.3, -2.6 - i * 0.6]}><M g={cyl(0.06, 0.08, 1.1)} m={mat.wood('#6a4a30')} p={[0, 0.55, 0]} /><group rotation={[0, 0, sway(t, i, 0.04)]}><Foliage p={[0, 1.45, 0]} r={0.62} n={7} col="#5fae52" seed={40 + i} t={t} /></group></group>)}
         {[[-0.8, 0.85, 1.7, 0.08], [-0.8, 2.6, 1.7, 0.08]].map(([x, y, w, h], i) => <M key={i} g={box(w, h, 0.14)} m={mat.paint('#ffffff', 0.4)} p={[x + 0.8, y, 0.1]} />)}
         {[-0.8, 0, 0.8].map((x) => <M key={x} g={box(0.06, 1.7, 0.12)} m={mat.paint('#ffffff', 0.4)} p={[x, 1.75, 0.1]} />)}
       </group>
@@ -168,7 +173,7 @@ function Room({ t }: { t: number }) {
       <group position={[1.0, 2.2, -1.5]}>
         <M g={rbox(1.4, 0.04, 0.24, 0.01)} m={mat.wood('#7a4f30')} />
         {['#e8463a', '#2f8fe8', '#f2c14e', '#2fb36a', '#7a5ac8', '#e9e2d4', '#ff8a3d'].map((c, i) => <M key={i} g={rbox(0.06, 0.22 + (i % 3) * 0.03, 0.16, 0.005)} m={std('i3fbook' + c, c, { rough: 0.6 })} p={[-0.6 + i * 0.07, 0.13 + (i % 3) * 0.015, 0]} />)}
-        <M g={sph(0.09, 14)} m={mat.paint('#5fae52', 0.8)} p={[0.45, 0.1, 0]} />
+        <Foliage p={[0.45, 0.11, 0]} r={0.1} n={4} col="#5fae52" seed={44} t={t} />
       </group>
       <group position={[1.1, 1.6, -1.53]}>
         <M g={rbox(0.7, 0.45, 0.03, 0.01)} m={mat.wood('#6e4128')} />
@@ -192,7 +197,7 @@ function Table() {
       {[[-0.82, -0.68], [0.92, -0.68], [-0.82, 0.18], [0.92, 0.18]].map(([x, z], i) => <M key={i} g={rbox(0.06, TABLE_Y - 0.05, 0.06, 0.01)} m={mat.wood('#8a5a38')} p={[x, (TABLE_Y - 0.05) / 2, z]} />)}
       {/* # mug + plant on the table */}
       <M g={cyl(0.05, 0.045, 0.1)} m={std('i3mug', C.red, { rough: 0.35 })} p={[-0.7, TABLE_Y + 0.05, 0.05]} />
-      <group position={[-0.75, TABLE_Y, -0.55]}><M g={cyl(0.08, 0.06, 0.12)} m={mat.paint('#e9e2d4', 0.4)} p={[0, 0.06, 0]} />{Array.from({ length: 5 }, (_, i) => <mesh key={i} geometry={sph(0.07, 8)} position={[Math.sin(i * 2.4) * 0.05, 0.18 + (i % 2) * 0.06, Math.cos(i * 2.4) * 0.05]}><meshStandardMaterial color="#4f9a46" flatShading /></mesh>)}</group>
+      <group position={[-0.75, TABLE_Y, -0.55]}><M g={cyl(0.08, 0.06, 0.12)} m={mat.paint('#e9e2d4', 0.4)} p={[0, 0.06, 0]} /><Foliage p={[0, 0.2, 0]} r={0.11} n={5} col="#4f9a46" seed={45} /></group>
     </group>
   )
 }

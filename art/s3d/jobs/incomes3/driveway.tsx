@@ -12,12 +12,12 @@
 import React from 'react'
 import * as THREE from 'three'
 import { M, std, emit, rbox, rng, type V3 } from '../../look'
-import { mat, label, Lights } from '../../mats'
+import { mat, label, Lights, S } from '../../mats'
 import { popIn } from '../../act'
 import { walkPath } from '../../acting'
 import { flicker, sway } from '../../life'
 import { HeroCard } from '../../hero2d'
-import { C, W, box, cyl, sph, Jar, Tap, SPOUT, CoinStream, landed, Tag, Bulb, easeOut, smooth } from './kit'
+import { C, W, box, cyl, sph, Jar, Tap, SPOUT, CoinStream, landed, Tag, Bulb, easeOut, smooth, uvScale, Foliage, torus } from './kit'
 
 const T_TRICK = W('s7', 'trick'), T_RENT = W('s8', 'rent'), T_COMM = W('s8', 'commuter'), T_100 = W('s8', 'one')
 const T_PARKS = W('s9', 'parks'), T_SLEEP = W('s9', 'sleep'), T_LANDS = W('s9', 'lands')
@@ -68,6 +68,17 @@ function Car({ t }: { t: number }) {
           <mesh geometry={cyl(0.18, 0.18, 0.25, 16)}><meshStandardMaterial color="#c9ccd2" metalness={0.8} roughness={0.25} /></mesh>
         </group>
       ))}
+      {/* # bumpers, dark lower cladding, wheel arches: breaks up the smooth body */}
+      {[1.82, -1.82].map((x) => <M key={'bp' + x} g={rbox(0.12, 0.18, 1.66, 0.05)} m={mat.metal('#d7dbe2', 0.22)} p={[x, 0.32, 0]} />)}
+      {[-0.83, 0.83].map((z) => <M key={'cl' + z} g={box(3.3, 0.16, 0.03)} m={mat.flat('#20262e', 0.7)} p={[0, 0.34, z * 0.985]} cast={false} />)}
+      {[[1.15, 0.8], [-1.15, 0.8], [1.15, -0.8], [-1.15, -0.8]].map(([x, z], i) => <mesh key={'wa' + i} position={[x, 0.36, z * 0.99]} rotation={[0, 0, 0]} geometry={torus(0.39, 0.05, Math.PI)} castShadow><primitive object={mat.flat('#20262e', 0.7)} attach="material" /></mesh>)}
+      {/* # body detail: door seams, handles, mirrors, grille, plate, sills */}
+      {[0.15, -0.75].map((x) => [-0.815, 0.815].map((z) => <M key={x + '' + z} g={box(0.015, 0.52, 0.01)} m={mat.flat('#17202a', 0.6)} p={[x, 0.66, z]} cast={false} />))}
+      {[0.0, -0.9].map((x) => [-0.82, 0.82].map((z) => <M key={'h' + x + z} g={rbox(0.14, 0.03, 0.03, 0.01)} m={mat.metal('#d7dbe2', 0.2)} p={[x, 0.78, z]} />))}
+      {[-0.82, 0.82].map((z) => <group key={'m' + z}><M g={rbox(0.14, 0.09, 0.12, 0.03)} m={body} p={[0.62, 0.92, z * 1.08]} /><M g={box(3.0, 0.06, 0.02)} m={mat.flat('#17202a', 0.5)} p={[0, 0.3, z * 0.995]} cast={false} /></group>)}
+      <M g={rbox(0.04, 0.2, 0.9, 0.02)} m={mat.flat('#1a1d22', 0.4)} p={[1.8, 0.45, 0]} />
+      {Array.from({ length: 4 }, (_, i) => <M key={'g' + i} g={box(0.02, 0.02, 0.84)} m={mat.metal('#c9ccd2', 0.3)} p={[1.82, 0.38 + i * 0.045, 0]} cast={false} />)}
+      <mesh position={[-1.81, 0.42, 0]} rotation={[0, -Math.PI / 2, 0]}><planeGeometry args={[0.46, 0.12]} /><meshStandardMaterial map={label('i3plate', 256, 68, (g) => { g.fillStyle = '#f4f1e6'; g.fillRect(0, 0, 256, 68); g.strokeStyle = '#22314a'; g.lineWidth = 4; g.strokeRect(3, 3, 250, 62); g.fillStyle = '#22314a'; g.font = '900 44px Montserrat, Arial Black'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('RNT 100', 128, 37) })} roughness={0.5} /></mesh>
       {/* # headlights + tail lights */}
       {[-0.55, 0.55].map((z) => <mesh key={z} position={[1.8, 0.62, z]} geometry={sph(0.11, 16)} scale={[0.4, 1, 1.4]}><primitive object={emit('i3head' + lightsOn, lightsOn ? '#fff6d8' : '#8a8a80', lightsOn ? 3 : 0.2)} attach="material" /></mesh>)}
       {[-0.6, 0.6].map((z) => <mesh key={z} position={[-1.8, 0.66, z]} geometry={box(0.04, 0.12, 0.34)}><primitive object={emit('i3tail', '#ff3a2e', 1.6)} attach="material" /></mesh>)}
@@ -80,7 +91,7 @@ function Car({ t }: { t: number }) {
 // house: two storeys, garage, porch with the jar + tap 2, upstairs bedroom window
 // -----------------------------------------------------------------------------
 function House({ t }: { t: number }) {
-  const wall = mat.stucco('#f1e3c8'), trim = mat.paint('#ffffff', 0.5), roof = mat.paint('#3a3f4a', 0.7)
+  const wall = mat.siding('#efe4cf'), trim = mat.paint('#ffffff', 0.5), roof = mat.shingles('#4a4f5c')
   const upLit = 1 - smooth(t, T_SLEEP, 0.25)
   const win = (lit: number, key: string) => std('i3hwin' + key + lit.toFixed(2), '#2a3550', { emissive: '#ffcf86', ei: 1.4 * lit, rough: 0.2 })
   const badge = popIn(t, T_PASSIVE, 0.3)
@@ -94,8 +105,23 @@ function House({ t }: { t: number }) {
       {/* # roofs */}
       <M g={rbox(4.9, 0.14, 2.9, 0.03)} m={roof} p={[0.15, 2.67, -1.75]} />
       <group position={[-0.65, 4.9, -1.9]}>
-        <mesh geometry={new THREE.CylinderGeometry(0.01, 2.05, 1.1, 4, 1)} rotation={[0, Math.PI / 4, 0]} scale={[1.2, 1, 0.95]} position={[0, 0.55, 0]} castShadow><meshStandardMaterial color="#3a3f4a" roughness={0.7} /></mesh>
+        <mesh geometry={uvScale('i3roof', new THREE.CylinderGeometry(0.01, 2.05, 1.1, 4, 1), 11, 2.3)} material={roof} rotation={[0, Math.PI / 4, 0]} scale={[1.2, 1, 0.95]} position={[0, 0.55, 0]} castShadow receiveShadow />
       </group>
+      {/* # detail (v3, owner: "more details"): foundation band, gutters + downspout, porch life */}
+      <M g={box(4.62, 0.3, 0.06)} m={mat.concrete('#bdb6aa')} p={[0.15, 0.15, -0.48]} />
+      <M g={box(4.95, 0.1, 0.12)} m={mat.metal('#e9ecef', 0.45)} p={[0.15, 2.6, -0.3]} />
+      <M g={box(0.08, 2.55, 0.08)} m={mat.metal('#e9ecef', 0.45)} p={[2.5, 1.3, -0.38]} />
+      <M g={box(1.1, 0.02, 0.6)} m={mat.carpet('#7a5a3a')} p={[-1.45, 0.19, 0.05]} />
+      {[[-2.25, 0.25]].map(([x, z], i) => <group key={i} position={[x, 0.18, z]}>
+        <M g={cyl(0.16, 0.12, 0.32, 20)} m={mat.paint(i ? '#c8662c' : '#2f6f6a', 0.5)} p={[0, 0.16, 0]} />
+        <Foliage p={[0, 0.5, 0]} r={0.22} n={5} col="#4f9a46" seed={30 + i} t={t} />
+      </group>)}
+      {/* # window curtains (warm lit fabric) + mullions + sills */}
+      {[[-0.05, 1.55, 1.0, 0.8, -0.44], [-0.65, 3.8, 1.1, 0.9, -0.65]].map(([x, y, w, h, z], i) => <group key={'c' + i}>
+        {[-1, 1].map((sd) => <M key={sd} g={box(w * 0.22, h * 0.94, 0.02)} m={std('i3curt' + i, '#e9d2b0', { map: undefined, rough: 1, emissive: '#ffcf86', ei: i ? 0.5 * upLit : 0.5 })} p={[x + sd * w * 0.37, y, z - 0.01]} cast={false} />)}
+        <M g={box(0.035, h, 0.04)} m={trim} p={[x, y, z + 0.02]} /><M g={box(w, 0.035, 0.04)} m={trim} p={[x, y, z + 0.02]} />
+        <M g={box(w + 0.2, 0.05, 0.16)} m={trim} p={[x, y - h / 2 - 0.04, z + 0.06]} />
+      </group>)}
       {/* # garage door (right) */}
       <M g={rbox(2.3, 2.0, 0.08, 0.02)} m={mat.paint('#dfe3e8', 0.5)} p={[PARK[0], 1.0, -0.46]} />
       {Array.from({ length: 5 }, (_, i) => <M key={i} g={box(2.26, 0.02, 0.02)} m={mat.paint('#b9bec6', 0.5)} p={[PARK[0], 0.3 + i * 0.38, -0.41]} />)}
@@ -179,7 +205,7 @@ function Street({ t }: { t: number }) {
     let k = i * 17 + 3; const r = () => ((k = (k * 16807) % 2147483647) / 2147483647)
     for (let y = 8; y < 256; y += 16) for (let x = 8; x < 128; x += 18) { g.fillStyle = r() > 0.45 ? '#ffd98a' : '#1d2638'; g.fillRect(x, y, 10, 9) }
   })
-  const wet = std('i3wet', '#3a3d46', { rough: 0.35, metal: 0.1, env: 1.2 })
+  const A = S.asphalt('#55525c'), wet = std('i3wet3', '#c8c6d0', { map: A.map, bump: A.bump, bumpScale: 2, roughMap: A.rough, rough: 0.3, metal: 0.1, env: 1.3 })  // # wet asphalt: grain + cracks, still shiny
   return (
     <group>
       <M g={box(30, 0.1, 6)} m={wet} p={[0, -0.05, 4.2]} cast={false} />
@@ -199,13 +225,28 @@ function Street({ t }: { t: number }) {
       {/* # trees + hedge */}
       {[[-2.6, -0.3], [3.4, -0.6], [-4.6, -1.2]].map(([x, z], i) => <group key={i} position={[x, 0, z]}>
         <M g={cyl(0.08, 0.11, 1.4)} m={mat.paint('#6a4a30')} p={[0, 0.7, 0]} />
-        <mesh position={[0, 2.0, 0]} geometry={sph(0.9, 8)} rotation={[0, 0, sway(t, i, 0.03)]}><meshStandardMaterial color="#3f8f4a" flatShading roughness={0.9} /></mesh>
+        <group rotation={[0, 0, sway(t, i, 0.03)]}><Foliage p={[0, 2.0, 0]} r={0.95} n={9} col="#3f8f4a" seed={10 + i} t={t} /></group>
       </group>)}
-      {Array.from({ length: 6 }, (_, i) => <mesh key={i} position={[-3.5 + i * 0.45, 0.3, 0.55]} geometry={sph(0.3, 8)}><meshStandardMaterial color="#4f9a46" flatShading roughness={0.9} /></mesh>)}
+      {Array.from({ length: 6 }, (_, i) => <Foliage key={i} p={[-3.5 + i * 0.45, 0.32, 0.55]} r={0.3} n={4} col="#4f9a46" seed={50 + i} t={t} />)}
+      {/* # flower bed under the hedge: soil + small blooms */}
+      <M g={box(2.9, 0.06, 0.5)} m={mat.concrete('#5a4434')} p={[-2.4, 0.03, 0.95]} cast={false} />
+      {Array.from({ length: 14 }, (_, i) => <M key={'fl' + i} g={sph(0.045, 8)} m={mat.paint(['#ff6a8a', '#ffd24a', '#ffffff', '#c07aff'][i % 4], 0.6)} p={[-3.7 + i * 0.2, 0.12 + (i % 3) * 0.03, 0.95 + ((i * 7) % 5 - 2) * 0.06]} />)}
+      {/* # mailbox at the kerb, picket fence along the lot line */}
+      <group position={[-3.0, 0, 1.75]}>
+        <M g={box(0.08, 1.0, 0.08)} m={mat.wood('#7a5a3a')} p={[0, 0.5, 0]} />
+        <M g={rbox(0.24, 0.22, 0.46, 0.08)} m={mat.paint('#2b2f36', 0.45)} p={[0, 1.1, 0]} />
+        <M g={box(0.02, 0.14, 0.05)} m={mat.paint(C.red, 0.4)} p={[0.13, 1.18, -0.1]} />
+      </group>
+      {Array.from({ length: 18 }, (_, i) => <M key={'pk' + i} g={box(0.08, 0.8, 0.03)} m={mat.paint('#f6f2ea', 0.6)} p={[-4.6 + i * 0.16 - (i > 8 ? 0 : 0), 0.4, -0.2 - 2.0]} />)}
+      {[0.25, 0.6].map((y) => <M key={'rl' + y} g={box(2.9, 0.06, 0.03)} m={mat.paint('#f6f2ea', 0.6)} p={[-3.25, y, -2.23]} />)}
+      {/* # road furniture: manhole, drain grate, puddles that catch the lamps */}
+      <M g={cyl(0.35, 0.35, 0.012, 32)} m={mat.metal('#5a5a60', 0.55)} p={[-1.6, 0.006, 4.6]} cast={false} />
+      <M g={box(0.6, 0.012, 0.25)} m={mat.metal('#3a3a40', 0.6)} p={[0.6, 0.006, 2.2]} cast={false} />
+
       {/* # neighbour houses */}
       {[-6.2, 6.6].map((x, i) => <group key={x} position={[x, 0, -2.2]}>
-        <M g={box(3.6, 3.0, 3.0)} m={mat.stucco(i ? '#cfe0f0' : '#f0d0c0')} p={[0, 1.5, 0]} />
-        <M g={rbox(3.9, 0.14, 3.3, 0.03)} m={mat.paint('#4a4f5a', 0.7)} p={[0, 3.07, 0]} />
+        <M g={box(3.6, 3.0, 3.0)} m={i ? mat.siding('#cfe0f0') : mat.brick('#b4664c')} p={[0, 1.5, 0]} />
+        <M g={box(3.9, 0.14, 3.3)} m={mat.shingles(i ? '#5a4a44' : '#3f4552')} p={[0, 3.07, 0]} />
         <M g={box(0.9, 0.7, 0.05)} m={std('i3nwin' + i, '#2a3550', { emissive: '#ffcf86', ei: 1.0 * (i ? 1 : 0.3), rough: 0.2 })} p={[0.6, 1.7, 1.52]} />
       </group>)}
       {/* # city behind */}

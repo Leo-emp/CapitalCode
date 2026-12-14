@@ -55,7 +55,7 @@ export const tex = (k: string, make: () => THREE.Texture) => {
 // # materials (cached by key)
 const MC = new Map<string, THREE.Material>()
 export type StdOpts = {
-  map?: THREE.Texture; bump?: THREE.Texture; bumpScale?: number
+  map?: THREE.Texture; bump?: THREE.Texture; bumpScale?: number; roughMap?: THREE.Texture
   emissive?: string; ei?: number; rough?: number; metal?: number; env?: number
   transparent?: boolean; opacity?: number; side?: THREE.Side
 }
@@ -63,7 +63,7 @@ export function std(key: string, color: string, o: StdOpts = {}) {
   const k = key + '|' + color
   if (!MC.has(k)) {
     MC.set(k, new THREE.MeshStandardMaterial({
-      color, map: o.map, bumpMap: o.bump, bumpScale: o.bumpScale ?? 1,
+      color, map: o.map, bumpMap: o.bump, bumpScale: o.bumpScale ?? 1, roughnessMap: o.roughMap,
       emissive: o.emissive ?? '#000000', emissiveIntensity: o.ei ?? 1,
       roughness: o.rough ?? 0.75, metalness: o.metal ?? 0, envMapIntensity: o.env ?? 1,
       transparent: o.transparent, opacity: o.opacity ?? 1, side: o.side ?? THREE.FrontSide,
@@ -147,13 +147,27 @@ uniform sampler2D tColor; uniform sampler2D tDepth; uniform vec2 res;
 uniform float near, far, useDof, focus, range, maxBlur;
 uniform float bloomStrength, bloomThreshold, bloomRadius;
 uniform float vigStrength, warmth, contrast, lift, grain, seed, sat, mblur, mdir;
+uniform float aoStrength, aoRadius, proj;
 varying vec2 vUv;
 float linearDepth(float d){ float z=d*2.0-1.0; return 2.0*near*far/(far+near-z*(far-near)); }
 float coc(vec2 uv){ float dist=linearDepth(texture2D(tDepth,uv).r); return clamp((abs(dist-focus)-range)/(range*2.5),0.0,1.0); }
 vec3 bright(vec2 uv){ vec3 c=texture2D(tColor,uv).rgb; float l=max(c.r,max(c.g,c.b)); return c*smoothstep(bloomThreshold,bloomThreshold+0.3,l); }
+// # ambient occlusion from depth (2026-12-14, owner: "more real natural texture"): corners, contact
+// # points and crevices darken softly. Radius is in metres (scaled by depth); an occluder much closer
+// # than the radius (a character card in front of a far wall) is ignored, so no halos.
+float ambientOcc(vec2 uv){
+  float d0=linearDepth(texture2D(tDepth,uv).r);
+  float rpx=min(aoRadius*proj/max(d0,0.1),70.0);
+  float occ=0.0;
+  for(int i=0;i<16;i++){ float fi=float(i); float a=fi*2.39996; float rr=sqrt((fi+0.5)/16.0)*rpx;
+    float d=linearDepth(texture2D(tDepth,uv+vec2(cos(a),sin(a))*rr/res).r);
+    float diff=d0-d; occ+=smoothstep(aoRadius*0.04,aoRadius*0.5,diff)*(1.0-smoothstep(aoRadius*1.2,aoRadius*2.5,diff)); }
+  return 1.0-aoStrength*occ/16.0;
+}
 float hash(vec2 p){ return fract(sin(dot(p,vec2(12.9898,78.233))+seed)*43758.5453); }
 void main(){
   vec3 col=texture2D(tColor,vUv).rgb;
+  if(aoStrength>0.001) col*=ambientOcc(vUv);
   if(useDof>0.5){ float c=coc(vUv); if(c>0.01){ vec3 acc=col; float ws=1.0; float r=c*maxBlur;
     for(int i=1;i<40;i++){ float fi=float(i); float a=fi*2.39996; float rr=sqrt(fi/40.0)*r; vec2 o=vec2(cos(a),sin(a))*rr/res;
       float w=mix(0.1,1.0,coc(vUv+o)); acc+=texture2D(tColor,vUv+o).rgb*w; ws+=w; } col=acc/ws; } }
@@ -178,8 +192,9 @@ export type PostFXProps = {
   bloom?: number; bloomThreshold?: number; bloomRadius?: number
   vignette?: number; warmth?: number; contrast?: number; lift?: number; grain?: number; frame?: number; sat?: number
   motionBlur?: number; motionDir?: number // # whip pans: 0..1 strength, +1 right / −1 left
+  ao?: number; aoRadius?: number // # ambient occlusion strength 0..1 and reach in metres
 }
-export function PostFX({ focus, range = 2, maxBlur = 7, bloom = 0.45, bloomThreshold = 1.0, bloomRadius = 40, vignette = 0.24, warmth = 0.03, contrast = 1.08, lift = 0.012, grain = 0.016, frame = 0, sat = 1.12, motionBlur = 0, motionDir = 1 }: PostFXProps) {
+export function PostFX({ focus, range = 2, maxBlur = 7, bloom = 0.45, bloomThreshold = 1.0, bloomRadius = 40, vignette = 0.24, warmth = 0.03, contrast = 1.08, lift = 0.012, grain = 0.016, frame = 0, sat = 1.12, motionBlur = 0, motionDir = 1, ao = 0.55, aoRadius = 0.35 }: PostFXProps) {
   const { gl, size, camera } = useThree()
   const dpr = gl.getPixelRatio()
   const w = Math.round(size.width * dpr), h = Math.round(size.height * dpr)
@@ -193,7 +208,7 @@ export function PostFX({ focus, range = 2, maxBlur = 7, bloom = 0.45, bloomThres
   const { quadScene, quadCam, mat } = useMemo(() => {
     const mat = new THREE.ShaderMaterial({
       vertexShader: vert, fragmentShader: frag, depthTest: false, depthWrite: false,
-      uniforms: Object.fromEntries(['tColor', 'tDepth', 'res', 'near', 'far', 'useDof', 'focus', 'range', 'maxBlur', 'bloomStrength', 'bloomThreshold', 'bloomRadius', 'vigStrength', 'warmth', 'contrast', 'lift', 'grain', 'seed', 'sat', 'mblur', 'mdir'].map((k) => [k, { value: k === 'res' ? new THREE.Vector2() : 0 }])),
+      uniforms: Object.fromEntries(['tColor', 'tDepth', 'res', 'near', 'far', 'useDof', 'focus', 'range', 'maxBlur', 'bloomStrength', 'bloomThreshold', 'bloomRadius', 'vigStrength', 'warmth', 'contrast', 'lift', 'grain', 'seed', 'sat', 'mblur', 'mdir', 'aoStrength', 'aoRadius', 'proj'].map((k) => [k, { value: k === 'res' ? new THREE.Vector2() : 0 }])),
     })
     const quadScene = new THREE.Scene()
     quadScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat))
@@ -209,6 +224,7 @@ export function PostFX({ focus, range = 2, maxBlur = 7, bloom = 0.45, bloomThres
     u.bloomStrength.value = bloom; u.bloomThreshold.value = bloomThreshold; u.bloomRadius.value = bloomRadius * sc
     u.vigStrength.value = vignette; u.warmth.value = warmth; u.contrast.value = contrast; u.lift.value = lift
     u.grain.value = grain; u.seed.value = frame * 0.731; u.sat.value = sat; u.mblur.value = motionBlur; u.mdir.value = motionDir
+    u.aoStrength.value = ao; u.aoRadius.value = aoRadius; u.proj.value = h / (2 * Math.tan((cam.fov * Math.PI) / 360))
     gl.setRenderTarget(target); gl.render(scene, camera); gl.setRenderTarget(null); gl.render(quadScene, quadCam)
   }, 1)
   return null

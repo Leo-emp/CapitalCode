@@ -14,7 +14,7 @@ import { M, std, rbox, type V3 } from '../../look'
 import { mat, label, Lights } from '../../mats'
 import { fall, popIn } from '../../act'
 import { sway, flicker } from '../../life'
-import { C, W, box, cyl, sph, Jar, Tap, SPOUT, CoinStream, landed, Shell, Tag, easeOut, smooth } from './kit'
+import { C, W, box, cyl, sph, Jar, Tap, SPOUT, CoinStream, landed, Shell, Tag, easeOut, smooth, Foliage } from './kit'
 
 // # layout for a vertical frame: window over the bed, nightstand right, apron hook left, suitcase front right
 const NS: V3 = [1.05, 0, -1.15]            // # nightstand
@@ -162,7 +162,7 @@ function NightWindow({ t }: { t: number }) {
 }
 
 export function Bedroom({ t, f }: { t: number; f: number }) {
-  const wall = mat.plaster('#8fb4dc')
+  const wall = mat.wallpaper('#94b8de', '#88acd4')  // # v3: striped paper, seams + grain
   return (
     <group>
       {/* # moonlight from the window (cool, soft) + warm lamp; bright enough to read every prop */}
@@ -191,13 +191,13 @@ export function Bedroom({ t, f }: { t: number; f: number }) {
       </group>
       <group position={[-1.6, 0, 0.2]}>
         <M g={cyl(0.16, 0.12, 0.34)} m={mat.paint('#e9e2d4', 0.4)} p={[0, 0.17, 0]} />
-        {Array.from({ length: 7 }, (_, i) => <mesh key={i} geometry={sph(0.16, 10)} position={[Math.sin(i * 2.4) * 0.12, 0.5 + (i % 3) * 0.13, Math.cos(i * 2.4) * 0.12]} rotation={[0, 0, sway(t, i, 0.05)]} scale={[0.8, 1.1, 0.8]}><meshStandardMaterial color={i % 2 ? '#4f9a46' : '#5fae52'} flatShading roughness={0.9} /></mesh>)}
+        <Foliage p={[0, 0.62, 0]} r={0.27} n={7} col="#4f9a46" seed={21} t={t} />
       </group>
       {/* # wall shelf with books (left), wardrobe (right edge), slippers, ceiling lamp: depth + detail */}
       <group position={[-1.5, 2.25, -1.38]}>
         <M g={rbox(0.8, 0.04, 0.22, 0.01)} m={mat.wood('#7a4f30')} />
         {['#e8463a', '#2f8fe8', '#f2c14e', '#2fb36a', '#7a5ac8', '#e9e2d4'].map((c, i) => <M key={i} g={rbox(0.05, 0.2 + (i % 3) * 0.03, 0.15, 0.005)} m={std('i3book' + c, c, { rough: 0.6 })} p={[-0.3 + i * 0.06, 0.12 + (i % 3) * 0.015, 0]} r={[0, 0, i === 5 ? 0.3 : 0]} />)}
-        <M g={sph(0.07, 14)} m={mat.paint('#5fae52', 0.8)} p={[0.25, 0.09, 0]} />
+        <Foliage p={[0.25, 0.1, 0]} r={0.08} n={4} col="#5fae52" seed={22} t={t} />
       </group>
       <group position={[2.1, 0, -1.1]}>
         <M g={rbox(0.9, 2.2, 0.6, 0.02)} m={mat.wood('#c9935e')} p={[0, 1.1, 0]} />

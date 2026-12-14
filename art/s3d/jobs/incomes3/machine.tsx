@@ -18,7 +18,7 @@ import { react } from '../../acting'
 import { HeroCard } from '../../hero2d'
 import { cyclePose, getPose } from '../../../rig/pose'
 import { Burst } from '../../particles'
-import { C, TAPCOL, W, S, END, box, cyl, sph, Jar, Tap, SPOUT, CoinStream, landed, Shell, Tag, coinGeo, coinMat, easeOut, smooth } from './kit'
+import { C, TAPCOL, W, S, END, box, cyl, sph, Jar, Tap, SPOUT, CoinStream, landed, Shell, Tag, coinGeo, coinMat, easeOut, smooth, Foliage } from './kit'
 
 const T_ONE = W('s15', 'one'), T_THREE = W('s15', 'three')
 const T_FEEDS = W('s16', 'feeds'), T_DRIVE = W('s16', 'driveway'), T_SLEEP = W('s16', 'sleep'), T_GROWING = W('s16', 'growing')
@@ -124,11 +124,25 @@ function Kitchen({ t }: { t: number }) {
       <Shell w={5.2} d={3.2} h={4.2} floor={mat.planks('#b98352')} wall={mat.plaster('#f6dcc4')} hole={{ x: -1.55, y: 2.0, w: 1.3, h: 1.3 }} />
       <Window t={t} />
       {/* # backsplash tiles behind the taps */}
-      <mesh position={[0, 1.55, -1.59]}><planeGeometry args={[2.6, 1.3]} /><meshStandardMaterial map={tile} roughness={0.35} /></mesh>
+      <M g={box(3.6, 1.3, 0.02)} m={mat.subway('#f4efe6', '#d2c8b8')} p={[0.2, COUNTER_Y + 0.65, -1.585]} cast={false} />
+      {void tile}
       {/* # counter + cabinets */}
-      <M g={rbox(3.6, 0.06, 0.75, 0.015)} m={mat.paint('#eeeae2', 0.3)} p={[0.2, COUNTER_Y - 0.03, -1.2]} />
+      <M g={rbox(3.6, 0.06, 0.75, 0.015)} m={mat.wood('#c08a52', 4)} p={[0.2, COUNTER_Y - 0.03, -1.2]} />
       <M g={rbox(3.5, COUNTER_Y - 0.06, 0.7, 0.01)} m={mat.paint('#3f8f7a', 0.5)} p={[0.2, (COUNTER_Y - 0.06) / 2, -1.2]} />
-      {[-1.2, -0.4, 0.4, 1.2].map((x) => <M key={x} g={sph(0.025, 10)} m={mat.metal('#d9c28a', 0.2)} p={[x + 0.2, COUNTER_Y - 0.2, -0.84]} />)}
+      {/* # cabinet doors: raised panels, shadow gaps, brass knobs, a drawer row; toe kick */}
+      {[-1.2, -0.4, 0.4, 1.2].map((x) => <group key={x} position={[x + 0.2, 0, -0.845]}>
+        <M g={rbox(0.76, COUNTER_Y - 0.32, 0.025, 0.008)} m={mat.paint('#46998a', 0.45)} p={[0, (COUNTER_Y - 0.32) / 2 + 0.1, 0]} />
+        <M g={rbox(0.6, COUNTER_Y - 0.48, 0.02, 0.008)} m={mat.paint('#3f8f7a', 0.5)} p={[0, (COUNTER_Y - 0.32) / 2 + 0.1, 0.015]} />
+        <M g={rbox(0.76, 0.14, 0.025, 0.008)} m={mat.paint('#46998a', 0.45)} p={[0, COUNTER_Y - 0.15, 0]} />
+        <M g={rbox(0.16, 0.025, 0.03, 0.01)} m={mat.metal('#d9c28a', 0.2)} p={[0, COUNTER_Y - 0.15, 0.03]} />
+        <M g={sph(0.022, 10)} m={mat.metal('#d9c28a', 0.2)} p={[0.28, COUNTER_Y - 0.42, 0.03]} />
+      </group>)}
+      <M g={box(3.5, 0.1, 0.02)} m={mat.flat('#1d2a28', 0.8)} p={[0.2, 0.05, -0.86]} cast={false} />
+      {/* # utensil rail + cutting board + a herb pot: counter life */}
+      <M g={cyl(0.008, 0.008, 0.9, 10)} m={mat.metal('#c9ccd2', 0.25)} p={[-1.05, 1.9, -1.55]} r={[0, 0, Math.PI / 2]} />
+      {[0, 1, 2, 3].map((i) => <M key={'ut' + i} g={box(0.03, 0.26 - (i % 2) * 0.05, 0.01)} m={i % 2 ? mat.wood('#a8743e') : mat.metal('#d7dbe2', 0.2)} p={[-1.38 + i * 0.22, 1.76, -1.54]} />)}
+      <M g={rbox(0.42, 0.3, 0.025, 0.04)} m={mat.wood('#b8803e', 5)} p={[-1.55, COUNTER_Y + 0.16, -1.53]} r={[-0.12, 0, 0]} />
+      <group position={[0.75, COUNTER_Y, -1.42]}><M g={cyl(0.07, 0.055, 0.12, 16)} m={mat.paint('#c8662c', 0.5)} p={[0, 0.06, 0]} /><Foliage p={[0, 0.17, 0]} r={0.1} n={5} col="#5fae52" seed={91} t={t} /></group>
       {/* # kettle, fruit bowl, plant, toaster */}
       <M g={cyl(0.1, 0.12, 0.2, 24)} m={std('i3kettle', '#e8463a', { rough: 0.3, env: 1.2 })} p={[-1.3, COUNTER_Y + 0.1, -1.25]} />
       <group position={[1.15, COUNTER_Y, -1.25]}>

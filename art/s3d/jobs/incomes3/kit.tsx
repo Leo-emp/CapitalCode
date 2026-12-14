@@ -13,8 +13,9 @@
 import React from 'react'
 import * as THREE from 'three'
 import { useFrame, useThree } from '@react-three/fiber'
-import { M, std, emit, geo, rbox, type V3 } from '../../look'
-import { label } from '../../mats'
+import { M, std, emit, geo, rbox, boxUV, type V3 } from '../../look'
+import { label, mat } from '../../mats'
+import { rng } from '../../look'
 import { popIn } from '../../act'
 import data from './data.json'
 
@@ -43,7 +44,8 @@ export const C = {
 export const TAPCOL = [C.red, C.blue, C.green]
 
 // # geometry shorthands (cached)
-export const box = (w: number, h: number, d: number) => geo(`i3b${w},${h},${d}`, () => new THREE.BoxGeometry(w, h, d))
+// # real-size UVs: one texture tile = 1 m on every face (a 0..1 box smeared one plank across a 6 m floor)
+export const box = (w: number, h: number, d: number) => boxUV(w, h, d, 1, 1)
 export const cyl = (a: number, b: number, h: number, n = 32) => geo(`i3c${a},${b},${h},${n}`, () => new THREE.CylinderGeometry(a, b, h, n))
 export const sph = (r: number, n = 24) => geo(`i3s${r},${n}`, () => new THREE.SphereGeometry(r, n, Math.max(8, n * 0.6)))
 export const torus = (r: number, t: number, arc = Math.PI * 2) => geo(`i3t${r},${t},${arc}`, () => new THREE.TorusGeometry(r, t, 14, 48, arc))
@@ -190,3 +192,42 @@ export const Bulb = ({ p, r = 0.05, col = '#fff1c8', k = 2.2 }: { p: V3; r?: num
 // # seconds since t0, clamped 0..1 over dur, eased (cubic out)
 export const easeOut = (t: number, t0: number, dur: number) => { const k = Math.min(1, Math.max(0, (t - t0) / dur)); return 1 - Math.pow(1 - k, 3) }
 export const smooth = (t: number, t0: number, dur: number) => { const k = Math.min(1, Math.max(0, (t - t0) / dur)); return k * k * (3 - 2 * k) }
+
+// # scale a geometry's UVs so a tiled surface sits at real size on non-box shapes (roofs, cones)
+const UVC = new Map<string, THREE.BufferGeometry>()
+export function uvScale(key: string, g: THREE.BufferGeometry, su: number, sv: number) {
+  if (UVC.has(key)) return UVC.get(key)!
+  const uv = g.attributes.uv as THREE.BufferAttribute
+  for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * su, uv.getY(i) * sv)
+  uv.needsUpdate = true
+  UVC.set(key, g)
+  return g
+}
+
+// # an irregular leafy lump (not a perfect ball): icosphere pushed in and out by smooth seeded waves
+export const lumpGeo = (seed: number) => geo(`i3lump${seed % 6}`, () => {
+  const g = new THREE.IcosahedronGeometry(1, 4), p = g.attributes.position as THREE.BufferAttribute, s = (seed % 6) * 1.7
+  for (let i = 0; i < p.count; i++) {
+    const x = p.getX(i), y = p.getY(i), z = p.getZ(i)
+    const k = 1 + 0.13 * Math.sin(3.1 * x + s) * Math.cos(2.7 * y + 2 * s) + 0.09 * Math.sin(5.3 * z + 3 * s) + 0.05 * Math.sin(9 * x + 7 * y + s)
+    p.setXYZ(i, x * k, y * k * 0.92, z * k)
+  }
+  g.computeVertexNormals()
+  return g
+})
+// # leafy foliage: a seeded cluster of leaf-textured lumps (v3: replaces single flat-shaded balls)
+export function Foliage({ p, r, n = 6, col = '#4f8f3e', seed = 1, t = 0 }: { p: V3; r: number; n?: number; col?: string; seed?: number; t?: number }) {
+  const lumps = React.useMemo(() => {
+    const g = rng(seed)
+    return Array.from({ length: n }, (_, i) => {
+      const a = g() * Math.PI * 2, up = (g() - 0.3) * 0.7, d = i === 0 ? 0 : r * (0.45 + g() * 0.35)
+      return { o: [Math.cos(a) * d, up * r, Math.sin(a) * d] as V3, s: r * (i === 0 ? 0.8 : 0.5 + g() * 0.35), rot: g() * 6, shade: g() }
+    })
+  }, [n, r, seed])
+  const m1 = mat.leaves(col), m2 = mat.leaves(col === '#4f8f3e' ? '#5f9f48' : col)
+  return (
+    <group position={p}>
+      {lumps.map((l, i) => <mesh key={i} geometry={lumpGeo(seed * 7 + i)} material={l.shade > 0.5 ? m1 : m2} position={l.o} scale={[l.s, l.s * 0.9, l.s]} rotation={[0, l.rot + Math.sin(t * 0.8 + i) * 0.03, 0]} castShadow receiveShadow />)}
+    </group>
+  )
+}
