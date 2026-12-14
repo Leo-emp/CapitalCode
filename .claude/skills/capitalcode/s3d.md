@@ -45,7 +45,7 @@ Design doc: `docs/superpowers/specs/2026-12-12-capitalcode-3d-shorts-studio-desi
    5. mux;
    6. a 1 fps QA sheet;
    7. the motion meter.
-   It refuses if the loudness is off by more than 0.7 or if there are still stretches. Run it in the background with a file log, one render at a time.
+   It refuses if the loudness is off by more than 0.7, if there are still stretches, or if any frame is blank or a one-frame flash (a frame unlike both neighbours). Run it in the background with a file log, one render at a time.
 9. **Review:** open `qa/` and score the ref7 scorecard below. Every item must pass and the total must be ≥ 10/12. Then package as usual (cover, upload pack).
 
 ## Ref7 scorecard (each 0/1)
@@ -62,3 +62,23 @@ Design doc: `docs/superpowers/specs/2026-12-12-capitalcode-3d-shorts-studio-desi
 10. Fresh art: nothing is imported from another job, and the isolation gate passed.
 11. The ending pays off the whole idea in one wide shot (the machine and jar).
 12. Voice is at −14 LUFS, smooth, with no clipping. The CTA is "Follow for more valuable insights." with no CTA card.
+
+## Motion craft (from the animation-director skill, 2026-12-14)
+
+Every key action in a set gets **wind-up → action → settle**, written as frame counts at 30 fps:
+
+| Action | Wind-up | Action | Settle |
+|---|---|---|---|
+| pop-in (tag, coin, icon) | 0–2 | 6–8, overshoot once | 6–10 |
+| object slides in | 0 | 12–18, ease out | 6 |
+| hop / jump | 6–8 crouch | 12–16 on an arc | 3 squash + 8–12 spring |
+| heavy landing (jar, bag) | | 2–3 squash | 12–20 |
+| hit / stamp | 4–6 | 1–2 | hold 2–4, recoil 8 |
+| hold after an action | | 12–24 before the next | |
+
+- Squash keeps volume (`sx = 1/√sy` in 3D): soft things 20–30 %, rigid 3–5 %.
+- Loose parts (tie, hair, sign, door) trail the body by 2–5 frames and swing to rest (damped 2–3 Hz).
+- Several things entering: stagger 2–4 frames each. Living things move on arcs, never straight lines.
+- Use the engine helpers in `act.ts` / `acting.ts` (settle, overshoot, squash) instead of plain lerps.
+
+**Depth and air pass, per set:** haze toward far things; one soft object near the lens; dust or motes catching the key light; a contact shadow under everything that touches the ground. Before the stills gate, score each still on LIGHT, DEPTH, AIR and CLARITY: 0 (missing), 1 (weak) or 2 (directed). Anything under 2 on CLARITY gets fixed first.
