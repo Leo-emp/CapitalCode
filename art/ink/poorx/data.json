@@ -1,0 +1,1730 @@
+{
+  "job": "temp/jobs/20261222-1958_why-being-poor-is-expensive",
+  "voice": "ink/poorx/voice.wav",
+  "frames": 2722,
+  "words": [
+    {
+      "t": "Being",
+      "s": 0,
+      "e": 0.18,
+      "sid": "s1"
+    },
+    {
+      "t": "poor",
+      "s": 0.18,
+      "e": 0.44,
+      "sid": "s1"
+    },
+    {
+      "t": "is",
+      "s": 0.44,
+      "e": 0.58,
+      "sid": "s1"
+    },
+    {
+      "t": "expensive",
+      "s": 0.58,
+      "e": 1.04,
+      "sid": "s1"
+    },
+    {
+      "t": "And",
+      "s": 1.52,
+      "e": 1.6,
+      "sid": "s2"
+    },
+    {
+      "t": "here's",
+      "s": 1.6,
+      "e": 1.8,
+      "sid": "s2"
+    },
+    {
+      "t": "the",
+      "s": 1.8,
+      "e": 1.92,
+      "sid": "s2"
+    },
+    {
+      "t": "cruel",
+      "s": 1.92,
+      "e": 2.14,
+      "sid": "s2"
+    },
+    {
+      "t": "part",
+      "s": 2.14,
+      "e": 2.44,
+      "sid": "s2"
+    },
+    {
+      "t": "sometimes",
+      "s": 3,
+      "e": 3.38,
+      "sid": "s2"
+    },
+    {
+      "t": "the",
+      "s": 3.7,
+      "e": 3.9,
+      "sid": "s2"
+    },
+    {
+      "t": "less",
+      "s": 3.9,
+      "e": 4.08,
+      "sid": "s2"
+    },
+    {
+      "t": "money",
+      "s": 4.08,
+      "e": 4.28,
+      "sid": "s2"
+    },
+    {
+      "t": "you",
+      "s": 4.28,
+      "e": 4.46,
+      "sid": "s2"
+    },
+    {
+      "t": "have",
+      "s": 4.46,
+      "e": 4.72,
+      "sid": "s2"
+    },
+    {
+      "t": "the",
+      "s": 5.156,
+      "e": 5.22,
+      "sid": "s2"
+    },
+    {
+      "t": "more",
+      "s": 5.22,
+      "e": 5.46,
+      "sid": "s2"
+    },
+    {
+      "t": "money",
+      "s": 5.46,
+      "e": 5.74,
+      "sid": "s2"
+    },
+    {
+      "t": "you",
+      "s": 5.74,
+      "e": 5.92,
+      "sid": "s2"
+    },
+    {
+      "t": "end",
+      "s": 5.92,
+      "e": 6.04,
+      "sid": "s2"
+    },
+    {
+      "t": "up",
+      "s": 6.04,
+      "e": 6.22,
+      "sid": "s2"
+    },
+    {
+      "t": "paying",
+      "s": 6.22,
+      "e": 6.52,
+      "sid": "s2"
+    },
+    {
+      "t": "Imagine",
+      "s": 7.26,
+      "e": 7.52,
+      "sid": "s3"
+    },
+    {
+      "t": "two",
+      "s": 7.52,
+      "e": 7.88,
+      "sid": "s3"
+    },
+    {
+      "t": "people",
+      "s": 7.88,
+      "e": 8.22,
+      "sid": "s3"
+    },
+    {
+      "t": "who",
+      "s": 8.22,
+      "e": 8.46,
+      "sid": "s3"
+    },
+    {
+      "t": "need",
+      "s": 8.46,
+      "e": 8.64,
+      "sid": "s3"
+    },
+    {
+      "t": "the",
+      "s": 8.64,
+      "e": 8.86,
+      "sid": "s3"
+    },
+    {
+      "t": "exact",
+      "s": 8.86,
+      "e": 9.28,
+      "sid": "s3"
+    },
+    {
+      "t": "same",
+      "s": 9.28,
+      "e": 9.68,
+      "sid": "s3"
+    },
+    {
+      "t": "things",
+      "s": 9.68,
+      "e": 10.1,
+      "sid": "s3"
+    },
+    {
+      "t": "But",
+      "s": 10.68,
+      "e": 10.86,
+      "sid": "s4"
+    },
+    {
+      "t": "one",
+      "s": 10.86,
+      "e": 11.08,
+      "sid": "s4"
+    },
+    {
+      "t": "has",
+      "s": 11.08,
+      "e": 11.3,
+      "sid": "s4"
+    },
+    {
+      "t": "money",
+      "s": 11.3,
+      "e": 11.5,
+      "sid": "s4"
+    },
+    {
+      "t": "in",
+      "s": 11.5,
+      "e": 11.68,
+      "sid": "s4"
+    },
+    {
+      "t": "the",
+      "s": 11.68,
+      "e": 11.8,
+      "sid": "s4"
+    },
+    {
+      "t": "bank",
+      "s": 11.8,
+      "e": 12.06,
+      "sid": "s4"
+    },
+    {
+      "t": "while",
+      "s": 12.41,
+      "e": 12.5,
+      "sid": "s4"
+    },
+    {
+      "t": "the",
+      "s": 12.5,
+      "e": 12.64,
+      "sid": "s4"
+    },
+    {
+      "t": "other",
+      "s": 12.64,
+      "e": 12.86,
+      "sid": "s4"
+    },
+    {
+      "t": "is",
+      "s": 12.86,
+      "e": 13.12,
+      "sid": "s4"
+    },
+    {
+      "t": "living",
+      "s": 13.12,
+      "e": 13.4,
+      "sid": "s4"
+    },
+    {
+      "t": "paycheck",
+      "s": 13.4,
+      "e": 13.86,
+      "sid": "s4"
+    },
+    {
+      "t": "to",
+      "s": 13.86,
+      "e": 14.08,
+      "sid": "s4"
+    },
+    {
+      "t": "paycheck",
+      "s": 14.08,
+      "e": 14.48,
+      "sid": "s4"
+    },
+    {
+      "t": "Surprisingly",
+      "s": 15.06,
+      "e": 15.48,
+      "sid": "s5"
+    },
+    {
+      "t": "the",
+      "s": 15.89,
+      "e": 15.98,
+      "sid": "s5"
+    },
+    {
+      "t": "second",
+      "s": 15.98,
+      "e": 16.2,
+      "sid": "s5"
+    },
+    {
+      "t": "person",
+      "s": 16.2,
+      "e": 16.56,
+      "sid": "s5"
+    },
+    {
+      "t": "might",
+      "s": 16.56,
+      "e": 16.78,
+      "sid": "s5"
+    },
+    {
+      "t": "pay",
+      "s": 16.78,
+      "e": 17,
+      "sid": "s5"
+    },
+    {
+      "t": "more",
+      "s": 17,
+      "e": 17.22,
+      "sid": "s5"
+    },
+    {
+      "t": "for",
+      "s": 17.22,
+      "e": 17.42,
+      "sid": "s5"
+    },
+    {
+      "t": "almost",
+      "s": 17.42,
+      "e": 17.78,
+      "sid": "s5"
+    },
+    {
+      "t": "everything",
+      "s": 17.78,
+      "e": 18.24,
+      "sid": "s5"
+    },
+    {
+      "t": "Here's",
+      "s": 18.97,
+      "e": 19.16,
+      "sid": "s6"
+    },
+    {
+      "t": "why",
+      "s": 19.16,
+      "e": 19.4,
+      "sid": "s6"
+    },
+    {
+      "t": "Let's",
+      "s": 20.12,
+      "e": 20.28,
+      "sid": "s7"
+    },
+    {
+      "t": "start",
+      "s": 20.28,
+      "e": 20.42,
+      "sid": "s7"
+    },
+    {
+      "t": "with",
+      "s": 20.42,
+      "e": 20.56,
+      "sid": "s7"
+    },
+    {
+      "t": "the",
+      "s": 20.56,
+      "e": 20.7,
+      "sid": "s7"
+    },
+    {
+      "t": "easiest",
+      "s": 20.7,
+      "e": 21.1,
+      "sid": "s7"
+    },
+    {
+      "t": "example",
+      "s": 21.1,
+      "e": 21.62,
+      "sid": "s7"
+    },
+    {
+      "t": "buying",
+      "s": 22.34,
+      "e": 22.52,
+      "sid": "s7"
+    },
+    {
+      "t": "in",
+      "s": 22.52,
+      "e": 22.74,
+      "sid": "s7"
+    },
+    {
+      "t": "bulk",
+      "s": 22.74,
+      "e": 22.96,
+      "sid": "s7"
+    },
+    {
+      "t": "Someone",
+      "s": 23.742,
+      "e": 23.96,
+      "sid": "s8"
+    },
+    {
+      "t": "with",
+      "s": 23.96,
+      "e": 24.18,
+      "sid": "s8"
+    },
+    {
+      "t": "savings",
+      "s": 24.18,
+      "e": 24.44,
+      "sid": "s8"
+    },
+    {
+      "t": "can",
+      "s": 24.44,
+      "e": 24.72,
+      "sid": "s8"
+    },
+    {
+      "t": "buy",
+      "s": 24.72,
+      "e": 24.94,
+      "sid": "s8"
+    },
+    {
+      "t": "a",
+      "s": 24.94,
+      "e": 25.08,
+      "sid": "s8"
+    },
+    {
+      "t": "larger",
+      "s": 25.08,
+      "e": 25.38,
+      "sid": "s8"
+    },
+    {
+      "t": "pack",
+      "s": 25.38,
+      "e": 25.68,
+      "sid": "s8"
+    },
+    {
+      "t": "of",
+      "s": 25.68,
+      "e": 25.9,
+      "sid": "s8"
+    },
+    {
+      "t": "groceries",
+      "s": 25.9,
+      "e": 26.22,
+      "sid": "s8"
+    },
+    {
+      "t": "at",
+      "s": 26.22,
+      "e": 26.5,
+      "sid": "s8"
+    },
+    {
+      "t": "a",
+      "s": 26.5,
+      "e": 26.62,
+      "sid": "s8"
+    },
+    {
+      "t": "lower",
+      "s": 26.62,
+      "e": 26.8,
+      "sid": "s8"
+    },
+    {
+      "t": "cost",
+      "s": 26.8,
+      "e": 27.1,
+      "sid": "s8"
+    },
+    {
+      "t": "per",
+      "s": 27.1,
+      "e": 27.36,
+      "sid": "s8"
+    },
+    {
+      "t": "unit",
+      "s": 27.36,
+      "e": 27.64,
+      "sid": "s8"
+    },
+    {
+      "t": "But",
+      "s": 28,
+      "e": 28.24,
+      "sid": "s9"
+    },
+    {
+      "t": "if",
+      "s": 28.24,
+      "e": 28.34,
+      "sid": "s9"
+    },
+    {
+      "t": "you're",
+      "s": 28.34,
+      "e": 28.5,
+      "sid": "s9"
+    },
+    {
+      "t": "struggling",
+      "s": 28.5,
+      "e": 28.82,
+      "sid": "s9"
+    },
+    {
+      "t": "financially",
+      "s": 28.82,
+      "e": 29.32,
+      "sid": "s9"
+    },
+    {
+      "t": "you",
+      "s": 29.887,
+      "e": 29.98,
+      "sid": "s9"
+    },
+    {
+      "t": "might",
+      "s": 29.98,
+      "e": 30.1,
+      "sid": "s9"
+    },
+    {
+      "t": "only",
+      "s": 30.1,
+      "e": 30.34,
+      "sid": "s9"
+    },
+    {
+      "t": "be",
+      "s": 30.34,
+      "e": 30.5,
+      "sid": "s9"
+    },
+    {
+      "t": "able",
+      "s": 30.5,
+      "e": 30.66,
+      "sid": "s9"
+    },
+    {
+      "t": "to",
+      "s": 30.66,
+      "e": 30.88,
+      "sid": "s9"
+    },
+    {
+      "t": "afford",
+      "s": 30.88,
+      "e": 31.16,
+      "sid": "s9"
+    },
+    {
+      "t": "the",
+      "s": 31.16,
+      "e": 31.34,
+      "sid": "s9"
+    },
+    {
+      "t": "smaller",
+      "s": 31.34,
+      "e": 31.66,
+      "sid": "s9"
+    },
+    {
+      "t": "pack",
+      "s": 31.66,
+      "e": 31.9,
+      "sid": "s9"
+    },
+    {
+      "t": "You",
+      "s": 32.494,
+      "e": 32.6,
+      "sid": "s10"
+    },
+    {
+      "t": "end",
+      "s": 32.6,
+      "e": 32.68,
+      "sid": "s10"
+    },
+    {
+      "t": "up",
+      "s": 32.68,
+      "e": 32.84,
+      "sid": "s10"
+    },
+    {
+      "t": "paying",
+      "s": 32.84,
+      "e": 33.04,
+      "sid": "s10"
+    },
+    {
+      "t": "more",
+      "s": 33.04,
+      "e": 33.32,
+      "sid": "s10"
+    },
+    {
+      "t": "for",
+      "s": 33.32,
+      "e": 33.48,
+      "sid": "s10"
+    },
+    {
+      "t": "the",
+      "s": 33.48,
+      "e": 33.58,
+      "sid": "s10"
+    },
+    {
+      "t": "same",
+      "s": 33.58,
+      "e": 33.82,
+      "sid": "s10"
+    },
+    {
+      "t": "amount",
+      "s": 33.82,
+      "e": 34.04,
+      "sid": "s10"
+    },
+    {
+      "t": "of",
+      "s": 34.04,
+      "e": 34.2,
+      "sid": "s10"
+    },
+    {
+      "t": "food",
+      "s": 34.2,
+      "e": 34.38,
+      "sid": "s10"
+    },
+    {
+      "t": "over",
+      "s": 34.38,
+      "e": 34.62,
+      "sid": "s10"
+    },
+    {
+      "t": "time",
+      "s": 34.62,
+      "e": 34.96,
+      "sid": "s10"
+    },
+    {
+      "t": "Then",
+      "s": 34.96,
+      "e": 35.52,
+      "sid": "s11"
+    },
+    {
+      "t": "there's",
+      "s": 35.52,
+      "e": 35.78,
+      "sid": "s11"
+    },
+    {
+      "t": "credit",
+      "s": 35.78,
+      "e": 35.96,
+      "sid": "s11"
+    },
+    {
+      "t": "When",
+      "s": 36.588,
+      "e": 36.68,
+      "sid": "s12"
+    },
+    {
+      "t": "an",
+      "s": 36.68,
+      "e": 36.8,
+      "sid": "s12"
+    },
+    {
+      "t": "unexpected",
+      "s": 36.8,
+      "e": 37.28,
+      "sid": "s12"
+    },
+    {
+      "t": "expense",
+      "s": 37.28,
+      "e": 37.68,
+      "sid": "s12"
+    },
+    {
+      "t": "comes",
+      "s": 37.68,
+      "e": 38,
+      "sid": "s12"
+    },
+    {
+      "t": "up",
+      "s": 38,
+      "e": 38.3,
+      "sid": "s12"
+    },
+    {
+      "t": "someone",
+      "s": 38.6,
+      "e": 38.86,
+      "sid": "s12"
+    },
+    {
+      "t": "with",
+      "s": 38.86,
+      "e": 39.08,
+      "sid": "s12"
+    },
+    {
+      "t": "savings",
+      "s": 39.08,
+      "e": 39.32,
+      "sid": "s12"
+    },
+    {
+      "t": "can",
+      "s": 39.32,
+      "e": 39.6,
+      "sid": "s12"
+    },
+    {
+      "t": "pay",
+      "s": 39.6,
+      "e": 39.82,
+      "sid": "s12"
+    },
+    {
+      "t": "for",
+      "s": 39.82,
+      "e": 40.06,
+      "sid": "s12"
+    },
+    {
+      "t": "it",
+      "s": 40.06,
+      "e": 40.16,
+      "sid": "s12"
+    },
+    {
+      "t": "immediately",
+      "s": 40.16,
+      "e": 40.52,
+      "sid": "s12"
+    },
+    {
+      "t": "But",
+      "s": 40.887,
+      "e": 40.98,
+      "sid": "s13"
+    },
+    {
+      "t": "someone",
+      "s": 40.98,
+      "e": 41.24,
+      "sid": "s13"
+    },
+    {
+      "t": "without",
+      "s": 41.24,
+      "e": 41.62,
+      "sid": "s13"
+    },
+    {
+      "t": "savings",
+      "s": 41.62,
+      "e": 42.1,
+      "sid": "s13"
+    },
+    {
+      "t": "might",
+      "s": 42.1,
+      "e": 42.36,
+      "sid": "s13"
+    },
+    {
+      "t": "have",
+      "s": 42.36,
+      "e": 42.56,
+      "sid": "s13"
+    },
+    {
+      "t": "to",
+      "s": 42.56,
+      "e": 42.7,
+      "sid": "s13"
+    },
+    {
+      "t": "rely",
+      "s": 42.7,
+      "e": 42.98,
+      "sid": "s13"
+    },
+    {
+      "t": "on",
+      "s": 42.98,
+      "e": 43.2,
+      "sid": "s13"
+    },
+    {
+      "t": "high-interest",
+      "s": 43.2,
+      "e": 43.46,
+      "sid": "s13"
+    },
+    {
+      "t": "debt",
+      "s": 43.76,
+      "e": 44.18,
+      "sid": "s13"
+    },
+    {
+      "t": "meaning",
+      "s": 44.524,
+      "e": 44.68,
+      "sid": "s13"
+    },
+    {
+      "t": "they",
+      "s": 44.68,
+      "e": 44.88,
+      "sid": "s13"
+    },
+    {
+      "t": "pay",
+      "s": 44.88,
+      "e": 45.14,
+      "sid": "s13"
+    },
+    {
+      "t": "extra",
+      "s": 45.14,
+      "e": 45.62,
+      "sid": "s13"
+    },
+    {
+      "t": "just",
+      "s": 45.62,
+      "e": 45.86,
+      "sid": "s13"
+    },
+    {
+      "t": "because",
+      "s": 45.86,
+      "e": 46.12,
+      "sid": "s13"
+    },
+    {
+      "t": "they",
+      "s": 46.12,
+      "e": 46.32,
+      "sid": "s13"
+    },
+    {
+      "t": "couldn't",
+      "s": 46.32,
+      "e": 46.58,
+      "sid": "s13"
+    },
+    {
+      "t": "afford",
+      "s": 46.58,
+      "e": 46.9,
+      "sid": "s13"
+    },
+    {
+      "t": "the",
+      "s": 46.9,
+      "e": 47.08,
+      "sid": "s13"
+    },
+    {
+      "t": "expense",
+      "s": 47.08,
+      "e": 47.4,
+      "sid": "s13"
+    },
+    {
+      "t": "upfront",
+      "s": 47.4,
+      "e": 48.4,
+      "sid": "s13"
+    },
+    {
+      "t": "And",
+      "s": 48.419,
+      "e": 48.52,
+      "sid": "s14"
+    },
+    {
+      "t": "it",
+      "s": 48.52,
+      "e": 48.64,
+      "sid": "s14"
+    },
+    {
+      "t": "doesn't",
+      "s": 48.64,
+      "e": 48.92,
+      "sid": "s14"
+    },
+    {
+      "t": "stop",
+      "s": 48.92,
+      "e": 49.16,
+      "sid": "s14"
+    },
+    {
+      "t": "there",
+      "s": 49.16,
+      "e": 49.44,
+      "sid": "s14"
+    },
+    {
+      "t": "If",
+      "s": 49.915,
+      "e": 50.02,
+      "sid": "s15"
+    },
+    {
+      "t": "your",
+      "s": 50.02,
+      "e": 50.16,
+      "sid": "s15"
+    },
+    {
+      "t": "car",
+      "s": 50.16,
+      "e": 50.38,
+      "sid": "s15"
+    },
+    {
+      "t": "breaks",
+      "s": 50.38,
+      "e": 50.62,
+      "sid": "s15"
+    },
+    {
+      "t": "down",
+      "s": 50.62,
+      "e": 50.94,
+      "sid": "s15"
+    },
+    {
+      "t": "and",
+      "s": 50.94,
+      "e": 51.18,
+      "sid": "s15"
+    },
+    {
+      "t": "you",
+      "s": 51.18,
+      "e": 51.32,
+      "sid": "s15"
+    },
+    {
+      "t": "can't",
+      "s": 51.32,
+      "e": 51.68,
+      "sid": "s15"
+    },
+    {
+      "t": "afford",
+      "s": 51.68,
+      "e": 51.84,
+      "sid": "s15"
+    },
+    {
+      "t": "to",
+      "s": 51.84,
+      "e": 52.02,
+      "sid": "s15"
+    },
+    {
+      "t": "fix",
+      "s": 52.02,
+      "e": 52.18,
+      "sid": "s15"
+    },
+    {
+      "t": "it",
+      "s": 52.18,
+      "e": 52.38,
+      "sid": "s15"
+    },
+    {
+      "t": "properly",
+      "s": 52.38,
+      "e": 52.72,
+      "sid": "s15"
+    },
+    {
+      "t": "you",
+      "s": 53.14,
+      "e": 53.38,
+      "sid": "s15"
+    },
+    {
+      "t": "might",
+      "s": 53.38,
+      "e": 53.58,
+      "sid": "s15"
+    },
+    {
+      "t": "delay",
+      "s": 53.58,
+      "e": 53.86,
+      "sid": "s15"
+    },
+    {
+      "t": "the",
+      "s": 53.86,
+      "e": 54.04,
+      "sid": "s15"
+    },
+    {
+      "t": "repair",
+      "s": 54.04,
+      "e": 54.38,
+      "sid": "s15"
+    },
+    {
+      "t": "Eventually",
+      "s": 54.38,
+      "e": 55.36,
+      "sid": "s16"
+    },
+    {
+      "t": "a",
+      "s": 55.837,
+      "e": 55.92,
+      "sid": "s16"
+    },
+    {
+      "t": "small",
+      "s": 55.92,
+      "e": 56.2,
+      "sid": "s16"
+    },
+    {
+      "t": "problem",
+      "s": 56.2,
+      "e": 56.6,
+      "sid": "s16"
+    },
+    {
+      "t": "can",
+      "s": 56.6,
+      "e": 56.82,
+      "sid": "s16"
+    },
+    {
+      "t": "become",
+      "s": 56.82,
+      "e": 57.1,
+      "sid": "s16"
+    },
+    {
+      "t": "a",
+      "s": 57.1,
+      "e": 57.24,
+      "sid": "s16"
+    },
+    {
+      "t": "much",
+      "s": 57.24,
+      "e": 57.38,
+      "sid": "s16"
+    },
+    {
+      "t": "bigger",
+      "s": 57.38,
+      "e": 57.88,
+      "sid": "s16"
+    },
+    {
+      "t": "and",
+      "s": 57.88,
+      "e": 58.24,
+      "sid": "s16"
+    },
+    {
+      "t": "more",
+      "s": 58.24,
+      "e": 58.44,
+      "sid": "s16"
+    },
+    {
+      "t": "expensive",
+      "s": 58.44,
+      "e": 58.86,
+      "sid": "s16"
+    },
+    {
+      "t": "one",
+      "s": 58.86,
+      "e": 59.18,
+      "sid": "s16"
+    },
+    {
+      "t": "This",
+      "s": 59.746,
+      "e": 59.94,
+      "sid": "s17"
+    },
+    {
+      "t": "creates",
+      "s": 59.94,
+      "e": 60.3,
+      "sid": "s17"
+    },
+    {
+      "t": "a",
+      "s": 60.3,
+      "e": 60.6,
+      "sid": "s17"
+    },
+    {
+      "t": "vicious",
+      "s": 60.6,
+      "e": 60.96,
+      "sid": "s17"
+    },
+    {
+      "t": "cycle",
+      "s": 60.96,
+      "e": 61.4,
+      "sid": "s17"
+    },
+    {
+      "t": "You",
+      "s": 61.999,
+      "e": 62.1,
+      "sid": "s18"
+    },
+    {
+      "t": "don't",
+      "s": 62.1,
+      "e": 62.24,
+      "sid": "s18"
+    },
+    {
+      "t": "have",
+      "s": 62.24,
+      "e": 62.4,
+      "sid": "s18"
+    },
+    {
+      "t": "enough",
+      "s": 62.4,
+      "e": 62.64,
+      "sid": "s18"
+    },
+    {
+      "t": "money",
+      "s": 62.64,
+      "e": 62.92,
+      "sid": "s18"
+    },
+    {
+      "t": "to",
+      "s": 62.92,
+      "e": 63.16,
+      "sid": "s18"
+    },
+    {
+      "t": "make",
+      "s": 63.16,
+      "e": 63.32,
+      "sid": "s18"
+    },
+    {
+      "t": "the",
+      "s": 63.32,
+      "e": 63.5,
+      "sid": "s18"
+    },
+    {
+      "t": "cheaper",
+      "s": 63.5,
+      "e": 63.8,
+      "sid": "s18"
+    },
+    {
+      "t": "long-term",
+      "s": 63.8,
+      "e": 64.12,
+      "sid": "s18"
+    },
+    {
+      "t": "choices",
+      "s": 64.34,
+      "e": 64.8,
+      "sid": "s18"
+    },
+    {
+      "t": "So",
+      "s": 65.347,
+      "e": 65.48,
+      "sid": "s19"
+    },
+    {
+      "t": "you",
+      "s": 65.48,
+      "e": 65.6,
+      "sid": "s19"
+    },
+    {
+      "t": "make",
+      "s": 65.6,
+      "e": 65.78,
+      "sid": "s19"
+    },
+    {
+      "t": "more",
+      "s": 65.78,
+      "e": 66.06,
+      "sid": "s19"
+    },
+    {
+      "t": "expensive",
+      "s": 66.06,
+      "e": 66.62,
+      "sid": "s19"
+    },
+    {
+      "t": "short-term",
+      "s": 66.62,
+      "e": 66.94,
+      "sid": "s19"
+    },
+    {
+      "t": "choices",
+      "s": 67.16,
+      "e": 67.54,
+      "sid": "s19"
+    },
+    {
+      "t": "And",
+      "s": 68.16,
+      "e": 68.28,
+      "sid": "s20"
+    },
+    {
+      "t": "those",
+      "s": 68.28,
+      "e": 68.48,
+      "sid": "s20"
+    },
+    {
+      "t": "extra",
+      "s": 68.48,
+      "e": 68.88,
+      "sid": "s20"
+    },
+    {
+      "t": "costs",
+      "s": 68.88,
+      "e": 69.3,
+      "sid": "s20"
+    },
+    {
+      "t": "make",
+      "s": 69.3,
+      "e": 69.76,
+      "sid": "s20"
+    },
+    {
+      "t": "it",
+      "s": 69.76,
+      "e": 69.94,
+      "sid": "s20"
+    },
+    {
+      "t": "even",
+      "s": 69.999,
+      "e": 70.2,
+      "sid": "s20"
+    },
+    {
+      "t": "harder",
+      "s": 70.2,
+      "e": 70.54,
+      "sid": "s20"
+    },
+    {
+      "t": "to",
+      "s": 70.54,
+      "e": 70.76,
+      "sid": "s20"
+    },
+    {
+      "t": "save",
+      "s": 70.76,
+      "e": 70.92,
+      "sid": "s20"
+    },
+    {
+      "t": "money",
+      "s": 70.92,
+      "e": 71.24,
+      "sid": "s20"
+    },
+    {
+      "t": "and",
+      "s": 71.24,
+      "e": 71.74,
+      "sid": "s20"
+    },
+    {
+      "t": "get",
+      "s": 71.74,
+      "e": 71.88,
+      "sid": "s20"
+    },
+    {
+      "t": "ahead",
+      "s": 71.88,
+      "e": 72.16,
+      "sid": "s20"
+    },
+    {
+      "t": "Economists",
+      "s": 72.88,
+      "e": 73.22,
+      "sid": "s21"
+    },
+    {
+      "t": "sometimes",
+      "s": 73.22,
+      "e": 73.6,
+      "sid": "s21"
+    },
+    {
+      "t": "call",
+      "s": 73.6,
+      "e": 73.92,
+      "sid": "s21"
+    },
+    {
+      "t": "this",
+      "s": 73.92,
+      "e": 74.24,
+      "sid": "s21"
+    },
+    {
+      "t": "the",
+      "s": 74.24,
+      "e": 74.62,
+      "sid": "s21"
+    },
+    {
+      "t": "poverty",
+      "s": 74.62,
+      "e": 75.02,
+      "sid": "s21"
+    },
+    {
+      "t": "premium",
+      "s": 75.02,
+      "e": 75.56,
+      "sid": "s21"
+    },
+    {
+      "t": "So",
+      "s": 76.098,
+      "e": 76.26,
+      "sid": "s22"
+    },
+    {
+      "t": "poverty",
+      "s": 76.26,
+      "e": 76.6,
+      "sid": "s22"
+    },
+    {
+      "t": "isn't",
+      "s": 76.6,
+      "e": 77.02,
+      "sid": "s22"
+    },
+    {
+      "t": "just",
+      "s": 77.02,
+      "e": 77.28,
+      "sid": "s22"
+    },
+    {
+      "t": "about",
+      "s": 77.28,
+      "e": 77.52,
+      "sid": "s22"
+    },
+    {
+      "t": "having",
+      "s": 77.52,
+      "e": 77.86,
+      "sid": "s22"
+    },
+    {
+      "t": "less",
+      "s": 77.86,
+      "e": 78.12,
+      "sid": "s22"
+    },
+    {
+      "t": "money",
+      "s": 78.12,
+      "e": 78.46,
+      "sid": "s22"
+    },
+    {
+      "t": "It's",
+      "s": 78.8,
+      "e": 79.06,
+      "sid": "s23"
+    },
+    {
+      "t": "also",
+      "s": 79.06,
+      "e": 79.32,
+      "sid": "s23"
+    },
+    {
+      "t": "about",
+      "s": 79.32,
+      "e": 79.56,
+      "sid": "s23"
+    },
+    {
+      "t": "having",
+      "s": 79.56,
+      "e": 79.88,
+      "sid": "s23"
+    },
+    {
+      "t": "fewer",
+      "s": 79.88,
+      "e": 80.32,
+      "sid": "s23"
+    },
+    {
+      "t": "financial",
+      "s": 80.32,
+      "e": 80.88,
+      "sid": "s23"
+    },
+    {
+      "t": "options",
+      "s": 80.88,
+      "e": 81.42,
+      "sid": "s23"
+    },
+    {
+      "t": "And",
+      "s": 81.42,
+      "e": 81.94,
+      "sid": "s24"
+    },
+    {
+      "t": "sometimes",
+      "s": 81.94,
+      "e": 82.36,
+      "sid": "s24"
+    },
+    {
+      "t": "the",
+      "s": 82.76,
+      "e": 82.86,
+      "sid": "s24"
+    },
+    {
+      "t": "biggest",
+      "s": 82.86,
+      "e": 83.22,
+      "sid": "s24"
+    },
+    {
+      "t": "advantage",
+      "s": 83.22,
+      "e": 83.68,
+      "sid": "s24"
+    },
+    {
+      "t": "money",
+      "s": 83.68,
+      "e": 83.96,
+      "sid": "s24"
+    },
+    {
+      "t": "gives",
+      "s": 83.96,
+      "e": 84.26,
+      "sid": "s24"
+    },
+    {
+      "t": "you",
+      "s": 84.26,
+      "e": 84.6,
+      "sid": "s24"
+    },
+    {
+      "t": "isn't",
+      "s": 84.6,
+      "e": 85.2,
+      "sid": "s24"
+    },
+    {
+      "t": "luxury",
+      "s": 85.2,
+      "e": 85.6,
+      "sid": "s24"
+    },
+    {
+      "t": "It's",
+      "s": 86.2,
+      "e": 86.32,
+      "sid": "s25"
+    },
+    {
+      "t": "the",
+      "s": 86.32,
+      "e": 86.46,
+      "sid": "s25"
+    },
+    {
+      "t": "ability",
+      "s": 86.46,
+      "e": 86.72,
+      "sid": "s25"
+    },
+    {
+      "t": "to",
+      "s": 86.72,
+      "e": 87.08,
+      "sid": "s25"
+    },
+    {
+      "t": "avoid",
+      "s": 87.08,
+      "e": 87.44,
+      "sid": "s25"
+    },
+    {
+      "t": "expensive",
+      "s": 87.44,
+      "e": 88.02,
+      "sid": "s25"
+    },
+    {
+      "t": "problems",
+      "s": 88.02,
+      "e": 88.56,
+      "sid": "s25"
+    },
+    {
+      "t": "before",
+      "s": 88.56,
+      "e": 89.04,
+      "sid": "s25"
+    },
+    {
+      "t": "they",
+      "s": 89.04,
+      "e": 89.22,
+      "sid": "s25"
+    },
+    {
+      "t": "happen",
+      "s": 89.22,
+      "e": 89.52,
+      "sid": "s25"
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "text": "Being poor is *expensive.*",
+      "chapter": "the price of poor"
+    },
+    {
+      "id": "s2",
+      "text": "And here's the *cruel* part: sometimes, the *less* money you have, the *more* money you end up paying.",
+      "chapter": "the price of poor"
+    },
+    {
+      "id": "s3",
+      "text": "Imagine *two people* / who need the exact *same things.*",
+      "chapter": "two people"
+    },
+    {
+      "id": "s4",
+      "text": "But one has money in the *bank,* while the other is living *paycheck* to *paycheck.*",
+      "chapter": "two people"
+    },
+    {
+      "id": "s5",
+      "text": "Surprisingly, the second person / might pay *more* / for almost *everything.*",
+      "chapter": "two people"
+    },
+    {
+      "id": "s6",
+      "text": "Here's *why.*",
+      "chapter": "two people"
+    },
+    {
+      "id": "s7",
+      "text": "Let's start with the easiest example: buying in *bulk.*",
+      "chapter": "the big pack"
+    },
+    {
+      "id": "s8",
+      "text": "Someone with *savings* / can buy a *larger* pack of groceries / at a *lower* cost per unit.",
+      "chapter": "the big pack"
+    },
+    {
+      "id": "s9",
+      "text": "But if you're *struggling* financially, you might only be able / to afford the *smaller* pack.",
+      "chapter": "the big pack"
+    },
+    {
+      "id": "s10",
+      "text": "You end up paying *more* / for the *same* amount of food / over time.",
+      "chapter": "the big pack"
+    },
+    {
+      "id": "s11",
+      "text": "Then there's *credit.*",
+      "chapter": "the burst pipe"
+    },
+    {
+      "id": "s12",
+      "text": "When an *unexpected* expense comes up, someone with *savings* / can pay for it *immediately.*",
+      "chapter": "the burst pipe"
+    },
+    {
+      "id": "s13",
+      "text": "But someone *without* savings / might have to rely on / *high-interest* debt, meaning they pay *extra* / just because they couldn't afford / the expense *upfront.*",
+      "chapter": "the burst pipe"
+    },
+    {
+      "id": "s14",
+      "text": "And it doesn't *stop* there.",
+      "chapter": "the car"
+    },
+    {
+      "id": "s15",
+      "text": "If your car *breaks* down / and you can't afford / to fix it properly, you might *delay* the repair.",
+      "chapter": "the car"
+    },
+    {
+      "id": "s16",
+      "text": "Eventually, a *small* problem / can become a much *bigger* / and more *expensive* one.",
+      "chapter": "the car"
+    },
+    {
+      "id": "s17",
+      "text": "This creates a *vicious* cycle.",
+      "chapter": "the loop"
+    },
+    {
+      "id": "s18",
+      "text": "You don't have enough money / to make the *cheaper* / long-term choices.",
+      "chapter": "the loop"
+    },
+    {
+      "id": "s19",
+      "text": "So you make more *expensive* / short-term choices.",
+      "chapter": "the loop"
+    },
+    {
+      "id": "s20",
+      "text": "And those *extra* costs / make it even *harder* / to save money and get *ahead.*",
+      "chapter": "the loop"
+    },
+    {
+      "id": "s21",
+      "text": "Economists sometimes call this / the *poverty* *premium.*",
+      "chapter": "the loop"
+    },
+    {
+      "id": "s22",
+      "text": "So poverty isn't just / about having *less* money.",
+      "chapter": "what money buys"
+    },
+    {
+      "id": "s23",
+      "text": "It's also about having / fewer financial *options.*",
+      "chapter": "what money buys"
+    },
+    {
+      "id": "s24",
+      "text": "And sometimes, the biggest advantage / money gives you / isn't *luxury.*",
+      "chapter": "what money buys"
+    },
+    {
+      "id": "s25",
+      "text": "It's the ability to *avoid* / expensive problems / *before* they happen.",
+      "chapter": "what money buys"
+    }
+  ]
+}

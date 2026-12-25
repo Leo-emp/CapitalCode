@@ -33,29 +33,33 @@ export const tone = async (out: string, seconds: number, dbfs: number) => {
   ff(['-f', 'lavfi', '-i', `sine=f=220:d=${seconds.toFixed(3)}`, '-af', `volume=${dbfs}dB`, '-ar', '24000', '-ac', '1', out], 'tone')
 }
 
-// # Join wav files with silence gaps → one wav (24 kHz mono)
+// # Join wav files with silence gaps → one wav (48 kHz mono)
+// # OWNER 2026-12-12: join at 48 kHz (was 24 kHz, left over from before the 48 kHz voice of 2026-12-05 → every voice lost half its detail here)
 export const concatWavs = (files: string[], gap: number, out: string) => {
   const inputs = files.flatMap((f) => ['-i', f])
   const parts: string[] = []
   files.forEach((_, i) => {
-    parts.push(`[${i}:a]aresample=24000,aformat=channel_layouts=mono[a${i}]`)
+    parts.push(`[${i}:a]aresample=48000,aformat=channel_layouts=mono[a${i}]`)
   })
   const chain = files.map((_, i) => (i < files.length - 1 && gap > 0 ? `[a${i}]apad=pad_dur=${gap}[p${i}]` : `[a${i}]anull[p${i}]`))
   const concat = `${files.map((_, i) => `[p${i}]`).join('')}concat=n=${files.length}:v=0:a=1[out]`
-  ff([...inputs, '-filter_complex', [...parts, ...chain, concat].join(';'), '-map', '[out]', '-ar', '24000', '-ac', '1', out], 'concat')
+  ff([...inputs, '-filter_complex', [...parts, ...chain, concat].join(';'), '-map', '[out]', '-ar', '48000', '-ac', '1', out], 'concat')
 }
 
 // # Bring a file to target LUFS with a limiter (measure → gain → limit → re-measure)
-export const normalize = (input: string, out: string, target = -14, extraFilter = '') => {
+// # SLOW_LIMIT (owner 2026-11-24): the fast 50 ms limiter + compressors made the voice sound hoarse/'mucus'. The owner A/B'd and
+// # approved: raw voice + plain gain + this slow limiter only (no compressor, no EQ, no stress boost), Shorts at -12 LUFS.
+export const SLOW_LIMIT = 'alimiter=limit=0.89:attack=10:release=200:asc=1:level=false'
+export const normalize = (input: string, out: string, target = -14, extraFilter = '', limiter = 'alimiter=limit=0.8:level=false') => {
   let gain = 0
   let level = lufs(input)
-  for (let k = 0; k < 4; k++) {
+  for (let k = 0; k < 8; k++) { // # 8 tries: the slow limiter (owner 2026-11-24) needs more passes to settle on target
     gain += target - level
     // # limiter at 0.8 (−1.9 dB) keeps the TRUE peak ≤ −1 dBTP after inter-sample overshoot + AAC encoding (0.84 measured −0.9 on a Short)
-    const chain = [extraFilter, `volume=${gain.toFixed(2)}dB`, 'alimiter=limit=0.8:level=false'].filter(Boolean).join(',')
+    const chain = [extraFilter, `volume=${gain.toFixed(2)}dB`, limiter].filter(Boolean).join(',')
     ff(['-i', input, '-af', chain, '-ar', '48000', out], 'normalize')
     level = lufs(out)
-    if (Math.abs(level - target) <= 0.5) break
+    if (Math.abs(level - target) <= 0.25) break
   }
   return level
 }

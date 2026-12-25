@@ -121,17 +121,19 @@ const K401: React.FC<PieceProps> = ({ f, c }) => {
         {/* Jordan's own coins go along */}
         <g opacity={on(f, own26, 8)}>{[0, 1, 2].map((k) => <ellipse key={k} cx={lerp(600, 1650, walk) + 110} cy={G - 360 - k * 16} rx={50} ry={10} fill={R.leaf} stroke={R.forestD} strokeWidth={3} />)}</g>
         <g opacity={on(f, stay25, 8) * (1 - on(f, own26, 8))}><Label x={960} y={G + 60} text="SOME COMPANY MONEY STAYS BEHIND" size={38} fill={R.red} ink={R.paper} /></g>
-        <g opacity={on(f, contributions26, 8)}><Label x={1300} y={300} text={f >= always26 ? "JORDAN'S OWN MONEY: ALWAYS JORDAN'S" : "JORDAN'S OWN MONEY"} size={42} fill={R.forest} ink={R.paper} /></g>
+        <g opacity={on(f, contributions26, 8)}><Label x={960} y={270} text={f >= always26 ? "JORDAN'S OWN MONEY: ALWAYS JORDAN'S" : "JORDAN'S OWN MONEY"} size={42} fill={R.forest} ink={R.paper} /></g>
       </g>}
       {/* # E) the ceiling */}
       {E > 0 && <g opacity={E}>
         <Person f={f} who="investor" beats={[[DE - 20, 'idle', 'neutral'], [c("s27:there's"), 'pointUp', 'neutral'], [n24500, 'reachUp', 'shocked'], [n50b, 'explain', 'smiling']]} x={360} y={G + 10} s={0.95} />
         <g transform={`translate(1100 ${G})`}>
-          {Array.from({ length: Math.round(28 * rise) }, (_, k) => <ellipse key={k} cx={0} cy={-k * 20} rx={110} ry={18} fill={k % 2 ? R.leaf : R.forest} stroke={R.forestD} strokeWidth={3} />)}
-          <rect x={-260} y={-600} width={520} height={20} rx={10} fill={R.red} opacity={on(f, ceiling27, 8)} />
-          <g opacity={on(f, n24500, 8)}><Label x={0} y={-650} text={f >= y2026 ? '2026: $24,500 OF YOUR PAY' : ''} size={44} fill={R.red} ink={R.paper} /></g>
-          <rect x={-260} y={-760} width={520} height={14} rx={7} fill={R.brass} opacity={on(f, n32500, 8)} />
-          <g opacity={on(f, n32500, 8)}><Label x={0} y={-810} text={f >= age27 ? '$32,500 FROM AGE 50' : '$32,500'} size={40} /></g>
+          {/* stack + both bars kept below the headline zone (owner rule: nothing covers text).
+              Was: bars at -600/-760 → the age-50 label landed at y≈110, on top of "THE CEILING". */}
+          {Array.from({ length: Math.round(22 * rise) }, (_, k) => <ellipse key={k} cx={0} cy={-k * 20} rx={110} ry={18} fill={k % 2 ? R.leaf : R.forest} stroke={R.forestD} strokeWidth={3} />)}
+          <rect x={-260} y={-460} width={520} height={20} rx={10} fill={R.red} opacity={on(f, ceiling27, 8)} />
+          <g opacity={on(f, n24500, 8)}><Label x={0} y={-510} text={f >= y2026 ? '2026: $24,500 OF YOUR PAY' : ''} size={44} fill={R.red} ink={R.paper} /></g>
+          <rect x={-260} y={-590} width={520} height={14} rx={7} fill={R.brass} opacity={on(f, n32500, 8)} />
+          <g opacity={on(f, n32500, 8)}><Label x={0} y={-640} text={f >= age27 ? '$32,500 FROM AGE 50' : '$32,500'} size={40} /></g>
         </g>
         <g opacity={on(f, own27, 8) * (1 - on(f, n32500, 8))}><Label x={1100} y={G + 60} text="FROM JORDAN'S OWN PAY" size={38} /></g>
       </g>}

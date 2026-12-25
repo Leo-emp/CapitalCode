@@ -13,7 +13,9 @@ only job is the final review, so run the whole pipeline without asking.
 
 **For posts/carousels ("/capitalcode post", "/capitalcode post N", "/capitalcode post <job|topic>") read `posts.md` and follow it instead of the video steps.**
 
+**For Ink Shorts (owner 2026-12-11: ref5 self-storage style, paper band + word-synced headline captions + ink outlines + halftone, our light-faced "you") read `ink.md` and follow it. It stops for the owner's script approval before any voice or drawing.**
 **For 3D Shorts Studio Shorts (owner 2026-12-12: ref7 Fintoonz look, real 3D sets + our 2D HD cast, moving camera, rich sound; "/capitalcode 3d <topic>") read `s3d.md` and follow it. Every set is written fresh for that script; never ask the owner mid-run.**
+**For Hero Explains Shorts (how-to steps told to "you", the owner's penguin-ref style with our hero; "/capitalcode hero <topic>") read `hero-explains.md` and follow it. It stops for the owner's script approval before any voice or drawing.**
 
 - Run everything from `C:\Users\User\capitalcode`: `npx tsx agent/cli.ts <cmd>`
   (below written as `cc <cmd>`).
@@ -62,13 +64,22 @@ chunk shows), so nothing paid or slow repeats.
 
 ## 3. Script (Scriptwriter)
 
+**First read `taste/scriptwriting.md` in full — the owner's Master Scriptwriting System (2026-11-22). It is binding for
+every script, long or Short:** story DNA, the five stages (investigate → discover the angle → architecture → write →
+editorial review and rewrite), hook rules, banned openers/filler transitions, factual integrity, the ending, and the
+10-question editorial check. Show the owner the chosen angle + structure (and why) and the full script before voicing.
+
 `script.json`:
 ```json
 { "title": "…", "area": "investing", "format": "explainer",
   "thesis": "one sentence the whole video argues",
   "chapters": [{ "title": "Hook", "sentences": [
-    { "id": "s1", "text": "…", "facts": ["f1"], "stress": "half" } ] }] }
+    { "id": "s1", "text": "…", "facts": ["f1"], "stress": "half" },
+    { "id": "s2", "text": "…so why does it cost so much?", "central": true } ] }] }
 ```
+- **10-second gate (owner rule r111, 2026-11-17):** mark the ONE line that states the central question of the
+  whole video with `"central": true`. `gate-script` refuses the script unless that line is marked and ends by
+  ~10 s (estimated at 170 words/min including pauses ≈ the first ~28 words). Tighten the opening if it fails.
 - **~1,550 words** (gate window 1,450–1,850; Andrew reads ~182 words/min) = 8–10 min. Hook (mystery/stakes,
   first 2 sentences, no greeting) → brand moment (~0:20) → 3–5 chapters → payoff →
   one-line outro.
@@ -220,9 +231,11 @@ screens), chunked resumable render, SFX mix, `final.mp4`. ~18 min for 8.6 min of
 
 ## 8. Package (Publisher)
 
-**Thumbnails = custom drawn covers (owner 2026-11-08, supersedes the ThumbLong/ThumbShort notes below):** read
-`.claude/skills/capitalcode/covers.md`, draw 3 covers in `art/covers/`, run `cc cover <job>`, look at the sheet and phone
-copies, then set `"thumbnails": [{ "cover": "<id>" }, …]`. Long = 16:9 (`wide`), Shorts = 9:16 (`tall`).
+**COVERS = the v2 system (owner 2026-11-13 → 11-17, supersedes everything else about thumbnails in this file):**
+read the top section of `.claude/skills/capitalcode/covers.md` before drawing ANY cover. Two styles only (SCENE / MIX at
+the index-$100 quality), the video's main idea, palette-checked headline colours, recognisable famous faces, and
+3 sizes per video (YouTube `new_cover.jpg`, TikTok `new_cover_tiktok.jpg`, FB/IG `new_cover_fb_ig.jpg`) in every folder.
+The older thumbnail notes below (ThumbLong/ThumbShort, `cc cover` mascot gate) are history.
 
 `metadata.json`:
 ```json
@@ -261,12 +274,12 @@ copies, then set `"thumbnails": [{ "cover": "<id>" }, …]`. Long = 16:9 (`wide`
 
 A Short is its own job with its own script, voice and render: `cc new "<topic>" --short [--from=<long job>]`
 (`--from` copies that job's facts.json + sources, never its footage). Then the same steps as a long video.
-- **Script**: 360–530 words (2:00–2:58; YouTube Shorts end at 3:00). One idea told as a small story: a hook
+- **Script**: 160–360 words (~50 s–2:00, owner 2026-12-17; YouTube Shorts end at 3:00). One idea told as a small story: a hook
   (number or surprise) in the first sentence, tension, payoff, and a last line that loops back to the opening.
 - **Plan**: `"canvas": "tall"` and diorama pieces only, each made with `canvas: 'tall'` (1080×1920), in the same
   continuous-illustration style, acting out every word as it is spoken, mixing light (cream) and dark (navy)
   moods. Keep the top 220 px, the bottom 420 px and the right 140 px clear of anything important; the caption
-  band is y 1290–1490.
+  band is y 1450–1650 (lowered 2026-11-23 so captions clear the drawings).
 - **Captions** are added automatically by gate-plan (word-by-word, spoken word in gold).
 - gate-video also refuses anything over 179 s. Package writes to `output/shorts/`.
 

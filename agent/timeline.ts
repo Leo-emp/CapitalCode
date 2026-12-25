@@ -36,9 +36,14 @@ export const STAGGER = 12 // # frames between padded slide cues
 export type TimedShot = { shot: Resolved<Shot>; from: number; to: number }
 // # speech: [from, to] frames of each spoken sentence — characters talk-gesture inside these (living film §5)
 export type Timeline = { fps: number; durationInFrames: number; shots: TimedShot[]; sfx: { name: string; t: number; volume: number }[]; speech?: [number, number][]; cues?: CueMap
-  canvas?: 'wide' | 'tall'; captions?: CaptionChunk[] }
+  canvas?: 'wide' | 'tall'; captions?: CaptionChunk[]; hardCuts?: boolean }
 
 // # captions: word-by-word captions for a Short (seconds)
+// # Hero Explains Shorts (job.format 'hero-explains') cut hard between scenes unless the plan says otherwise
+// # (owner 2026-12-06 on the first one: "i dont want the transitions")
+export const withFormatDefaults = <P extends { cuts?: 'hard' }>(plan: P, job: object): P =>
+  (job as { format?: unknown }).format === 'hero-explains' && plan.cuts === undefined ? { ...plan, cuts: 'hard' } : plan
+
 export const buildTimeline = (plan: PlanDoc, words: TimedWord[], duration: number, fps = FPS, captions?: CaptionChunk[]): Timeline => {
   const frame = (c: Cue) => Math.round(resolveCue(words, c) * fps)
   // # an optional tail keeps the picture going after the voice (end card); the mix pads the audio to match
@@ -67,5 +72,5 @@ export const buildTimeline = (plan: PlanDoc, words: TimedWord[], duration: numbe
     const ws = words.filter((w) => w.sid === sid)
     speech.push([Math.round(ws[0].s * fps), Math.round(ws[ws.length - 1].e * fps)])
   }
-  return { fps, durationInFrames: total, shots, sfx, speech, cues, ...(plan.canvas === 'tall' ? { canvas: 'tall' as const } : {}), ...(captions ? { captions } : {}) }
+  return { fps, durationInFrames: total, shots, sfx, speech, cues, ...(plan.canvas === 'tall' ? { canvas: 'tall' as const } : {}), ...(captions ? { captions } : {}), ...(plan.cuts === 'hard' ? { hardCuts: true } : {}) }
 }

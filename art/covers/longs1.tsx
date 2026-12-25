@@ -9,6 +9,7 @@ import { Hero, Part, Thing } from './cast'
 import { Arrow, Words } from './words'
 import { makeCover } from './registry'
 import { Card, GOLD, INK, Paper, Pile, RED, Tag } from './draw'
+import { Bank } from '../diorama/debt1835/kit'
 
 const wide = (id: string, job: string, concept: string, C: React.FC) => makeCover({ id, job, canvas: 'wide', concept, Component: C })
 
@@ -54,18 +55,31 @@ export const BNPL_1 = wide('bnpl-1', '20261029-0149_the-business-behind-buy-now-
   </CoverCanvas>
 ))
 
+// # redrawn 2026-11-13 (owner disliked the dark navy cover, drawing and words): soft lavender;
+// a clean sign board reads US DEBT IN 1835 $33,733 (as the video says), a red arrow leads to the brick bank shut
+// in the Panic of 1837; the hero is shocked.
+// # one clean sign board: US DEBT IN 1835 / $33,733 (the figure the video gives)
+const DebtBoard: React.FC<{ x: number; y: number }> = ({ x, y }) => (
+  <g transform={`translate(${x} ${y})`} strokeLinejoin="round">
+    <rect x={-268} y={-152} width={536} height={316} rx={26} fill="#16223D" opacity={0.2} transform="translate(12 14)" />
+    <rect x={-268} y={-152} width={536} height={316} rx={26} fill="#FFFFFF" stroke="#16223D" strokeWidth={10} />
+    <rect x={-240} y={-126} width={480} height={78} rx={14} fill="#16223D" />
+    <text x={0} y={-68} textAnchor="middle" fill="#FFFFFF" style={{ font: '400 58px "Bebas Neue"', letterSpacing: 2 }}>US DEBT IN 1835</text>
+    <text x={0} y={110} textAnchor="middle" fill="#2F8F5B" style={{ font: '400 170px "Bebas Neue"' }}>$33,733</text>
+  </g>
+)
 export const DEBT1835_1 = wide('debt1835-1', '20261103-0236_america-once-paid-off-all-its-debt-here-s-what-happened-next',
-  'The hero proudly holds the 1835 ledger stamped PAID, but behind him the banks are cracking — what happened next was a crash.', () => (
+  'On soft lavender: a clean sign board reads US DEBT IN 1835 $33,733 (Treasury records, start of 1835); a red arrow leads to the brick bank shut with a CLOSED sign (the Panic of 1837); the hero is shocked. Words: America nearly paid off all its debt back in 1835.', () => (
   <CoverCanvas canvas="wide">
-    <Sky canvas="wide" top="#2B4A78" bottom="#0E1B33" />
-    <Glow id="bank" x={1250} y={700} r={420} color={RED} opacity={0.3} />
-    <Ground canvas="wide" y={960} color="#0B1426" />
-    <Thing name="bank" prop="bank" x={1250} y={710} size={500} />
-    <Thing name="cracks" prop="cracks" x={1250} y={700} size={340} kind="extra" shadow={false} touches={['bank']} />
-    <Thing name="alarm" prop="exclamation" x={1560} y={600} size={200} kind="extra" shadow={false} />
-    <Hero pose="holdUp" expression="worried" x={330} y={1310} scale={1.85}
-      hold={(h) => <Part name="ledger" kind="object" x={h.x - 30} y={h.y - 250} w={280} h={340} touches={['hero']}><Paper x={h.x + 100} y={h.y - 85} title="US DEBT" stamp="PAID" s={0.85} /></Part>} />
-    <Words lines={[{ t: 'WHAT HAPPENED WHEN', size: 110 }, { t: 'AMERICA PAID OFF', size: 125, color: GOLD }, { t: 'ALL ITS DEBT', size: 125, color: GOLD }]} x={1300} y={64} rotate={-3} ring="#0B1426" />
+    <Sky canvas="wide" top="#F1EBFC" bottom="#CDBFF0" />
+    <Burst canvas="wide" cx={1000} cy={700} color="#FFFFFF" opacity={0.35} rays={20} />
+    <Glow id="board" x={820} y={700} r={360} color="#FFF6D8" opacity={0.55} />
+    <Ground canvas="wide" y={960} color="#9F8FCB" edge="#BDB0E2" />
+        <Part name="board" kind="object" x={540} y={540} w={570} h={340}><DebtBoard x={820} y={700} /></Part>
+    <Arrow name="then" from={[1110, 600]} to={[1250, 690]} bend={-0.3} color={RED} />
+    <Part name="bank" kind="object" x={1250} y={500} w={470} h={460}><Bank x={1485} y={960} s={1.35} shut={1} fill={0} cut={false} name="BANK" /></Part>
+    <Hero pose="shock" expression="shocked" x={270} y={1330} scale={1.8} />
+    <Words lines={[{ t: 'AMERICA NEARLY PAID OFF', size: 104 }, { t: 'ALL ITS DEBT', size: 132, color: '#F2B632' }, { t: 'BACK IN 1835', size: 104 }]} x={1060} y={60} rotate={-2} ring="#16223D" />
   </CoverCanvas>
 ))
 

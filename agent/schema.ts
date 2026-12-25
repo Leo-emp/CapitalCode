@@ -12,8 +12,11 @@ export const FORMATS = ['explainer', 'list', 'guide', 'case-study', 'news', 'com
 export type Format = (typeof FORMATS)[number]
 
 // ------------------------------------------------------------ script.json
-export type Sentence = { id: string; text: string; stress?: string; facts?: string[] }
-export type Chapter = { title: string; sentences: Sentence[] }
+// # central: marks the line that states the central question of the whole video (owner rule r111: spoken by ~10 s)
+// # ink Shorts: cap = the caption with markup (*key*, [$2,000|two thousand dollars], ' / ' break); chapter = a new chapter tag from here
+export type Sentence = { id: string; text: string; stress?: string; facts?: string[]; central?: boolean; cap?: string; chapter?: string }
+// # rate (optional, owner 2026-11-17): a slower/faster speaking rate for this chapter, e.g. "-12%" for a clear, unhurried hook
+export type Chapter = { title: string; sentences: Sentence[]; rate?: string }
 export type ScriptDoc = { title: string; area: Area; format: Format; thesis: string; chapters: Chapter[] }
 
 // ------------------------------------------------------------ facts.json
@@ -53,11 +56,12 @@ export type PieceShot = { id: string; start: Cue; kind: 'piece'; piece: string; 
 export type Enter = { enter?: { zoomInto: string | { x: number; y: number } } }
 export type Shot = (SceneShot | SlideShot | VignetteShot | ChapterShot | BrandShot | PieceShot) & Enter
 // # canvas: 'tall' for a Short (1080×1920, pieces drawn for a phone); default 'wide' (1920×1080)
-export type PlanDoc = { shots: Shot[]; sfx?: { at: Cue; name: string; volume?: number }[]; canvas?: 'wide' | 'tall'; tail?: number } // # tail: seconds of picture after the voice ends (an end card)
+export type PlanDoc = { shots: Shot[]; sfx?: { at: Cue; name: string; volume?: number }[]; canvas?: 'wide' | 'tall'; tail?: number; cuts?: 'hard' } // # cuts 'hard' (owner 2026-12-06, Hero Explains): plain cuts between pieces, no zig-zag paper wipe
+// # tail: seconds of picture after the voice ends (an end card)
 
 // ------------------------------------------------------------ metadata.json (Publisher)
 export type ThumbSpec = Record<string, unknown>
-export type MetaDoc = { titles: string[]; description: string; tags: string[]; thumbnails: ThumbSpec[]; chapters?: { time: string; title: string }[] }
+export type MetaDoc = { titles: string[]; description: string; postCaption?: string; tags: string[]; thumbnails: ThumbSpec[]; chapters?: { time: string; title: string }[] }
 
 // # All sentences in reading order
 export const allSentences = (s: ScriptDoc): Sentence[] => s.chapters.flatMap((c) => c.sentences)

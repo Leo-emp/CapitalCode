@@ -16,6 +16,7 @@ import { type Anchor, cameraFor, OVERSCAN, type SceneFraming } from '../../art/s
 import { SCENES } from '../../art/scenes/registry'
 import { VIGNETTES } from '../../art/vignettes/registry'
 import { cueMap } from '../../art/diorama/cues'
+import { sceneRules } from './scenes'
 import { findPiece } from '../../art/diorama/registry'
 import '../../art/diorama/pieces'
 import { PUBLIC_DIR } from '../paths'
@@ -216,6 +217,8 @@ export const gatePlan = (plan: PlanDoc, words: TimedWord[], o: PlanGateOpts) => 
     if (ids.length >= 4 && withHost.length > max)
       problems.push(`the presenter stands in ${withHost.length} of ${ids.length} scenes (${withHost.join(', ')}; max ${max}) — show him only where he is relevant and fits naturally; let the illustration and the story's characters fill the frame`)
   }
+  // # owner HARD RULES (2026-11-18): never one scene, never plain backgrounds, still backgrounds, no text lists
+  if (o.piecesOnly) problems.push(...sceneRules(plan.shots as { kind: string; piece?: string; id: string }[], spoken, o.duration))
   for (const [i, x] of (plan.sfx ?? []).entries()) {
     if (!sfxNames.includes(x.name)) problems.push(`sfx ${i}: unknown sound "${x.name}" (have: ${sfxNames.join(', ')})`)
     cue(`sfx ${i}`, x.at)

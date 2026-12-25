@@ -12,8 +12,8 @@ import { createServer } from 'node:net'
 import { cpus, freemem } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { bundle } from '@remotion/bundler'
-import { renderMedia, renderStill, selectComposition } from '@remotion/renderer'
-import { ff, normalize } from './audio'
+import { openBrowser, renderMedia, renderStill, selectComposition } from '@remotion/renderer'
+import { ff, normalize, SLOW_LIMIT } from './audio'
 import { PUBLIC_DIR, ROOT } from './paths'
 import type { Timeline } from './timeline'
 
@@ -58,11 +58,15 @@ export const renderStills = async (id: string, inputProps: Record<string, unknow
   mkdirSync(outDir, { recursive: true })
   const comp = await composition(id, inputProps)
   const files: string[] = []
-  for (const frame of frames) {
-    const output = join(outDir, `${prefix}_${String(frame).padStart(6, '0')}.png`)
-    await renderStill({ serveUrl: await serveUrl(), composition: comp, inputProps, frame, output, timeoutInMilliseconds: TIMEOUT, port: await port() })
-    files.push(output)
-  }
+  // # one browser for every still — a fresh browser per frame ran the laptop out of memory (2026-11-19)
+  const browser = await openBrowser('chrome')
+  try {
+    for (const frame of frames) {
+      const output = join(outDir, `${prefix}_${String(frame).padStart(6, '0')}.png`)
+      await renderStill({ serveUrl: await serveUrl(), composition: comp, inputProps, frame, output, timeoutInMilliseconds: TIMEOUT, port: await port(), puppeteerInstance: browser })
+      files.push(output)
+    }
+  } finally { await browser.close({ silent: true }) }
   return files
 }
 
@@ -251,7 +255,9 @@ export type Sfx = { name: string; t: number; volume: number }
 export const WHOOSH = { volume: 0.22, lead: 0.15 }
 
 // # A soft whoosh just before each cut, unless a planned sound sits within 0.3 s of it
-export const autoSfx = (tl: Pick<Timeline, 'fps' | 'shots' | 'sfx'>): Sfx[] => {
+// # hard cuts (plan.cuts 'hard'): no transition, so no transition whoosh either
+export const autoSfx = (tl: Pick<Timeline, 'fps' | 'shots' | 'sfx'> & { hardCuts?: boolean }): Sfx[] => {
+  if (tl.hardCuts) return [...tl.sfx]
   const cuts = tl.shots.slice(1).map((s) => s.from / tl.fps)
   const extra = cuts.filter((c) => !tl.sfx.some((x) => Math.abs(x.t - c) < 0.3)).map((c) => ({ name: 'whoosh', t: +(c - WHOOSH.lead).toFixed(3), volume: WHOOSH.volume }))
   return [...tl.sfx, ...extra]
@@ -261,12 +267,38 @@ export const autoSfx = (tl: Pick<Timeline, 'fps' | 'shots' | 'sfx'>): Sfx[] => {
 // # The filter graph goes in a script file (Windows command lines cap at 32k chars).
 // # The voiceover loudness the owner approved for every video: louder master, voice about 2 dB further above the SFX
 // # Shorts: owner picked a louder master on 2026-10-31 (≈ −10 LUFS measured, peak ≈ −1 dB) with a gentle voice compressor
+// # VOICE EQ (owner 2026-11-17: voice sounded 'covered', unclear on phones). Measured: most voice energy sat in 60–300 Hz,
+// # which phone speakers cannot play, and the 2.5–5 kHz presence band was ~17 dB down. So: cut rumble + boxiness, lift presence.
+export const VOICE_EQ = 'highpass=f=90,equalizer=f=220:t=q:w=1:g=-3,equalizer=f=420:t=q:w=1.2:g=-2,equalizer=f=3000:t=q:w=1:g=4,equalizer=f=5500:t=q:w=1:g=2.5,treble=g=2:f=9000'
+// # 2026-11-17 owner: voice 'a bit louder and clearer on phone' → firmer compressor (quiet words come up); SFX level unchanged
+// # 2026-11-18 REVERTED to the very original Shorts audio (owner: 'it got worse on the phone… go back to very original').
+// # The firmer one (threshold -24, ratio 3, makeup 2) and VOICE_EQ are kept as constants but NOT used by default.
+export const SHORT_COMP_FIRM = 'acompressor=threshold=-24dB:ratio=3:attack=6:release=120:makeup=2'
 export const SHORT_COMP = 'acompressor=threshold=-20dB:ratio=2.5:attack=8:release=120'
-export const MIX = { long: { lufs: -11, sfxGain: 0.8 }, short: { lufs: -9, sfxGain: 0.8, comp: SHORT_COMP } } // # long: owner approved 2026-10-26 (≈ −12 LUFS measured)
-export const mixAudio = (voice: string, sfx: Sfx[], seconds: number, out: string, sfxDir = join(PUBLIC_DIR, 'sfx', 'cc'), o: { lufs: number; sfxGain: number; comp?: string } = MIX.long) => {
+// # 2026-11-24 owner A/B ("the voice sounds like it has mucus" → picked -12): Shorts = NO compressor, -12 LUFS, slow limiter.
+// # 2026-12-05 owner A/B (hotel Short, 48 kHz take): -13.8 final sounds clean; -12.8 needs more limiting ("mucus").
+// # Final Shorts loudness after AAC; the mix sits 0.4 dB under it (like -11.6 in the mix → -12.0 final before).
+export const SHORT_FINAL_LUFS = -13.8
+export const MIX = { long: { lufs: -11, sfxGain: 0.8 }, short: { lufs: SHORT_FINAL_LUFS + 0.4, sfxGain: 0.8, slow: true } } as { long: { lufs: number; sfxGain: number; comp?: string; slow?: boolean }; short: { lufs: number; sfxGain: number; comp?: string; slow?: boolean } }
+void SHORT_COMP // # VERY ORIGINAL Shorts audio (owner 2026-10-31, restored 2026-11-18 after 'it got worse on the phone'); finish with temp/short-loud.sh <job> 1.4-1.6. Do not change without the owner.
+// # Per-video loudness (owner 2026-11-16: "make the voiceover a bit louder without revoicing"):
+// # an optional <job>/mix.json like { "louder": 1.5, "voiceComp": true, "sfx": 0.65 } raises the master target by `louder` dB,
+// # adds a gentle voice compressor (quiet words come up, so the voice sounds fuller) and can turn the SFX down so the voice
+// # sits further forward. Measured: Azure voices are already dense, so +1.5 target ≈ +0.8 dB real (−12.2 → −11.4 LUFS),
+// # still inside the long-video loudness gate. No file = the approved defaults above.
+export type JobMix = { lufs: number; sfxGain: number; comp?: string; voiceEq?: string; louder: number; slow?: boolean }
+export const VOICE_COMP = 'acompressor=threshold=-22dB:ratio=2:attack=10:release=150'
+export const jobMix = (dir: string, short: boolean): JobMix => {
+  const base: { lufs: number; sfxGain: number; comp?: string; voiceEq?: string; slow?: boolean } = short ? MIX.short : MIX.long
+  const file = join(dir, 'mix.json')
+  const o: { louder?: number; voiceComp?: boolean; sfx?: number } = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : {}
+  const louder = Math.max(0, Math.min(3, o.louder ?? 0)) // # at most +3 dB, so it never clips or breaks the platform loudness range
+  return { ...base, lufs: base.lufs + louder, sfxGain: o.sfx ?? base.sfxGain, comp: base.comp ?? (o.voiceComp ? VOICE_COMP : undefined), louder }
+}
+export const mixAudio = (voice: string, sfx: Sfx[], seconds: number, out: string, sfxDir = join(PUBLIC_DIR, 'sfx', 'cc'), o: { lufs: number; sfxGain: number; comp?: string; voiceEq?: string; slow?: boolean } = MIX.long) => {
   const names = [...new Set(sfx.map((x) => x.name))]
   const inputs = ['-i', voice, ...names.flatMap((n) => ['-i', join(sfxDir, `${n}.wav`)])]
-  const lines: string[] = [`[0:a]aformat=sample_rates=48000:channel_layouts=mono,apad,atrim=0:${seconds.toFixed(3)}[v]`]
+  const lines: string[] = [`[0:a]aformat=sample_rates=48000:channel_layouts=mono,${o.voiceEq ? o.voiceEq + ',' : ''}apad,atrim=0:${seconds.toFixed(3)}[v]`]
   const labels: string[] = ['[v]']
   names.forEach((n, ni) => {
     const uses = sfx.filter((x) => x.name === n)
@@ -281,7 +313,7 @@ export const mixAudio = (voice: string, sfx: Sfx[], seconds: number, out: string
   writeFileSync(script, lines.join(';\n'))
   const pre = out.replace(/\.wav$/, '.pre.wav')
   ff([...inputs, '-/filter_complex', script, '-map', '[out]', '-ar', '48000', '-ac', '1', pre], 'mix audio')
-  normalize(pre, out, o.lufs, o.comp)
+  if (o.slow) normalize(pre, out, o.lufs, o.comp ?? '', SLOW_LIMIT); else normalize(pre, out, o.lufs, o.comp)
   rmSync(script, { force: true })
   rmSync(pre, { force: true })
 }

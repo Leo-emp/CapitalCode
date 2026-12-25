@@ -20,13 +20,12 @@ export const Prop: React.FC<{ id: string; x: number; y: number; size: number; f:
 }
 // # visible from a to b with clean fades (gone by b)
 export const win = (f: number, a: number, b: number, d = 8) => on(f, a, d) * (1 - easeOut(span(f, b - d, b)))
-// # camera: on each cue the view eases to [cue, focus x, focus y, zoom]; Stage, headline and vignette stay put
+// # camera: DISABLED. Owner rule (2026-10-31, repeated 2026-11-13): NO zoom-ins or zoom-outs, ever.
+// # Motion comes only from the drawing transforming on the spoken words. Old pieces still call this,
+// # so it stays as a no-op that always returns the identity transform (the view never moves).
+// # Never re-enable it, and never use camera moves to fill gaps or pass a gate.
 export type CamKey = [at: number, x: number, y: number, s: number]
-export const camera = (f: number, keys: CamKey[], d = 14) => {
-  let x = 960, y = 540, z = 1
-  for (const [at, kx, ky, ks] of [...keys].sort((a, b) => a[0] - b[0])) { const t = easeInOut(span(f, at, at + d)); x = lerp(x, kx, t); y = lerp(y, ky, t); z = lerp(z, ks, t) }
-  return `translate(${x} ${y}) scale(${z}) translate(${-x} ${-y})`
-}
+export const camera = (_f: number, _keys: CamKey[], _d = 14) => ''
 // # the headline slot: each line from its cue until the next line's cue — never two at once
 export type Head = [at: number, text: string, color?: string, size?: number]
 export const Headline: React.FC<{ f: number; lines: Head[]; until?: number; y?: number }> = ({ f, lines: raw, until = 9e9, y = 150 }) => { const lines = [...raw].sort((p, q) => p[0] - q[0]); return (

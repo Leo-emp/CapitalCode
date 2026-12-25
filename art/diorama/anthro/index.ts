@@ -1,0 +1,18 @@
+// # all pieces of "Anthropic: The Full Story of the Company Behind Claude" (an- prefix; drawn fresh, world "THE PAPER LAB")
+import { AN_HOOK } from './hook'
+import { AN_ORIGIN1 } from './origin1'
+import { AN_ORIGIN2 } from './origin2'
+import { AN_MAKE1 } from './make1'
+import { AN_MAKE2 } from './make2'
+import { AN_MAKE3 } from './make3'
+import { AN_COST1 } from './cost1'
+import { AN_COST2 } from './cost2'
+import { AN_MONEY1 } from './money1'
+import { AN_MONEY2 } from './money2'
+import { AN_GROWTH } from './growth'
+import { AN_SPEND } from './spend'
+import { AN_CHARGE } from './charge'
+import { AN_FIGHTS } from './fights'
+import { AN_IPO } from './ipo'
+import { AN_END } from './end'
+export const ANTHRO = [AN_HOOK, AN_ORIGIN1, AN_ORIGIN2, AN_MAKE1, AN_MAKE2, AN_MAKE3, AN_COST1, AN_COST2, AN_MONEY1, AN_MONEY2, AN_GROWTH, AN_SPEND, AN_CHARGE, AN_FIGHTS, AN_IPO, AN_END]

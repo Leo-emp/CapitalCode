@@ -136,6 +136,7 @@ export const IKEA_BUILD = makePost({
   job: '20261202-0545_why-ikea-makes-you-build-it-yourself',
   art: 'storyikea',
   // # the video's own warm flat world: mustard kicker, pale gold hot line, plum-brown ink, IKEA-video teal save pill
+  layout: 'top', // # made before the text-in-the-middle rule (r164)
   palette: { kicker: MUST, hot: '#FFD98A', ink: INK, save: TEAL, note: '#A8D4FF' },
   slides: [
     { scene: SceneFloor, crop45: 470, kicker: 'A WHOLE SATURDAY ON THE FLOOR', head: ['FEELS LIKE SAVING.', 'IT\'S IKEA\'S JOB.'], hot: 1 },

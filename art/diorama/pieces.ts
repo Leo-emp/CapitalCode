@@ -21,12 +21,142 @@ import { NINETYNINE } from './shorts/ninetynine'
 import { FOURPERCENT } from './shorts/fourpercent'
 import { OVERBOOK } from './shorts/overbook'
 import { BBD } from './bbd'
+import { BBD1210 } from './bbd1210/bbd'
 import { CASINO } from './casino'
 import { GYM } from './gym'
 import { GYMSHORT } from './shorts/gymshort'
 import { TRIALS } from './shorts/trials'
 import { MCDRENT } from './shorts/mcdrent'
 import { CINEMA } from './shorts/cinema'
+import { HOOKS1117 } from './shorts/hooks1117'
+import { MILK } from './milk/milk'
+import { AIRPORT } from './airport/airport'
+import { BUFFET } from './buffet/buffet'
+import { LOYALTY } from './loyalty/loyalty'
+import { BTCPOWER } from './btcpower/btcpower'
+import { UBERSURGE } from './ubersurge/ubersurge'
+import { PLANEFARE } from './planefare/planefare'
+import { CONCERTFEE } from './concertfee/concertfee'
+import { CHECKOUTSWEETS } from './checkoutsweets/checkoutsweets'
+import { MENUDECOY } from './menudecoy/menudecoy'
+import { MENUDECOY2 } from './menudecoy/menudecoy2'
+import { MENUDECOY3 } from './menudecoy/menudecoy3'
+import { STORYBUFFET } from './storybuffet/storybuffet'
+import { STORYBUFFET2_A } from './storybuffet/storybuffet2'
+import { STORYBUFFET3 } from './storybuffet/storybuffet3'
+import { STORYAIRPORT } from './storyairport/storyairport'
+import { STORYGYM } from './storygym/storygym'
+import { STORYGYM2 } from './storygym/storygym2'
+import { STORYSTAMP } from './storystamp/storystamp'
+import { STORYRICH } from './storyrich/storyrich'
+import { STORYWARRANTY } from './storywarranty/storywarranty'
+import { STORYJAR } from './storyjar/storyjar'
+import { STORYANTH } from './storyanth/storyanth'
+import { STORYBTC } from './storybtc/storybtc'
+import { STORYGOLD } from './storygold/storygold'
+import { STORYNVDOORS } from './storynvdoors/storynvdoors'
+import { STORYPIZZA } from './storypizza/storypizza'
+import { PIZZA2 } from './pizzafilm/pz2'
+import { PIZZA5 } from './pizzatrue/pzn'
+import { CASINOCLOCK } from './casinoclock/casinoclock'
+import { CASINODRINKS } from './casinodrinks/casinodrinks'
+import { CASINOCHIPS } from './casinochips/casinochips'
+import { SLOTLDW } from './slotldw/slotldw'
+import { MINIBAR } from './minibar/minibar'
+import { RESORTFEE } from './resortfee/resortfee'
+import { CARRENTAL } from './carrental/carrental'
+import { BAGFEES } from './bagfees/bagfees'
+import { STREAMPRICE } from './streamprice/streamprice'
+import { HARDCANCEL } from './hardcancel/hardcancel'
+import { PAYLATER } from './paylater/paylater'
+import { CARDREWARDS } from './cardrewards/cardrewards'
+import { SAVINGSRATE } from './savingsrate/savingsrate'
+import { NEWCAR } from './newcar/newcar'
+import { DEALERFINANCE } from './dealerfinance/dealerfinance'
+import { NVSHIP } from './nvship'
+import { NVSHIP2 } from './nvship2'
+import { AN2 } from './anthro2/an2'
+import { NVBACK } from './nvback/nb'
+import { MSAPPLE2 } from './msapple2/ma'
+import { FTRIAL2 } from './ftrial2/ft'
+import { CATAX } from './catax/ct'
+import { RUSSELL } from './russell/ar'
+import { DIPSELL } from './dipsell/ds'
+import { MINPAY2 } from './minpay2/mp'
+import { STORYIKEA } from './storyikea/ik'
+import { STORYUBER } from './storyuber/ub'
+import { STORYHOTEL } from './storyhotel/ht'
+import { STORYPLANE } from './storyplane/pl'
+import { STORYSTEAK } from './storysteak/st'
+import { STORYBILLION } from './storybillion/bl'
+import { STORYBILLION2 } from './storybillion/bl2'
+import { STORYLOYALTY } from './storyloyalty/ly'
+import { STORYDRINKS } from './storydrinks/dr'
+import { STORYCHIPS } from './storychips/cs'
+import { STORYTIP } from './storytip/tp'
+import { STORYGAS } from './storygas/gs'
+import { STORYATM } from './storyatm/at'
+import { STORYPAYDAY } from './heropay/hp'
+import { HABITS1219 } from './habits1219/hook'
+import { HABITS_A } from './habits1219/habitsA'
+import { HABITS_B } from './habits1219/habitsB'
+import { HABITS_C } from './habits1219/habitsC' // # 2026-12-19 habits 6-8 (shot per phrase, r165)
+import { HABITS_D } from './habits1219/habitsD' // # habits 9-10 + ending
+import { PI_HOOK } from './pi1221/hook' // # 2026-12-21 passive income Hero Explains: hook
+import { PI_ITEMS_A } from './pi1221/itemsA' // # 2026-12-21 passive income: ways 1–2
+import { PI_ITEMS_B } from './pi1221/itemsB' // # 2026-12-21 passive income: ways 3–5
+import { PI_ITEMS_C } from './pi1221/itemsC' // # 2026-12-21 passive income: ways 6–7
+import { PI_END } from './pi1221/end' // # 2026-12-21 passive income: ending
+import { FP_HOOK } from './fp1221/hook'
+import { FP_STEPS_A } from './fp1221/stepsA'
+import { FP_STEPS_B } from './fp1221/stepsB'
+import { FP_END } from './fp1221/end' // # 2026-12-21 financial plan Hero Explains: hook
+import { NINE_HOOK } from './nine1222/hook' // # 2026-12-22 9-to-5 Hero Explains
+import { NINE_TRADE } from './nine1222/trade'
+import { NINE_SQUEEZE } from './nine1222/squeeze'
+import { NINE_WEALTH } from './nine1222/wealth'
+import { NINE_END } from './nine1222/end'
+import { CCDEBT_B } from './ccdebt/b'
+import { CCDEBT_C } from './ccdebt/c'
+import { CCDEBT_A } from './ccdebt/a' // # 2026-12-17 credit card debt Hero Explains (fresh look)
+import { CS800_A } from './cs800/a' // # 2026-12-18 800 credit score Hero Explains (fresh look)
+import { CS800_B } from './cs800/b'
+import { CS800_C } from './cs800/c'
+import { RR1219_A } from './rr1219/a' // # 2026-12-19 why the rich keep getting richer (owner script story Short)
+import { RR1219_B } from './rr1219/b'
+import { ENTX_A } from './entx/a'
+import { ENTX_B } from './entx/b'
+import { ENTX_C } from './entx/c'
+import { ENTX_D } from './entx/d' // # 2026-12-19 entrepreneur 8 steps Hero Explains (owner script, dawn workshop)
+import { MCM_A } from './mcm/a' // # 2026-12-19 who actually creates money (story Short, owner script)
+import { MCM_B } from './mcm/b'
+import { MCM_C } from './mcm/c'
+import { MCM_D } from './mcm/d'
+import { MCM_E } from './mcm/e'
+import { STEPSPAYDAY } from './heropay/steps'
+import { GOALS25A } from './goals25/goalsA'
+import { GOALS25B } from './goals25/goalsB'
+import { BTC1207 } from './btc1207/btc'
+import { INVEST1208 } from './invest1208/invest'
+import { INVEST1208B } from './invest1208/steps'
+import { SIGNS1209 } from './signs1209/signs' // # 2026-12-09 5 signs you're doing well (viral short format)
+import { JACKET1211 } from './jacket1211/jk' // # 2026-12-11 Same Jacket, Different Sacrifice story Short
+import { SAMLEO1210 } from './samleo1210/samleo' // # 2026-12-10 Sam vs Leo truck reel (ref4 alive style)
+import { BBW } from './bbw' // # 2026-12-11 billion long alive redraw (16:9)
+import { BUB } from './bub'
+import { AIX } from './aix' // # 2026-12-11 AI Explained long alive redraw (16:9)
+import { MSX } from './msx' // # 2026-12-11 Microsoft long alive redraw (16:9)
+import { OAX } from './oax' // # 2026-12-11 OpenAI long alive redraw (16:9)
+import { FXX } from './fxx' // # 2026-12-11 Currencies deep dive alive redraw (16:9)
+import { TSX } from './tsx' // # 2026-12-11 Tesla full story alive redraw (16:9)
+import { ANX } from './anx' // # 2026-12-11 Anthropic full story alive redraw (16:9)
+import { AWX } from './awx' // # 2026-12-11 AI water alive redraw (16:9)
+import { RTX } from './rtx' // # 2026-12-11 retirement accounts alive redraw (16:9)
+import { SSX } from './ssx' // # 2026-12-11 social security alive redraw (16:9)
+import { FDX } from './fdx' // # 2026-12-12 federal reserve alive redraw (16:9)
+import { BUFFETT1209 } from './buffett1209/buffett' // # 2026-12-09 Buffett share costs more than a house
+import { TRUCK1209 } from './truck1209/truck' // # 2026-12-09 $40K salary, $90K truck
+import { HOURS1209 } from './hours1209/hours' // # 2026-12-09 divide any price by your real hourly pay
 import { VISA } from './shorts/visa'
 import { SAVINGS } from './shorts/savings'
 import { LOTTERY } from './shorts/lottery'
@@ -63,6 +193,11 @@ import { REALTY } from './realty'
 import { RICH } from './rich'
 import { RECESS } from './recess'
 import { SSA } from './ssa'
+import { CLIMB } from './climb'
+import { TWIN } from './twin'
+import { NOTE100 } from './note100'
+import { PHONE0 } from './phone0'
+import { FEED } from './feed'
 import { FREEDOM } from './freedom'
 import { FREEDOM2 } from './freedom2'
 import { INSURE } from './insure'
@@ -75,6 +210,36 @@ import { STAIR } from './stair'
 import { MARKET } from './market'
 import { INFLATE } from './inflate'
 import { RETIRE } from './retire'
+import { DOLLAR } from './dollar'
+import { SNOWBALL } from './snowball'
+import { NIKE } from './nike'
+import { OVERDRAFT } from './overdraft'
+import { HOTDOG } from './hotdog'
+import { AQUA } from './aqua'
+import { GPU } from './gpu'
+import { ANTHRO } from './anthro'
+import { OAI } from './oai'
+import { MSFT } from './msft'
+import { RADIOSHOP } from './radioshop'
+import { DOTCOM } from './dotcom'
+import { TESLASTORY } from './teslastory'
+import { FX } from './fx'
+import { GAPPLE } from './gapple'
+import { WAYNE } from './wayne'
+import { TSMC } from './tsmc'
+import { FERRARI } from './ferrari'
+import { PIZZA } from './pizza'
+import { BLOCKBUSTER } from './blockbuster'
+import { MSAPPLE } from './msapple'
+import { GOLDRUSH } from './goldrush'
+import { IKEA } from './ikea'
+import { AIPOWER } from './aipower'
+import { JEXIT } from './jexit'
+import { BILLION } from './billion'
+import { BSHORT } from './bshort'
+import { APPLE } from './apple'
+import { AIRBNB } from './airbnb'
+import { DSHORT } from './dshort'
 // # pieces:end
 
 // # the mood of each piece (a plan shot can override it): dark for risk, bubbles and warnings; light (cream) for
@@ -83,6 +248,6 @@ const DARK = new Set(['hook', 'loop', 'bets', 'paid-off', 'dotcom', 'flip', 'sur
 export const moodOf = (id: string): Mood => (DARK.has(id) ? 'dark' : 'light')
 
 // # pieces:begin
-const ALL = [HOOK, ...ACT1, ...ACT2, ...ACT3, ...ACT4, ...ACT5, ...WHERE100, ...GIANTS2000, ...FOURPERCENT, ...MINPAY, ...AIRLINE, ...CARCOST, ...BNPL, ...SALARY, ...AIMONEY, ...COSTCO, ...NINETYNINE, ...OVERBOOK, ...BBD, ...CASINO, ...GYM, ...GYMSHORT, ...TRIALS, ...MCDRENT, ...CINEMA, ...VISA, ...SAVINGS, ...LOTTERY, ...POWER, ...FEE, ...GIFT, ...STABLE, ...BUYBACK, ...HOOD, ...BUFFETT, ...UBER, ...TESLA, ...AMAZON, ...SPOTIFY, ...BANK, ...MONEY4, ...INVEST, ...FUNDS, ...NVSELL, ...MORTGAGE, ...GOOGLE, ...SUBS, ...AIBUNDLE, ...DEBT1835, ...SHRINK, ...MILLION, ...TRUST, ...PE, ...ECON, ...CREDIT, ...NATDEBT, ...FREEDOM, ...FREEDOM2, ...INSURE, ...DEEPINF, ...STAIR, ...TAXES, ...REALTY, ...LITERACY, ...LITERACY2, ...BONDS, ...FED, ...MARKET, ...RICH, ...RECESS, ...INFLATE, ...RETIRE, ...SSA]
+const ALL = [HOOK, ...ACT1, ...ACT2, ...ACT3, ...ACT4, ...ACT5, ...WHERE100, ...GIANTS2000, ...FOURPERCENT, ...MINPAY, ...AIRLINE, ...CARCOST, ...BNPL, ...SALARY, ...AIMONEY, ...COSTCO, ...NINETYNINE, ...OVERBOOK, ...BBD, ...CASINO, ...GYM, ...GYMSHORT, ...TRIALS, ...MCDRENT, ...CINEMA, ...VISA, ...SAVINGS, ...LOTTERY, ...POWER, ...FEE, ...GIFT, ...STABLE, ...BUYBACK, ...HOOD, ...BUFFETT, ...UBER, ...TESLA, ...AMAZON, ...SPOTIFY, ...BANK, ...MONEY4, ...INVEST, ...FUNDS, ...NVSELL, ...MORTGAGE, ...GOOGLE, ...SUBS, ...AIBUNDLE, ...DEBT1835, ...SHRINK, ...MILLION, ...TRUST, ...PE, ...ECON, ...CREDIT, ...NATDEBT, ...FREEDOM, ...FREEDOM2, ...INSURE, ...DEEPINF, ...STAIR, ...TAXES, ...REALTY, ...LITERACY, ...LITERACY2, ...BONDS, ...FED, ...MARKET, ...RICH, ...RECESS, ...INFLATE, ...RETIRE, ...SSA, ...NOTE100, ...OVERDRAFT, ...HOTDOG, ...CLIMB, ...DOLLAR, ...PHONE0, ...SNOWBALL, ...TWIN, ...FEED, ...NIKE, ...AQUA, ...ANTHRO, ...TESLASTORY, ...GPU, ...FX, ...OAI, ...MSFT, ...RADIOSHOP, ...GAPPLE, ...DOTCOM, ...WAYNE, ...TSMC, ...FERRARI, ...PIZZA, ...BLOCKBUSTER, ...MSAPPLE, ...GOLDRUSH, ...IKEA, ...AIPOWER, ...JEXIT, ...BILLION, ...BSHORT, ...APPLE, ...AIRBNB, ...DSHORT, ...HOOKS1117, ...MILK, ...NVSHIP, ...AIRPORT, ...BUFFET, ...LOYALTY, ...BTCPOWER, ...UBERSURGE, ...PLANEFARE, ...CONCERTFEE, ...CHECKOUTSWEETS, ...MENUDECOY, ...CASINOCLOCK, ...CASINODRINKS, ...CASINOCHIPS, ...SLOTLDW, ...MINIBAR, ...RESORTFEE, ...CARRENTAL, ...BAGFEES, ...STREAMPRICE, ...HARDCANCEL, ...PAYLATER, ...CARDREWARDS, ...SAVINGSRATE, ...NEWCAR, ...DEALERFINANCE, ...MENUDECOY2, ...MENUDECOY3, ...STORYBUFFET, ...STORYBUFFET2_A, ...STORYBUFFET3, ...STORYAIRPORT, ...STORYGYM, ...STORYGYM2, ...STORYSTAMP, ...STORYRICH, ...STORYWARRANTY, ...STORYJAR, ...STORYANTH, ...STORYBTC, ...STORYGOLD, ...STORYNVDOORS, ...STORYPIZZA, ...PIZZA2, ...PIZZA5, ...NVSHIP2, ...AN2, ...NVBACK, ...MSAPPLE2, ...FTRIAL2, ...CATAX, ...RUSSELL, ...DIPSELL, ...MINPAY2, ...STORYIKEA, ...STORYUBER, ...STORYHOTEL, ...STORYPLANE, ...STORYSTEAK, ...STORYBILLION, ...STORYBILLION2, ...STORYLOYALTY, ...STORYDRINKS, ...STORYCHIPS, ...STORYTIP, ...STORYGAS, ...STORYATM, ...STORYPAYDAY, ...STEPSPAYDAY, ...CCDEBT_A, ...CCDEBT_B, ...CCDEBT_C, ...CS800_A, ...CS800_B, ...CS800_C, ...RR1219_A, ...RR1219_B, ...ENTX_A, ...ENTX_B, ...ENTX_C, ...ENTX_D, ...MCM_A, ...MCM_B, ...MCM_C, ...MCM_D, ...MCM_E, ...GOALS25A, ...GOALS25B, ...BTC1207, ...INVEST1208, ...INVEST1208B, ...SIGNS1209, ...BUFFETT1209, ...TRUCK1209, ...HOURS1209, ...BBD1210, ...SAMLEO1210, ...JACKET1211, ...BBW, ...BUB, ...AIX, ...MSX, ...OAX, ...FXX, ...TSX, ...ANX, ...AWX, ...RTX, ...SSX, ...FDX, ...HABITS1219, ...HABITS_A, ...HABITS_B, ...HABITS_C, ...HABITS_D, ...PI_HOOK, ...PI_ITEMS_A, ...PI_ITEMS_B, ...PI_ITEMS_C, ...PI_END, ...FP_HOOK, ...FP_STEPS_A, ...FP_STEPS_B, ...FP_END, ...NINE_HOOK, ...NINE_TRADE, ...NINE_SQUEEZE, ...NINE_WEALTH, ...NINE_END]
 // # pieces:end
 for (const p of ALL) registerPiece({ ...p, mood: p.mood ?? moodOf(p.id) })

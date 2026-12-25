@@ -1,0 +1,1831 @@
+{
+  "job": "temp/jobs/20261226-0141_how-bitcoin-went-from-almost-worthless-to-a-global-asset",
+  "voice": "ink/btc/voice.wav",
+  "frames": 3407,
+  "words": [
+    {
+      "t": "Imagine",
+      "s": 0,
+      "e": 0.4,
+      "sid": "s1"
+    },
+    {
+      "t": "buying",
+      "s": 0.4,
+      "e": 0.72,
+      "sid": "s1"
+    },
+    {
+      "t": "something",
+      "s": 0.72,
+      "e": 1.1,
+      "sid": "s1"
+    },
+    {
+      "t": "for",
+      "s": 1.1,
+      "e": 1.34,
+      "sid": "s1"
+    },
+    {
+      "t": "practically",
+      "s": 1.34,
+      "e": 1.8,
+      "sid": "s1"
+    },
+    {
+      "t": "nothing",
+      "s": 1.8,
+      "e": 2.28,
+      "sid": "s1"
+    },
+    {
+      "t": "only",
+      "s": 2.74,
+      "e": 2.88,
+      "sid": "s1"
+    },
+    {
+      "t": "for",
+      "s": 2.88,
+      "e": 3.1,
+      "sid": "s1"
+    },
+    {
+      "t": "it",
+      "s": 3.1,
+      "e": 3.18,
+      "sid": "s1"
+    },
+    {
+      "t": "to",
+      "s": 3.18,
+      "e": 3.32,
+      "sid": "s1"
+    },
+    {
+      "t": "become",
+      "s": 3.32,
+      "e": 3.58,
+      "sid": "s1"
+    },
+    {
+      "t": "worth",
+      "s": 3.58,
+      "e": 3.82,
+      "sid": "s1"
+    },
+    {
+      "t": "thousands",
+      "s": 3.82,
+      "e": 4.3,
+      "sid": "s1"
+    },
+    {
+      "t": "of",
+      "s": 4.3,
+      "e": 4.56,
+      "sid": "s1"
+    },
+    {
+      "t": "dollars",
+      "s": 4.56,
+      "e": 4.88,
+      "sid": "s1"
+    },
+    {
+      "t": "years",
+      "s": 4.88,
+      "e": 5.16,
+      "sid": "s1"
+    },
+    {
+      "t": "later",
+      "s": 5.16,
+      "e": 5.56,
+      "sid": "s1"
+    },
+    {
+      "t": "That's",
+      "s": 6.131,
+      "e": 6.36,
+      "sid": "s2"
+    },
+    {
+      "t": "Bitcoin's",
+      "s": 6.36,
+      "e": 6.78,
+      "sid": "s2"
+    },
+    {
+      "t": "story",
+      "s": 6.78,
+      "e": 6.96,
+      "sid": "s2"
+    },
+    {
+      "t": "But",
+      "s": 7.73,
+      "e": 7.8,
+      "sid": "s3"
+    },
+    {
+      "t": "how",
+      "s": 7.8,
+      "e": 7.98,
+      "sid": "s3"
+    },
+    {
+      "t": "did",
+      "s": 7.98,
+      "e": 8.1,
+      "sid": "s3"
+    },
+    {
+      "t": "an",
+      "s": 8.1,
+      "e": 8.24,
+      "sid": "s3"
+    },
+    {
+      "t": "internet",
+      "s": 8.24,
+      "e": 8.5,
+      "sid": "s3"
+    },
+    {
+      "t": "experiment",
+      "s": 8.5,
+      "e": 9.08,
+      "sid": "s3"
+    },
+    {
+      "t": "become",
+      "s": 9.08,
+      "e": 9.48,
+      "sid": "s3"
+    },
+    {
+      "t": "a",
+      "s": 9.48,
+      "e": 9.7,
+      "sid": "s3"
+    },
+    {
+      "t": "global",
+      "s": 9.7,
+      "e": 9.9,
+      "sid": "s3"
+    },
+    {
+      "t": "financial",
+      "s": 9.9,
+      "e": 10.38,
+      "sid": "s3"
+    },
+    {
+      "t": "asset",
+      "s": 10.38,
+      "e": 10.92,
+      "sid": "s3"
+    },
+    {
+      "t": "It",
+      "s": 11.351,
+      "e": 11.42,
+      "sid": "s4"
+    },
+    {
+      "t": "started",
+      "s": 11.42,
+      "e": 11.64,
+      "sid": "s4"
+    },
+    {
+      "t": "in",
+      "s": 11.64,
+      "e": 11.88,
+      "sid": "s4"
+    },
+    {
+      "t": "two",
+      "s": 11.88,
+      "e": 11.991,
+      "sid": "s4"
+    },
+    {
+      "t": "thousand",
+      "s": 11.991,
+      "e": 12.242,
+      "sid": "s4"
+    },
+    {
+      "t": "eight",
+      "s": 12.242,
+      "e": 12.52,
+      "sid": "s4"
+    },
+    {
+      "t": "when",
+      "s": 12.52,
+      "e": 13,
+      "sid": "s4"
+    },
+    {
+      "t": "an",
+      "s": 13,
+      "e": 13.1,
+      "sid": "s4"
+    },
+    {
+      "t": "anonymous",
+      "s": 13.1,
+      "e": 13.5,
+      "sid": "s4"
+    },
+    {
+      "t": "creator",
+      "s": 13.5,
+      "e": 14,
+      "sid": "s4"
+    },
+    {
+      "t": "known",
+      "s": 14,
+      "e": 14.22,
+      "sid": "s4"
+    },
+    {
+      "t": "as",
+      "s": 14.22,
+      "e": 14.42,
+      "sid": "s4"
+    },
+    {
+      "t": "Satoshi",
+      "s": 14.42,
+      "e": 14.78,
+      "sid": "s4"
+    },
+    {
+      "t": "Nakamoto",
+      "s": 14.78,
+      "e": 15.36,
+      "sid": "s4"
+    },
+    {
+      "t": "introduced",
+      "s": 15.36,
+      "e": 16,
+      "sid": "s4"
+    },
+    {
+      "t": "Bitcoin",
+      "s": 16,
+      "e": 16.44,
+      "sid": "s4"
+    },
+    {
+      "t": "The",
+      "s": 17.201,
+      "e": 17.32,
+      "sid": "s5"
+    },
+    {
+      "t": "idea",
+      "s": 17.32,
+      "e": 17.68,
+      "sid": "s5"
+    },
+    {
+      "t": "A",
+      "s": 18.344,
+      "e": 18.44,
+      "sid": "s6"
+    },
+    {
+      "t": "digital",
+      "s": 18.44,
+      "e": 18.72,
+      "sid": "s6"
+    },
+    {
+      "t": "currency",
+      "s": 18.72,
+      "e": 19.16,
+      "sid": "s6"
+    },
+    {
+      "t": "that",
+      "s": 19.16,
+      "e": 19.36,
+      "sid": "s6"
+    },
+    {
+      "t": "allowed",
+      "s": 19.36,
+      "e": 19.6,
+      "sid": "s6"
+    },
+    {
+      "t": "people",
+      "s": 19.6,
+      "e": 19.88,
+      "sid": "s6"
+    },
+    {
+      "t": "to",
+      "s": 19.88,
+      "e": 20.08,
+      "sid": "s6"
+    },
+    {
+      "t": "send",
+      "s": 20.08,
+      "e": 20.26,
+      "sid": "s6"
+    },
+    {
+      "t": "money",
+      "s": 20.26,
+      "e": 20.52,
+      "sid": "s6"
+    },
+    {
+      "t": "directly",
+      "s": 20.52,
+      "e": 20.94,
+      "sid": "s6"
+    },
+    {
+      "t": "to",
+      "s": 20.94,
+      "e": 21.3,
+      "sid": "s6"
+    },
+    {
+      "t": "each",
+      "s": 21.3,
+      "e": 21.48,
+      "sid": "s6"
+    },
+    {
+      "t": "other",
+      "s": 21.48,
+      "e": 21.68,
+      "sid": "s6"
+    },
+    {
+      "t": "without",
+      "s": 21.68,
+      "e": 22.02,
+      "sid": "s6"
+    },
+    {
+      "t": "banks",
+      "s": 22.02,
+      "e": 22.4,
+      "sid": "s6"
+    },
+    {
+      "t": "or",
+      "s": 22.4,
+      "e": 22.72,
+      "sid": "s6"
+    },
+    {
+      "t": "central",
+      "s": 22.72,
+      "e": 23.1,
+      "sid": "s6"
+    },
+    {
+      "t": "authorities",
+      "s": 23.1,
+      "e": 23.56,
+      "sid": "s6"
+    },
+    {
+      "t": "Bitcoin",
+      "s": 24.24,
+      "e": 24.54,
+      "sid": "s7"
+    },
+    {
+      "t": "officially",
+      "s": 24.54,
+      "e": 24.94,
+      "sid": "s7"
+    },
+    {
+      "t": "launched",
+      "s": 24.94,
+      "e": 25.38,
+      "sid": "s7"
+    },
+    {
+      "t": "in",
+      "s": 25.38,
+      "e": 25.58,
+      "sid": "s7"
+    },
+    {
+      "t": "two",
+      "s": 25.58,
+      "e": 25.756,
+      "sid": "s7"
+    },
+    {
+      "t": "thousand",
+      "s": 25.756,
+      "e": 26.108,
+      "sid": "s7"
+    },
+    {
+      "t": "nine",
+      "s": 26.108,
+      "e": 26.68,
+      "sid": "s7"
+    },
+    {
+      "t": "but",
+      "s": 26.68,
+      "e": 26.88,
+      "sid": "s7"
+    },
+    {
+      "t": "initially",
+      "s": 26.88,
+      "e": 27.36,
+      "sid": "s7"
+    },
+    {
+      "t": "almost",
+      "s": 27.74,
+      "e": 27.94,
+      "sid": "s7"
+    },
+    {
+      "t": "nobody",
+      "s": 27.94,
+      "e": 28.36,
+      "sid": "s7"
+    },
+    {
+      "t": "cared",
+      "s": 28.36,
+      "e": 28.72,
+      "sid": "s7"
+    },
+    {
+      "t": "It",
+      "s": 28.72,
+      "e": 29.42,
+      "sid": "s8"
+    },
+    {
+      "t": "had",
+      "s": 29.42,
+      "e": 29.56,
+      "sid": "s8"
+    },
+    {
+      "t": "no",
+      "s": 29.56,
+      "e": 29.82,
+      "sid": "s8"
+    },
+    {
+      "t": "established",
+      "s": 29.82,
+      "e": 30.28,
+      "sid": "s8"
+    },
+    {
+      "t": "market",
+      "s": 30.28,
+      "e": 30.68,
+      "sid": "s8"
+    },
+    {
+      "t": "little",
+      "s": 31.06,
+      "e": 31.18,
+      "sid": "s8"
+    },
+    {
+      "t": "adoption",
+      "s": 31.18,
+      "e": 31.68,
+      "sid": "s8"
+    },
+    {
+      "t": "and",
+      "s": 32.048,
+      "e": 32.14,
+      "sid": "s8"
+    },
+    {
+      "t": "almost",
+      "s": 32.14,
+      "e": 32.38,
+      "sid": "s8"
+    },
+    {
+      "t": "no",
+      "s": 32.38,
+      "e": 32.74,
+      "sid": "s8"
+    },
+    {
+      "t": "real-world",
+      "s": 32.74,
+      "e": 32.98,
+      "sid": "s8"
+    },
+    {
+      "t": "value",
+      "s": 33.16,
+      "e": 33.62,
+      "sid": "s8"
+    },
+    {
+      "t": "Then",
+      "s": 34.38,
+      "e": 34.5,
+      "sid": "s9"
+    },
+    {
+      "t": "came",
+      "s": 34.5,
+      "e": 34.84,
+      "sid": "s9"
+    },
+    {
+      "t": "May",
+      "s": 34.84,
+      "e": 35.1,
+      "sid": "s9"
+    },
+    {
+      "t": "twenty",
+      "s": 35.1,
+      "e": 35.466,
+      "sid": "s9"
+    },
+    {
+      "t": "ten",
+      "s": 35.466,
+      "e": 35.94,
+      "sid": "s9"
+    },
+    {
+      "t": "A",
+      "s": 35.94,
+      "e": 35.98,
+      "sid": "s10"
+    },
+    {
+      "t": "programmer",
+      "s": 35.98,
+      "e": 36.34,
+      "sid": "s10"
+    },
+    {
+      "t": "named",
+      "s": 36.34,
+      "e": 36.68,
+      "sid": "s10"
+    },
+    {
+      "t": "Laszlo",
+      "s": 36.68,
+      "e": 37.18,
+      "sid": "s10"
+    },
+    {
+      "t": "Hanyecz",
+      "s": 37.18,
+      "e": 37.72,
+      "sid": "s10"
+    },
+    {
+      "t": "exchanged",
+      "s": 37.72,
+      "e": 38.24,
+      "sid": "s10"
+    },
+    {
+      "t": "ten",
+      "s": 38.24,
+      "e": 38.527,
+      "sid": "s10"
+    },
+    {
+      "t": "thousand",
+      "s": 38.527,
+      "e": 38.96,
+      "sid": "s10"
+    },
+    {
+      "t": "Bitcoin",
+      "s": 38.96,
+      "e": 39.3,
+      "sid": "s10"
+    },
+    {
+      "t": "for",
+      "s": 39.3,
+      "e": 39.56,
+      "sid": "s10"
+    },
+    {
+      "t": "two",
+      "s": 39.56,
+      "e": 39.8,
+      "sid": "s10"
+    },
+    {
+      "t": "pizzas",
+      "s": 39.8,
+      "e": 40.38,
+      "sid": "s10"
+    },
+    {
+      "t": "worth",
+      "s": 40.646,
+      "e": 40.76,
+      "sid": "s10"
+    },
+    {
+      "t": "around",
+      "s": 40.76,
+      "e": 41.06,
+      "sid": "s10"
+    },
+    {
+      "t": "forty",
+      "s": 41.06,
+      "e": 41.23,
+      "sid": "s10"
+    },
+    {
+      "t": "one",
+      "s": 41.23,
+      "e": 41.326,
+      "sid": "s10"
+    },
+    {
+      "t": "dollars",
+      "s": 41.326,
+      "e": 41.52,
+      "sid": "s10"
+    },
+    {
+      "t": "at",
+      "s": 41.52,
+      "e": 41.98,
+      "sid": "s10"
+    },
+    {
+      "t": "the",
+      "s": 41.98,
+      "e": 42.1,
+      "sid": "s10"
+    },
+    {
+      "t": "time",
+      "s": 42.1,
+      "e": 42.36,
+      "sid": "s10"
+    },
+    {
+      "t": "Why",
+      "s": 43.11,
+      "e": 43.26,
+      "sid": "s11"
+    },
+    {
+      "t": "was",
+      "s": 43.26,
+      "e": 43.44,
+      "sid": "s11"
+    },
+    {
+      "t": "this",
+      "s": 43.44,
+      "e": 43.6,
+      "sid": "s11"
+    },
+    {
+      "t": "important",
+      "s": 43.6,
+      "e": 43.96,
+      "sid": "s11"
+    },
+    {
+      "t": "It",
+      "s": 44.5,
+      "e": 44.76,
+      "sid": "s12"
+    },
+    {
+      "t": "demonstrated",
+      "s": 44.76,
+      "e": 45.12,
+      "sid": "s12"
+    },
+    {
+      "t": "that",
+      "s": 45.12,
+      "e": 45.46,
+      "sid": "s12"
+    },
+    {
+      "t": "people",
+      "s": 45.46,
+      "e": 45.7,
+      "sid": "s12"
+    },
+    {
+      "t": "were",
+      "s": 45.7,
+      "e": 45.92,
+      "sid": "s12"
+    },
+    {
+      "t": "willing",
+      "s": 45.92,
+      "e": 46.16,
+      "sid": "s12"
+    },
+    {
+      "t": "to",
+      "s": 46.16,
+      "e": 46.34,
+      "sid": "s12"
+    },
+    {
+      "t": "exchange",
+      "s": 46.34,
+      "e": 46.72,
+      "sid": "s12"
+    },
+    {
+      "t": "real",
+      "s": 46.72,
+      "e": 47.04,
+      "sid": "s12"
+    },
+    {
+      "t": "goods",
+      "s": 47.04,
+      "e": 47.28,
+      "sid": "s12"
+    },
+    {
+      "t": "for",
+      "s": 47.28,
+      "e": 47.5,
+      "sid": "s12"
+    },
+    {
+      "t": "Bitcoin",
+      "s": 47.5,
+      "e": 47.88,
+      "sid": "s12"
+    },
+    {
+      "t": "giving",
+      "s": 48.355,
+      "e": 48.48,
+      "sid": "s12"
+    },
+    {
+      "t": "it",
+      "s": 48.48,
+      "e": 48.66,
+      "sid": "s12"
+    },
+    {
+      "t": "one",
+      "s": 48.66,
+      "e": 48.78,
+      "sid": "s12"
+    },
+    {
+      "t": "of",
+      "s": 48.78,
+      "e": 48.88,
+      "sid": "s12"
+    },
+    {
+      "t": "its",
+      "s": 48.88,
+      "e": 49.02,
+      "sid": "s12"
+    },
+    {
+      "t": "earliest",
+      "s": 49.02,
+      "e": 49.54,
+      "sid": "s12"
+    },
+    {
+      "t": "real-world",
+      "s": 49.54,
+      "e": 49.88,
+      "sid": "s12"
+    },
+    {
+      "t": "price",
+      "s": 50.1,
+      "e": 50.42,
+      "sid": "s12"
+    },
+    {
+      "t": "references",
+      "s": 50.42,
+      "e": 50.9,
+      "sid": "s12"
+    },
+    {
+      "t": "So",
+      "s": 51.58,
+      "e": 51.72,
+      "sid": "s13"
+    },
+    {
+      "t": "what",
+      "s": 51.72,
+      "e": 51.84,
+      "sid": "s13"
+    },
+    {
+      "t": "changed",
+      "s": 51.84,
+      "e": 52.18,
+      "sid": "s13"
+    },
+    {
+      "t": "Three",
+      "s": 52.873,
+      "e": 53.06,
+      "sid": "s14"
+    },
+    {
+      "t": "major",
+      "s": 53.06,
+      "e": 53.34,
+      "sid": "s14"
+    },
+    {
+      "t": "factors",
+      "s": 53.34,
+      "e": 53.76,
+      "sid": "s14"
+    },
+    {
+      "t": "First",
+      "s": 54.46,
+      "e": 54.64,
+      "sid": "s15"
+    },
+    {
+      "t": "demand",
+      "s": 55.26,
+      "e": 55.34,
+      "sid": "s15"
+    },
+    {
+      "t": "increased",
+      "s": 55.34,
+      "e": 55.92,
+      "sid": "s15"
+    },
+    {
+      "t": "More",
+      "s": 56.598,
+      "e": 56.74,
+      "sid": "s16"
+    },
+    {
+      "t": "people",
+      "s": 56.74,
+      "e": 56.98,
+      "sid": "s16"
+    },
+    {
+      "t": "discovered",
+      "s": 56.98,
+      "e": 57.44,
+      "sid": "s16"
+    },
+    {
+      "t": "Bitcoin",
+      "s": 57.44,
+      "e": 57.84,
+      "sid": "s16"
+    },
+    {
+      "t": "and",
+      "s": 57.84,
+      "e": 58.12,
+      "sid": "s16"
+    },
+    {
+      "t": "started",
+      "s": 58.12,
+      "e": 58.36,
+      "sid": "s16"
+    },
+    {
+      "t": "buying",
+      "s": 58.36,
+      "e": 58.68,
+      "sid": "s16"
+    },
+    {
+      "t": "and",
+      "s": 58.68,
+      "e": 58.9,
+      "sid": "s16"
+    },
+    {
+      "t": "trading",
+      "s": 58.9,
+      "e": 59.14,
+      "sid": "s16"
+    },
+    {
+      "t": "it",
+      "s": 59.14,
+      "e": 59.46,
+      "sid": "s16"
+    },
+    {
+      "t": "Second",
+      "s": 59.93,
+      "e": 60.76,
+      "sid": "s17"
+    },
+    {
+      "t": "supply",
+      "s": 60.76,
+      "e": 61.06,
+      "sid": "s17"
+    },
+    {
+      "t": "was",
+      "s": 61.06,
+      "e": 61.26,
+      "sid": "s17"
+    },
+    {
+      "t": "limited",
+      "s": 61.26,
+      "e": 61.58,
+      "sid": "s17"
+    },
+    {
+      "t": "Bitcoin",
+      "s": 61.58,
+      "e": 62.54,
+      "sid": "s18"
+    },
+    {
+      "t": "has",
+      "s": 62.54,
+      "e": 62.74,
+      "sid": "s18"
+    },
+    {
+      "t": "a",
+      "s": 62.74,
+      "e": 62.9,
+      "sid": "s18"
+    },
+    {
+      "t": "maximum",
+      "s": 62.9,
+      "e": 63.12,
+      "sid": "s18"
+    },
+    {
+      "t": "supply",
+      "s": 63.12,
+      "e": 63.66,
+      "sid": "s18"
+    },
+    {
+      "t": "of",
+      "s": 63.66,
+      "e": 63.82,
+      "sid": "s18"
+    },
+    {
+      "t": "twenty",
+      "s": 63.82,
+      "e": 64.072,
+      "sid": "s18"
+    },
+    {
+      "t": "one",
+      "s": 64.072,
+      "e": 64.26,
+      "sid": "s18"
+    },
+    {
+      "t": "million",
+      "s": 64.26,
+      "e": 64.6,
+      "sid": "s18"
+    },
+    {
+      "t": "coins",
+      "s": 64.6,
+      "e": 65.16,
+      "sid": "s18"
+    },
+    {
+      "t": "creating",
+      "s": 65.46,
+      "e": 65.84,
+      "sid": "s18"
+    },
+    {
+      "t": "scarcity",
+      "s": 65.84,
+      "e": 66.24,
+      "sid": "s18"
+    },
+    {
+      "t": "Third",
+      "s": 67.115,
+      "e": 67.44,
+      "sid": "s19"
+    },
+    {
+      "t": "adoption",
+      "s": 67.44,
+      "e": 68.24,
+      "sid": "s19"
+    },
+    {
+      "t": "expanded",
+      "s": 68.24,
+      "e": 68.78,
+      "sid": "s19"
+    },
+    {
+      "t": "Exchanges",
+      "s": 69.4,
+      "e": 69.74,
+      "sid": "s20"
+    },
+    {
+      "t": "made",
+      "s": 69.74,
+      "e": 70.06,
+      "sid": "s20"
+    },
+    {
+      "t": "Bitcoin",
+      "s": 70.06,
+      "e": 70.5,
+      "sid": "s20"
+    },
+    {
+      "t": "easier",
+      "s": 70.5,
+      "e": 70.9,
+      "sid": "s20"
+    },
+    {
+      "t": "to",
+      "s": 70.9,
+      "e": 71.16,
+      "sid": "s20"
+    },
+    {
+      "t": "buy",
+      "s": 71.16,
+      "e": 71.4,
+      "sid": "s20"
+    },
+    {
+      "t": "while",
+      "s": 71.899,
+      "e": 72.02,
+      "sid": "s20"
+    },
+    {
+      "t": "businesses",
+      "s": 72.02,
+      "e": 72.38,
+      "sid": "s20"
+    },
+    {
+      "t": "and",
+      "s": 72.38,
+      "e": 72.86,
+      "sid": "s20"
+    },
+    {
+      "t": "institutional",
+      "s": 72.86,
+      "e": 73.42,
+      "sid": "s20"
+    },
+    {
+      "t": "investors",
+      "s": 73.42,
+      "e": 74.06,
+      "sid": "s20"
+    },
+    {
+      "t": "began",
+      "s": 74.06,
+      "e": 74.42,
+      "sid": "s20"
+    },
+    {
+      "t": "taking",
+      "s": 74.42,
+      "e": 74.72,
+      "sid": "s20"
+    },
+    {
+      "t": "it",
+      "s": 74.72,
+      "e": 74.96,
+      "sid": "s20"
+    },
+    {
+      "t": "seriously",
+      "s": 74.96,
+      "e": 75.42,
+      "sid": "s20"
+    },
+    {
+      "t": "Eventually",
+      "s": 76.14,
+      "e": 76.48,
+      "sid": "s21"
+    },
+    {
+      "t": "Bitcoin",
+      "s": 76.48,
+      "e": 77.18,
+      "sid": "s21"
+    },
+    {
+      "t": "evolved",
+      "s": 77.18,
+      "e": 77.58,
+      "sid": "s21"
+    },
+    {
+      "t": "beyond",
+      "s": 77.58,
+      "e": 78.08,
+      "sid": "s21"
+    },
+    {
+      "t": "an",
+      "s": 78.08,
+      "e": 78.34,
+      "sid": "s21"
+    },
+    {
+      "t": "internet",
+      "s": 78.34,
+      "e": 78.56,
+      "sid": "s21"
+    },
+    {
+      "t": "experiment",
+      "s": 78.56,
+      "e": 79.12,
+      "sid": "s21"
+    },
+    {
+      "t": "Some",
+      "s": 79.7,
+      "e": 79.92,
+      "sid": "s22"
+    },
+    {
+      "t": "investors",
+      "s": 79.92,
+      "e": 80.32,
+      "sid": "s22"
+    },
+    {
+      "t": "started",
+      "s": 80.32,
+      "e": 80.7,
+      "sid": "s22"
+    },
+    {
+      "t": "viewing",
+      "s": 80.7,
+      "e": 80.98,
+      "sid": "s22"
+    },
+    {
+      "t": "it",
+      "s": 80.98,
+      "e": 81.18,
+      "sid": "s22"
+    },
+    {
+      "t": "as",
+      "s": 81.18,
+      "e": 81.36,
+      "sid": "s22"
+    },
+    {
+      "t": "digital",
+      "s": 81.36,
+      "e": 81.68,
+      "sid": "s22"
+    },
+    {
+      "t": "gold",
+      "s": 81.68,
+      "e": 82.1,
+      "sid": "s22"
+    },
+    {
+      "t": "while",
+      "s": 82.45,
+      "e": 82.58,
+      "sid": "s22"
+    },
+    {
+      "t": "others",
+      "s": 82.58,
+      "e": 82.86,
+      "sid": "s22"
+    },
+    {
+      "t": "saw",
+      "s": 82.86,
+      "e": 83.18,
+      "sid": "s22"
+    },
+    {
+      "t": "it",
+      "s": 83.18,
+      "e": 83.28,
+      "sid": "s22"
+    },
+    {
+      "t": "as",
+      "s": 83.28,
+      "e": 83.42,
+      "sid": "s22"
+    },
+    {
+      "t": "an",
+      "s": 83.42,
+      "e": 83.52,
+      "sid": "s22"
+    },
+    {
+      "t": "alternative",
+      "s": 83.52,
+      "e": 83.9,
+      "sid": "s22"
+    },
+    {
+      "t": "to",
+      "s": 83.9,
+      "e": 84.22,
+      "sid": "s22"
+    },
+    {
+      "t": "traditional",
+      "s": 84.22,
+      "e": 84.74,
+      "sid": "s22"
+    },
+    {
+      "t": "financial",
+      "s": 84.74,
+      "e": 85.12,
+      "sid": "s22"
+    },
+    {
+      "t": "systems",
+      "s": 85.12,
+      "e": 85.78,
+      "sid": "s22"
+    },
+    {
+      "t": "In",
+      "s": 86.323,
+      "e": 86.4,
+      "sid": "s23"
+    },
+    {
+      "t": "twenty",
+      "s": 86.4,
+      "e": 86.746,
+      "sid": "s23"
+    },
+    {
+      "t": "twenty",
+      "s": 86.746,
+      "e": 87.148,
+      "sid": "s23"
+    },
+    {
+      "t": "four",
+      "s": 87.148,
+      "e": 87.837,
+      "sid": "s23"
+    },
+    {
+      "t": "US",
+      "s": 87.837,
+      "e": 88.02,
+      "sid": "s23"
+    },
+    {
+      "t": "regulators",
+      "s": 88.02,
+      "e": 88.32,
+      "sid": "s23"
+    },
+    {
+      "t": "approved",
+      "s": 88.32,
+      "e": 88.96,
+      "sid": "s23"
+    },
+    {
+      "t": "spot",
+      "s": 88.96,
+      "e": 89.32,
+      "sid": "s23"
+    },
+    {
+      "t": "Bitcoin",
+      "s": 89.32,
+      "e": 89.8,
+      "sid": "s23"
+    },
+    {
+      "t": "exchange-traded",
+      "s": 89.8,
+      "e": 90.18,
+      "sid": "s23"
+    },
+    {
+      "t": "products",
+      "s": 90.52,
+      "e": 91.04,
+      "sid": "s23"
+    },
+    {
+      "t": "bringing",
+      "s": 91.412,
+      "e": 91.54,
+      "sid": "s23"
+    },
+    {
+      "t": "it",
+      "s": 91.54,
+      "e": 91.82,
+      "sid": "s23"
+    },
+    {
+      "t": "further",
+      "s": 91.82,
+      "e": 92.04,
+      "sid": "s23"
+    },
+    {
+      "t": "into",
+      "s": 92.04,
+      "e": 92.34,
+      "sid": "s23"
+    },
+    {
+      "t": "mainstream",
+      "s": 92.34,
+      "e": 92.7,
+      "sid": "s23"
+    },
+    {
+      "t": "finance",
+      "s": 92.7,
+      "e": 93.26,
+      "sid": "s23"
+    },
+    {
+      "t": "But",
+      "s": 93.66,
+      "e": 93.7,
+      "sid": "s24"
+    },
+    {
+      "t": "here's",
+      "s": 93.7,
+      "e": 93.94,
+      "sid": "s24"
+    },
+    {
+      "t": "the",
+      "s": 93.94,
+      "e": 94.04,
+      "sid": "s24"
+    },
+    {
+      "t": "interesting",
+      "s": 94.04,
+      "e": 94.36,
+      "sid": "s24"
+    },
+    {
+      "t": "part",
+      "s": 94.36,
+      "e": 94.76,
+      "sid": "s24"
+    },
+    {
+      "t": "Scarcity",
+      "s": 95.56,
+      "e": 95.78,
+      "sid": "s25"
+    },
+    {
+      "t": "alone",
+      "s": 95.78,
+      "e": 96.26,
+      "sid": "s25"
+    },
+    {
+      "t": "doesn't",
+      "s": 96.26,
+      "e": 96.88,
+      "sid": "s25"
+    },
+    {
+      "t": "create",
+      "s": 96.88,
+      "e": 97.16,
+      "sid": "s25"
+    },
+    {
+      "t": "value",
+      "s": 97.16,
+      "e": 97.64,
+      "sid": "s25"
+    },
+    {
+      "t": "Bitcoin",
+      "s": 98.42,
+      "e": 98.72,
+      "sid": "s26"
+    },
+    {
+      "t": "needed",
+      "s": 98.72,
+      "e": 99.02,
+      "sid": "s26"
+    },
+    {
+      "t": "something",
+      "s": 99.02,
+      "e": 99.36,
+      "sid": "s26"
+    },
+    {
+      "t": "else",
+      "s": 99.36,
+      "e": 99.66,
+      "sid": "s26"
+    },
+    {
+      "t": "as",
+      "s": 99.66,
+      "e": 99.8,
+      "sid": "s26"
+    },
+    {
+      "t": "well",
+      "s": 99.8,
+      "e": 100.14,
+      "sid": "s26"
+    },
+    {
+      "t": "people",
+      "s": 100.647,
+      "e": 100.84,
+      "sid": "s26"
+    },
+    {
+      "t": "willing",
+      "s": 100.84,
+      "e": 101.14,
+      "sid": "s26"
+    },
+    {
+      "t": "to",
+      "s": 101.14,
+      "e": 101.32,
+      "sid": "s26"
+    },
+    {
+      "t": "believe",
+      "s": 101.32,
+      "e": 101.6,
+      "sid": "s26"
+    },
+    {
+      "t": "in",
+      "s": 101.6,
+      "e": 101.78,
+      "sid": "s26"
+    },
+    {
+      "t": "it",
+      "s": 101.78,
+      "e": 102.02,
+      "sid": "s26"
+    },
+    {
+      "t": "use",
+      "s": 102.34,
+      "e": 102.52,
+      "sid": "s26"
+    },
+    {
+      "t": "it",
+      "s": 102.52,
+      "e": 102.78,
+      "sid": "s26"
+    },
+    {
+      "t": "and",
+      "s": 103.006,
+      "e": 103.12,
+      "sid": "s26"
+    },
+    {
+      "t": "pay",
+      "s": 103.12,
+      "e": 103.3,
+      "sid": "s26"
+    },
+    {
+      "t": "for",
+      "s": 103.3,
+      "e": 103.54,
+      "sid": "s26"
+    },
+    {
+      "t": "it",
+      "s": 103.54,
+      "e": 103.84,
+      "sid": "s26"
+    },
+    {
+      "t": "So",
+      "s": 104.32,
+      "e": 104.5,
+      "sid": "s27"
+    },
+    {
+      "t": "was",
+      "s": 104.926,
+      "e": 105.06,
+      "sid": "s27"
+    },
+    {
+      "t": "Bitcoin",
+      "s": 105.06,
+      "e": 105.48,
+      "sid": "s27"
+    },
+    {
+      "t": "a",
+      "s": 105.48,
+      "e": 105.68,
+      "sid": "s27"
+    },
+    {
+      "t": "financial",
+      "s": 105.68,
+      "e": 106.1,
+      "sid": "s27"
+    },
+    {
+      "t": "revolution",
+      "s": 106.1,
+      "e": 106.66,
+      "sid": "s27"
+    },
+    {
+      "t": "or",
+      "s": 107.064,
+      "e": 107.14,
+      "sid": "s27"
+    },
+    {
+      "t": "one",
+      "s": 107.14,
+      "e": 107.3,
+      "sid": "s27"
+    },
+    {
+      "t": "of",
+      "s": 107.3,
+      "e": 107.46,
+      "sid": "s27"
+    },
+    {
+      "t": "history's",
+      "s": 107.46,
+      "e": 107.94,
+      "sid": "s27"
+    },
+    {
+      "t": "biggest",
+      "s": 107.94,
+      "e": 108.34,
+      "sid": "s27"
+    },
+    {
+      "t": "speculative",
+      "s": 108.34,
+      "e": 108.92,
+      "sid": "s27"
+    },
+    {
+      "t": "bets",
+      "s": 108.92,
+      "e": 109.32,
+      "sid": "s27"
+    },
+    {
+      "t": "Follow",
+      "s": 109.919,
+      "e": 110.22,
+      "sid": "s28"
+    },
+    {
+      "t": "CapitalCode",
+      "s": 110.22,
+      "e": 110.64,
+      "sid": "s28"
+    },
+    {
+      "t": "for",
+      "s": 110.94,
+      "e": 111.14,
+      "sid": "s28"
+    },
+    {
+      "t": "more",
+      "s": 111.14,
+      "e": 111.4,
+      "sid": "s28"
+    },
+    {
+      "t": "valuable",
+      "s": 111.4,
+      "e": 111.86,
+      "sid": "s28"
+    },
+    {
+      "t": "insights",
+      "s": 111.86,
+      "e": 112.34,
+      "sid": "s28"
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "text": "Imagine buying something / for *practically nothing,* / only for it to become worth / *thousands of dollars* / years later.",
+      "chapter": "the big question"
+    },
+    {
+      "id": "s2",
+      "text": "That's *Bitcoin's story.*"
+    },
+    {
+      "id": "s3",
+      "text": "But how did an / *internet experiment* / become a / *global financial asset?*"
+    },
+    {
+      "id": "s4",
+      "text": "It started in [*2008,*|two thousand eight,] / when an *anonymous creator* / known as *Satoshi Nakamoto* / introduced Bitcoin.",
+      "chapter": "the beginning"
+    },
+    {
+      "id": "s5",
+      "text": "*The idea?*"
+    },
+    {
+      "id": "s6",
+      "text": "A *digital currency* / that allowed people / to send money *directly* / to each other / without *banks* / or central authorities."
+    },
+    {
+      "id": "s7",
+      "text": "Bitcoin *officially launched* / in [2009,|two thousand nine,] / but initially, / *almost nobody* cared."
+    },
+    {
+      "id": "s8",
+      "text": "It had no *established market,* / little adoption, / and almost no / *real-world value.*"
+    },
+    {
+      "id": "s9",
+      "text": "Then came / [*May 2010.*|May twenty ten.]",
+      "chapter": "two pizzas"
+    },
+    {
+      "id": "s10",
+      "text": "A programmer named / *Laszlo Hanyecz* / exchanged [*10,000 Bitcoin*|ten thousand Bitcoin] / for *two pizzas,* / worth around [*$41*|forty one dollars] / at the time."
+    },
+    {
+      "id": "s11",
+      "text": "Why was this *important?*"
+    },
+    {
+      "id": "s12",
+      "text": "It demonstrated that people / were willing to exchange / *real goods* for Bitcoin, / giving it one of its earliest / *real-world price* references."
+    },
+    {
+      "id": "s13",
+      "text": "So *what changed?*",
+      "chapter": "what changed"
+    },
+    {
+      "id": "s14",
+      "text": "Three *major factors.*"
+    },
+    {
+      "id": "s15",
+      "text": "First, *demand increased.*"
+    },
+    {
+      "id": "s16",
+      "text": "More people / *discovered* Bitcoin / and started *buying* / and *trading* it."
+    },
+    {
+      "id": "s17",
+      "text": "Second, *supply was limited.*"
+    },
+    {
+      "id": "s18",
+      "text": "Bitcoin has a *maximum supply* / of [*21 million*|twenty one million] coins, / creating *scarcity.*"
+    },
+    {
+      "id": "s19",
+      "text": "Third, *adoption expanded.*"
+    },
+    {
+      "id": "s20",
+      "text": "*Exchanges* made Bitcoin / easier to buy, / while *businesses* / and *institutional investors* / began taking it seriously."
+    },
+    {
+      "id": "s21",
+      "text": "Eventually, / Bitcoin evolved beyond / an *internet experiment.*",
+      "chapter": "global asset"
+    },
+    {
+      "id": "s22",
+      "text": "Some investors / started viewing it / as *digital gold,* / while others saw it / as an *alternative* / to traditional financial systems."
+    },
+    {
+      "id": "s23",
+      "text": "In [*2024,*|twenty twenty four,] / *US regulators* approved / *spot Bitcoin* / exchange-traded products, / bringing it further / into *mainstream finance.*"
+    },
+    {
+      "id": "s24",
+      "text": "But here's the / *interesting part.*",
+      "chapter": "what gives it value"
+    },
+    {
+      "id": "s25",
+      "text": "*Scarcity alone* / doesn't create value."
+    },
+    {
+      "id": "s26",
+      "text": "Bitcoin needed / *something else* as well, / people willing to / *believe in it,* / *use it,* and *pay for it.*"
+    },
+    {
+      "id": "s27",
+      "text": "So, was Bitcoin / a *financial revolution* / or one of history's biggest / *speculative bets?*"
+    },
+    {
+      "id": "s28",
+      "text": "Follow *CapitalCode* / for more *valuable insights.*"
+    }
+  ]
+}

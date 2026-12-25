@@ -1,0 +1,1289 @@
+{
+  "job": "temp/jobs/20261214-2038_why-looking-rich-is-keeping-you-poor",
+  "voice": "ink/lookrich/voice.wav",
+  "frames": 2029,
+  "words": [
+    {
+      "t": "That",
+      "s": 0,
+      "e": 0.14,
+      "sid": "s1"
+    },
+    {
+      "t": "expensive",
+      "s": 0.14,
+      "e": 0.66,
+      "sid": "s1"
+    },
+    {
+      "t": "lifestyle",
+      "s": 0.66,
+      "e": 1.2,
+      "sid": "s1"
+    },
+    {
+      "t": "you're",
+      "s": 1.2,
+      "e": 1.44,
+      "sid": "s1"
+    },
+    {
+      "t": "showing",
+      "s": 1.44,
+      "e": 1.68,
+      "sid": "s1"
+    },
+    {
+      "t": "off",
+      "s": 1.68,
+      "e": 2.04,
+      "sid": "s1"
+    },
+    {
+      "t": "might",
+      "s": 2.04,
+      "e": 2.46,
+      "sid": "s1"
+    },
+    {
+      "t": "be",
+      "s": 2.46,
+      "e": 2.62,
+      "sid": "s1"
+    },
+    {
+      "t": "the",
+      "s": 2.62,
+      "e": 2.76,
+      "sid": "s1"
+    },
+    {
+      "t": "exact",
+      "s": 2.76,
+      "e": 3.1,
+      "sid": "s1"
+    },
+    {
+      "t": "reason",
+      "s": 3.1,
+      "e": 3.44,
+      "sid": "s1"
+    },
+    {
+      "t": "you",
+      "s": 3.44,
+      "e": 3.68,
+      "sid": "s1"
+    },
+    {
+      "t": "can't",
+      "s": 3.68,
+      "e": 4.04,
+      "sid": "s1"
+    },
+    {
+      "t": "afford",
+      "s": 4.04,
+      "e": 4.24,
+      "sid": "s1"
+    },
+    {
+      "t": "the",
+      "s": 4.24,
+      "e": 4.42,
+      "sid": "s1"
+    },
+    {
+      "t": "life",
+      "s": 4.42,
+      "e": 4.64,
+      "sid": "s1"
+    },
+    {
+      "t": "you",
+      "s": 4.64,
+      "e": 4.82,
+      "sid": "s1"
+    },
+    {
+      "t": "actually",
+      "s": 4.82,
+      "e": 5.18,
+      "sid": "s1"
+    },
+    {
+      "t": "want",
+      "s": 5.18,
+      "e": 5.56,
+      "sid": "s1"
+    },
+    {
+      "t": "The",
+      "s": 6.128,
+      "e": 6.2,
+      "sid": "s2"
+    },
+    {
+      "t": "designer",
+      "s": 6.2,
+      "e": 6.48,
+      "sid": "s2"
+    },
+    {
+      "t": "clothes",
+      "s": 6.48,
+      "e": 6.94,
+      "sid": "s2"
+    },
+    {
+      "t": "the",
+      "s": 7.421,
+      "e": 7.52,
+      "sid": "s2"
+    },
+    {
+      "t": "expensive",
+      "s": 7.52,
+      "e": 7.9,
+      "sid": "s2"
+    },
+    {
+      "t": "car",
+      "s": 7.9,
+      "e": 8.38,
+      "sid": "s2"
+    },
+    {
+      "t": "the",
+      "s": 8.853,
+      "e": 8.94,
+      "sid": "s2"
+    },
+    {
+      "t": "latest",
+      "s": 8.94,
+      "e": 9.26,
+      "sid": "s2"
+    },
+    {
+      "t": "iPhone",
+      "s": 9.26,
+      "e": 9.76,
+      "sid": "s2"
+    },
+    {
+      "t": "the",
+      "s": 10.313,
+      "e": 10.4,
+      "sid": "s2"
+    },
+    {
+      "t": "luxury",
+      "s": 10.4,
+      "e": 10.74,
+      "sid": "s2"
+    },
+    {
+      "t": "vacations",
+      "s": 10.74,
+      "e": 11.3,
+      "sid": "s2"
+    },
+    {
+      "t": "From",
+      "s": 12.055,
+      "e": 12.16,
+      "sid": "s3"
+    },
+    {
+      "t": "the",
+      "s": 12.16,
+      "e": 12.28,
+      "sid": "s3"
+    },
+    {
+      "t": "outside",
+      "s": 12.28,
+      "e": 12.74,
+      "sid": "s3"
+    },
+    {
+      "t": "it",
+      "s": 12.98,
+      "e": 13.22,
+      "sid": "s3"
+    },
+    {
+      "t": "looks",
+      "s": 13.22,
+      "e": 13.38,
+      "sid": "s3"
+    },
+    {
+      "t": "like",
+      "s": 13.38,
+      "e": 13.58,
+      "sid": "s3"
+    },
+    {
+      "t": "you've",
+      "s": 13.58,
+      "e": 13.78,
+      "sid": "s3"
+    },
+    {
+      "t": "made",
+      "s": 13.78,
+      "e": 13.98,
+      "sid": "s3"
+    },
+    {
+      "t": "it",
+      "s": 13.98,
+      "e": 14.4,
+      "sid": "s3"
+    },
+    {
+      "t": "But",
+      "s": 14.715,
+      "e": 14.8,
+      "sid": "s4"
+    },
+    {
+      "t": "here's",
+      "s": 14.8,
+      "e": 15.02,
+      "sid": "s4"
+    },
+    {
+      "t": "what",
+      "s": 15.02,
+      "e": 15.16,
+      "sid": "s4"
+    },
+    {
+      "t": "most",
+      "s": 15.16,
+      "e": 15.42,
+      "sid": "s4"
+    },
+    {
+      "t": "people",
+      "s": 15.42,
+      "e": 15.68,
+      "sid": "s4"
+    },
+    {
+      "t": "don't",
+      "s": 15.68,
+      "e": 16.04,
+      "sid": "s4"
+    },
+    {
+      "t": "realize",
+      "s": 16.04,
+      "e": 16.44,
+      "sid": "s4"
+    },
+    {
+      "t": "Looking",
+      "s": 17.1,
+      "e": 17.36,
+      "sid": "s5"
+    },
+    {
+      "t": "rich",
+      "s": 17.36,
+      "e": 17.66,
+      "sid": "s5"
+    },
+    {
+      "t": "and",
+      "s": 17.66,
+      "e": 18.08,
+      "sid": "s5"
+    },
+    {
+      "t": "actually",
+      "s": 18.08,
+      "e": 18.44,
+      "sid": "s5"
+    },
+    {
+      "t": "becoming",
+      "s": 18.44,
+      "e": 18.84,
+      "sid": "s5"
+    },
+    {
+      "t": "rich",
+      "s": 18.84,
+      "e": 19.28,
+      "sid": "s5"
+    },
+    {
+      "t": "often",
+      "s": 19.28,
+      "e": 19.74,
+      "sid": "s5"
+    },
+    {
+      "t": "require",
+      "s": 19.74,
+      "e": 20.2,
+      "sid": "s5"
+    },
+    {
+      "t": "opposite",
+      "s": 20.2,
+      "e": 20.72,
+      "sid": "s5"
+    },
+    {
+      "t": "financial",
+      "s": 20.72,
+      "e": 21.2,
+      "sid": "s5"
+    },
+    {
+      "t": "decisions",
+      "s": 21.2,
+      "e": 21.74,
+      "sid": "s5"
+    },
+    {
+      "t": "Every",
+      "s": 22.477,
+      "e": 22.66,
+      "sid": "s6"
+    },
+    {
+      "t": "time",
+      "s": 22.66,
+      "e": 22.84,
+      "sid": "s6"
+    },
+    {
+      "t": "you",
+      "s": 22.84,
+      "e": 23,
+      "sid": "s6"
+    },
+    {
+      "t": "spend",
+      "s": 23,
+      "e": 23.2,
+      "sid": "s6"
+    },
+    {
+      "t": "money",
+      "s": 23.2,
+      "e": 23.46,
+      "sid": "s6"
+    },
+    {
+      "t": "trying",
+      "s": 23.46,
+      "e": 23.74,
+      "sid": "s6"
+    },
+    {
+      "t": "to",
+      "s": 23.74,
+      "e": 23.88,
+      "sid": "s6"
+    },
+    {
+      "t": "look",
+      "s": 23.88,
+      "e": 24.02,
+      "sid": "s6"
+    },
+    {
+      "t": "successful",
+      "s": 24.02,
+      "e": 24.6,
+      "sid": "s6"
+    },
+    {
+      "t": "you're",
+      "s": 25.04,
+      "e": 25.34,
+      "sid": "s6"
+    },
+    {
+      "t": "giving",
+      "s": 25.34,
+      "e": 25.5,
+      "sid": "s6"
+    },
+    {
+      "t": "up",
+      "s": 25.5,
+      "e": 25.7,
+      "sid": "s6"
+    },
+    {
+      "t": "money",
+      "s": 25.7,
+      "e": 25.96,
+      "sid": "s6"
+    },
+    {
+      "t": "that",
+      "s": 25.96,
+      "e": 26.16,
+      "sid": "s6"
+    },
+    {
+      "t": "could",
+      "s": 26.16,
+      "e": 26.3,
+      "sid": "s6"
+    },
+    {
+      "t": "be",
+      "s": 26.3,
+      "e": 26.46,
+      "sid": "s6"
+    },
+    {
+      "t": "building",
+      "s": 26.46,
+      "e": 26.72,
+      "sid": "s6"
+    },
+    {
+      "t": "your",
+      "s": 26.72,
+      "e": 26.96,
+      "sid": "s6"
+    },
+    {
+      "t": "actual",
+      "s": 26.96,
+      "e": 27.46,
+      "sid": "s6"
+    },
+    {
+      "t": "wealth",
+      "s": 27.46,
+      "e": 27.8,
+      "sid": "s6"
+    },
+    {
+      "t": "And",
+      "s": 27.8,
+      "e": 28.58,
+      "sid": "s7"
+    },
+    {
+      "t": "the",
+      "s": 28.58,
+      "e": 28.68,
+      "sid": "s7"
+    },
+    {
+      "t": "irony",
+      "s": 28.68,
+      "e": 28.96,
+      "sid": "s7"
+    },
+    {
+      "t": "The",
+      "s": 29.5,
+      "e": 29.62,
+      "sid": "s8"
+    },
+    {
+      "t": "more",
+      "s": 29.62,
+      "e": 29.78,
+      "sid": "s8"
+    },
+    {
+      "t": "you",
+      "s": 29.78,
+      "e": 29.94,
+      "sid": "s8"
+    },
+    {
+      "t": "spend",
+      "s": 29.94,
+      "e": 30.18,
+      "sid": "s8"
+    },
+    {
+      "t": "trying",
+      "s": 30.18,
+      "e": 30.46,
+      "sid": "s8"
+    },
+    {
+      "t": "to",
+      "s": 30.46,
+      "e": 30.64,
+      "sid": "s8"
+    },
+    {
+      "t": "look",
+      "s": 30.64,
+      "e": 30.8,
+      "sid": "s8"
+    },
+    {
+      "t": "like",
+      "s": 30.8,
+      "e": 31,
+      "sid": "s8"
+    },
+    {
+      "t": "you've",
+      "s": 31,
+      "e": 31.24,
+      "sid": "s8"
+    },
+    {
+      "t": "made",
+      "s": 31.24,
+      "e": 31.38,
+      "sid": "s8"
+    },
+    {
+      "t": "it",
+      "s": 31.38,
+      "e": 31.68,
+      "sid": "s8"
+    },
+    {
+      "t": "the",
+      "s": 31.9,
+      "e": 32.12,
+      "sid": "s8"
+    },
+    {
+      "t": "longer",
+      "s": 32.12,
+      "e": 32.46,
+      "sid": "s8"
+    },
+    {
+      "t": "it",
+      "s": 32.46,
+      "e": 32.7,
+      "sid": "s8"
+    },
+    {
+      "t": "might",
+      "s": 32.7,
+      "e": 32.88,
+      "sid": "s8"
+    },
+    {
+      "t": "take",
+      "s": 32.88,
+      "e": 33.12,
+      "sid": "s8"
+    },
+    {
+      "t": "you",
+      "s": 33.12,
+      "e": 33.26,
+      "sid": "s8"
+    },
+    {
+      "t": "to",
+      "s": 33.26,
+      "e": 33.42,
+      "sid": "s8"
+    },
+    {
+      "t": "actually",
+      "s": 33.42,
+      "e": 33.78,
+      "sid": "s8"
+    },
+    {
+      "t": "make",
+      "s": 33.78,
+      "e": 34.06,
+      "sid": "s8"
+    },
+    {
+      "t": "it",
+      "s": 34.06,
+      "e": 34.36,
+      "sid": "s8"
+    },
+    {
+      "t": "You're",
+      "s": 34.88,
+      "e": 35.06,
+      "sid": "s9"
+    },
+    {
+      "t": "funding",
+      "s": 35.06,
+      "e": 35.36,
+      "sid": "s9"
+    },
+    {
+      "t": "the",
+      "s": 35.36,
+      "e": 35.64,
+      "sid": "s9"
+    },
+    {
+      "t": "appearance",
+      "s": 35.64,
+      "e": 36,
+      "sid": "s9"
+    },
+    {
+      "t": "of",
+      "s": 36,
+      "e": 36.26,
+      "sid": "s9"
+    },
+    {
+      "t": "wealth",
+      "s": 36.26,
+      "e": 36.62,
+      "sid": "s9"
+    },
+    {
+      "t": "instead",
+      "s": 36.62,
+      "e": 37.14,
+      "sid": "s9"
+    },
+    {
+      "t": "of",
+      "s": 37.14,
+      "e": 37.32,
+      "sid": "s9"
+    },
+    {
+      "t": "building",
+      "s": 37.32,
+      "e": 37.54,
+      "sid": "s9"
+    },
+    {
+      "t": "the",
+      "s": 37.54,
+      "e": 37.8,
+      "sid": "s9"
+    },
+    {
+      "t": "real",
+      "s": 37.8,
+      "e": 38.06,
+      "sid": "s9"
+    },
+    {
+      "t": "thing",
+      "s": 38.06,
+      "e": 38.42,
+      "sid": "s9"
+    },
+    {
+      "t": "Imagine",
+      "s": 38.76,
+      "e": 39.02,
+      "sid": "s10"
+    },
+    {
+      "t": "having",
+      "s": 39.02,
+      "e": 39.52,
+      "sid": "s10"
+    },
+    {
+      "t": "enough",
+      "s": 39.52,
+      "e": 39.88,
+      "sid": "s10"
+    },
+    {
+      "t": "money",
+      "s": 39.88,
+      "e": 40.18,
+      "sid": "s10"
+    },
+    {
+      "t": "to",
+      "s": 40.18,
+      "e": 40.38,
+      "sid": "s10"
+    },
+    {
+      "t": "travel",
+      "s": 40.38,
+      "e": 40.74,
+      "sid": "s10"
+    },
+    {
+      "t": "whenever",
+      "s": 40.74,
+      "e": 41.16,
+      "sid": "s10"
+    },
+    {
+      "t": "you",
+      "s": 41.16,
+      "e": 41.5,
+      "sid": "s10"
+    },
+    {
+      "t": "want",
+      "s": 41.5,
+      "e": 41.8,
+      "sid": "s10"
+    },
+    {
+      "t": "leave",
+      "s": 42.16,
+      "e": 42.32,
+      "sid": "s10"
+    },
+    {
+      "t": "a",
+      "s": 42.32,
+      "e": 42.48,
+      "sid": "s10"
+    },
+    {
+      "t": "job",
+      "s": 42.48,
+      "e": 42.66,
+      "sid": "s10"
+    },
+    {
+      "t": "you",
+      "s": 42.66,
+      "e": 42.88,
+      "sid": "s10"
+    },
+    {
+      "t": "hate",
+      "s": 42.88,
+      "e": 43.16,
+      "sid": "s10"
+    },
+    {
+      "t": "or",
+      "s": 43.497,
+      "e": 43.58,
+      "sid": "s10"
+    },
+    {
+      "t": "living",
+      "s": 43.58,
+      "e": 43.84,
+      "sid": "s10"
+    },
+    {
+      "t": "the",
+      "s": 43.84,
+      "e": 44.08,
+      "sid": "s10"
+    },
+    {
+      "t": "lifestyle",
+      "s": 44.08,
+      "e": 44.52,
+      "sid": "s10"
+    },
+    {
+      "t": "that",
+      "s": 44.52,
+      "e": 44.74,
+      "sid": "s10"
+    },
+    {
+      "t": "you",
+      "s": 44.74,
+      "e": 44.88,
+      "sid": "s10"
+    },
+    {
+      "t": "want",
+      "s": 44.88,
+      "e": 45.2,
+      "sid": "s10"
+    },
+    {
+      "t": "without",
+      "s": 45.2,
+      "e": 45.66,
+      "sid": "s10"
+    },
+    {
+      "t": "having",
+      "s": 45.66,
+      "e": 45.94,
+      "sid": "s10"
+    },
+    {
+      "t": "to",
+      "s": 45.94,
+      "e": 46.1,
+      "sid": "s10"
+    },
+    {
+      "t": "worry",
+      "s": 46.1,
+      "e": 46.26,
+      "sid": "s10"
+    },
+    {
+      "t": "about",
+      "s": 46.26,
+      "e": 46.52,
+      "sid": "s10"
+    },
+    {
+      "t": "the",
+      "s": 46.52,
+      "e": 46.68,
+      "sid": "s10"
+    },
+    {
+      "t": "bill",
+      "s": 46.68,
+      "e": 46.9,
+      "sid": "s10"
+    },
+    {
+      "t": "That's",
+      "s": 47.61,
+      "e": 47.86,
+      "sid": "s11"
+    },
+    {
+      "t": "what",
+      "s": 47.86,
+      "e": 47.96,
+      "sid": "s11"
+    },
+    {
+      "t": "real",
+      "s": 47.96,
+      "e": 48.24,
+      "sid": "s11"
+    },
+    {
+      "t": "wealth",
+      "s": 48.24,
+      "e": 48.52,
+      "sid": "s11"
+    },
+    {
+      "t": "looks",
+      "s": 48.52,
+      "e": 48.74,
+      "sid": "s11"
+    },
+    {
+      "t": "like",
+      "s": 48.74,
+      "e": 49.18,
+      "sid": "s11"
+    },
+    {
+      "t": "Not",
+      "s": 49.471,
+      "e": 49.6,
+      "sid": "s12"
+    },
+    {
+      "t": "a",
+      "s": 49.6,
+      "e": 49.72,
+      "sid": "s12"
+    },
+    {
+      "t": "designer",
+      "s": 49.72,
+      "e": 50.06,
+      "sid": "s12"
+    },
+    {
+      "t": "logo",
+      "s": 50.06,
+      "e": 50.34,
+      "sid": "s12"
+    },
+    {
+      "t": "Not",
+      "s": 51,
+      "e": 51.12,
+      "sid": "s12"
+    },
+    {
+      "t": "an",
+      "s": 51.12,
+      "e": 51.24,
+      "sid": "s12"
+    },
+    {
+      "t": "expensive",
+      "s": 51.24,
+      "e": 51.6,
+      "sid": "s12"
+    },
+    {
+      "t": "car",
+      "s": 51.6,
+      "e": 52.02,
+      "sid": "s12"
+    },
+    {
+      "t": "Not",
+      "s": 52.665,
+      "e": 52.8,
+      "sid": "s12"
+    },
+    {
+      "t": "strangers",
+      "s": 52.8,
+      "e": 53.26,
+      "sid": "s12"
+    },
+    {
+      "t": "thinking",
+      "s": 53.26,
+      "e": 53.54,
+      "sid": "s12"
+    },
+    {
+      "t": "you've",
+      "s": 53.54,
+      "e": 53.88,
+      "sid": "s12"
+    },
+    {
+      "t": "made",
+      "s": 53.88,
+      "e": 54.04,
+      "sid": "s12"
+    },
+    {
+      "t": "it",
+      "s": 54.04,
+      "e": 54.26,
+      "sid": "s12"
+    },
+    {
+      "t": "The",
+      "s": 54.54,
+      "e": 54.78,
+      "sid": "s13"
+    },
+    {
+      "t": "goal",
+      "s": 54.78,
+      "e": 54.96,
+      "sid": "s13"
+    },
+    {
+      "t": "isn't",
+      "s": 54.96,
+      "e": 55.34,
+      "sid": "s13"
+    },
+    {
+      "t": "to",
+      "s": 55.34,
+      "e": 55.52,
+      "sid": "s13"
+    },
+    {
+      "t": "look",
+      "s": 55.52,
+      "e": 55.7,
+      "sid": "s13"
+    },
+    {
+      "t": "like",
+      "s": 55.7,
+      "e": 55.88,
+      "sid": "s13"
+    },
+    {
+      "t": "you",
+      "s": 55.88,
+      "e": 56.04,
+      "sid": "s13"
+    },
+    {
+      "t": "have",
+      "s": 56.04,
+      "e": 56.2,
+      "sid": "s13"
+    },
+    {
+      "t": "money",
+      "s": 56.2,
+      "e": 56.5,
+      "sid": "s13"
+    },
+    {
+      "t": "It's",
+      "s": 56.5,
+      "e": 57.2,
+      "sid": "s14"
+    },
+    {
+      "t": "to",
+      "s": 57.2,
+      "e": 57.32,
+      "sid": "s14"
+    },
+    {
+      "t": "have",
+      "s": 57.32,
+      "e": 57.44,
+      "sid": "s14"
+    },
+    {
+      "t": "so",
+      "s": 57.44,
+      "e": 57.76,
+      "sid": "s14"
+    },
+    {
+      "t": "much",
+      "s": 57.76,
+      "e": 58,
+      "sid": "s14"
+    },
+    {
+      "t": "financial",
+      "s": 58,
+      "e": 58.4,
+      "sid": "s14"
+    },
+    {
+      "t": "freedom",
+      "s": 58.4,
+      "e": 58.84,
+      "sid": "s14"
+    },
+    {
+      "t": "that",
+      "s": 58.84,
+      "e": 59.1,
+      "sid": "s14"
+    },
+    {
+      "t": "you",
+      "s": 59.1,
+      "e": 59.24,
+      "sid": "s14"
+    },
+    {
+      "t": "don't",
+      "s": 59.24,
+      "e": 59.6,
+      "sid": "s14"
+    },
+    {
+      "t": "need",
+      "s": 59.6,
+      "e": 59.74,
+      "sid": "s14"
+    },
+    {
+      "t": "to",
+      "s": 59.74,
+      "e": 59.9,
+      "sid": "s14"
+    },
+    {
+      "t": "prove",
+      "s": 59.9,
+      "e": 60.12,
+      "sid": "s14"
+    },
+    {
+      "t": "it",
+      "s": 60.12,
+      "e": 60.4,
+      "sid": "s14"
+    },
+    {
+      "t": "Stop",
+      "s": 60.96,
+      "e": 61.12,
+      "sid": "s15"
+    },
+    {
+      "t": "funding",
+      "s": 61.12,
+      "e": 61.52,
+      "sid": "s15"
+    },
+    {
+      "t": "the",
+      "s": 61.52,
+      "e": 61.74,
+      "sid": "s15"
+    },
+    {
+      "t": "appearance",
+      "s": 61.74,
+      "e": 62.1,
+      "sid": "s15"
+    },
+    {
+      "t": "of",
+      "s": 62.1,
+      "e": 62.36,
+      "sid": "s15"
+    },
+    {
+      "t": "wealth",
+      "s": 62.36,
+      "e": 62.62,
+      "sid": "s15"
+    },
+    {
+      "t": "Start",
+      "s": 63.38,
+      "e": 63.54,
+      "sid": "s15"
+    },
+    {
+      "t": "building",
+      "s": 63.54,
+      "e": 63.78,
+      "sid": "s15"
+    },
+    {
+      "t": "the",
+      "s": 63.78,
+      "e": 64.02,
+      "sid": "s15"
+    },
+    {
+      "t": "real",
+      "s": 64.02,
+      "e": 64.3,
+      "sid": "s15"
+    },
+    {
+      "t": "thing",
+      "s": 64.3,
+      "e": 64.66,
+      "sid": "s15"
+    },
+    {
+      "t": "Follow",
+      "s": 65.36,
+      "e": 65.56,
+      "sid": "s16"
+    },
+    {
+      "t": "for",
+      "s": 65.56,
+      "e": 65.84,
+      "sid": "s16"
+    },
+    {
+      "t": "more",
+      "s": 65.84,
+      "e": 66.02,
+      "sid": "s16"
+    },
+    {
+      "t": "insights",
+      "s": 66.02,
+      "e": 66.4,
+      "sid": "s16"
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "text": "That expensive lifestyle you're showing off might be the exact reason you can't afford the life you actually want.",
+      "chapter": "the hook"
+    },
+    {
+      "id": "s2",
+      "text": "The designer clothes, the expensive car, the latest iPhone, the luxury vacations.",
+      "chapter": "the show"
+    },
+    {
+      "id": "s3",
+      "text": "From the outside, it looks like you've made it.",
+      "chapter": "the show"
+    },
+    {
+      "id": "s4",
+      "text": "But here's what most people don't realize.",
+      "chapter": "the show"
+    },
+    {
+      "id": "s5",
+      "text": "Looking rich and actually becoming rich often require opposite financial decisions.",
+      "chapter": "the reveal"
+    },
+    {
+      "id": "s6",
+      "text": "Every time you spend money trying to look successful, you're giving up money that could be building your actual wealth.",
+      "chapter": "the trade"
+    },
+    {
+      "id": "s7",
+      "text": "And the irony?",
+      "chapter": "the irony"
+    },
+    {
+      "id": "s8",
+      "text": "The more you spend trying to look like you've made it, the longer it might take you to actually make it.",
+      "chapter": "the irony"
+    },
+    {
+      "id": "s9",
+      "text": "You're funding the appearance of wealth instead of building the real thing.",
+      "chapter": "the irony"
+    },
+    {
+      "id": "s10",
+      "text": "Imagine having enough money to travel whenever you want, leave a job you hate, or living the lifestyle that you want without having to worry about the bill.",
+      "chapter": "real wealth"
+    },
+    {
+      "id": "s11",
+      "text": "That's what real wealth looks like.",
+      "chapter": "real wealth"
+    },
+    {
+      "id": "s12",
+      "text": "Not a designer logo. Not an expensive car. Not strangers thinking you've made it.",
+      "chapter": "not this"
+    },
+    {
+      "id": "s13",
+      "text": "The goal isn't to look like you have money.",
+      "chapter": "the goal"
+    },
+    {
+      "id": "s14",
+      "text": "It's to have so much financial freedom that you don't need to prove it.",
+      "chapter": "the goal"
+    },
+    {
+      "id": "s15",
+      "text": "Stop funding the appearance of wealth. Start building the real thing.",
+      "chapter": "the choice"
+    },
+    {
+      "id": "s16",
+      "text": "Follow for more insights.",
+      "chapter": "follow"
+    }
+  ]
+}

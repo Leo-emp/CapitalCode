@@ -1,6 +1,7 @@
 // # CLI: package — metadata check, 3 thumbnails (Shorts: 3 covers), captions, chapters, sources, review note → output/<kind>/<Title>_date_time/
 import { copyFileSync, existsSync, mkdirSync, statSync, writeFileSync } from 'node:fs'
-import { join } from 'node:path'
+import { basename, join } from 'node:path'
+import { COVERS } from '../../art/covers/index'
 import { ff } from '../audio'
 import { register } from '../cli'
 import { isDone, loadJob, markStep, readJson, writeJson } from '../jobs'
@@ -49,7 +50,8 @@ export const packageJob = async (dir: string, now = new Date()) => {
   // # Short: 1080×1920 covers drawn from the Short's own art (ThumbShort.tsx)
   const thumbs: string[] = []
   if (short) {
-    const timeline = readJson<Timeline>(join(dir, 'timeline.json'))
+    // # ink Shorts (2026-12-12) have no timeline.json: they only use drawn covers, so read it lazily
+    const timeline = existsSync(join(dir, 'timeline.json')) ? readJson<Timeline>(join(dir, 'timeline.json')) : ({} as Timeline)
     for (const [i, raw] of meta.thumbnails.entries()) {
       const spec = raw as Record<string, any>
       if (spec.cover) { thumbs.push(await drawnCover(dir, out, spec.cover, i)); continue }
@@ -73,16 +75,28 @@ export const packageJob = async (dir: string, now = new Date()) => {
       thumbs.push(jpg)
     }
 
+  // # long videos also get a separate Instagram Reel cover (owner 2026-11-13): a hand-made '<x>-ig' cover for this job,
+  // # else the automatic tall version of the first drawn cover (art/covers/igauto.tsx)
+  const first = (meta.thumbnails[0] as Record<string, any> | undefined)?.cover as string | undefined
+  if (!short && first) {
+    const hand = COVERS.find((c) => c.job === basename(dir) && c.id.endsWith('-ig'))
+    const igId = hand?.id ?? `${first}-ig`
+    const [png] = await renderStills('Cover', { id: igId }, [0], join(dir, 'thumbs'), 'ig_cover')
+    toJpeg(png, join(out, 'ig_cover.jpg'))
+  }
+
   const chapters = short ? [] : chapterLines(words, script)
   const sources = sourcesTxt(facts)
-  const description = [meta.description.trim(), chapters.length >= 3 ? `Chapters\n${chapters.join('\n')}` : '', sources.trim(),
-    'Educational content only — not financial advice.'].filter(Boolean).join('\n\n')
+  // # owner rule r90: never a "not financial advice" disclaimer line, in the video OR the description (removed 2026-11-17)
+  const description = [meta.description.trim(), chapters.length >= 3 ? `Chapters\n${chapters.join('\n')}` : '', sources.trim()].filter(Boolean).join('\n\n')
   writeFileSync(join(out, 'titles.txt'), meta.titles.map((t, i) => `${i + 1}. ${t}`).join('\n') + '\n')
   writeFileSync(join(out, 'description.txt'), description + '\n')
   writeFileSync(join(out, 'tags.txt'), meta.tags.join(', ') + '\n')
   writeFileSync(join(out, 'captions.srt'), captionsSrt(words, script))
   writeFileSync(join(out, 'sources.txt'), sources)
-  if (short) writeFileSync(join(out, 'captions_for_posting.txt'), `${meta.titles[0]}\n\n${meta.description.trim()}\n\n${meta.tags.map((t) => `#${t.replace(/\s+/g, '')}`).join(' ')}\n`)
+  // # owner 2026-12-08: posting caption = its own short story (relatable opener, the insight behind the video, one question,
+  // # "Follow us for more!"), never the video repeated; metadata.postCaption holds it, description is only the fallback
+  if (short) writeFileSync(join(out, 'captions_for_posting.txt'), `${meta.titles[0]}\n\n${(meta.postCaption ?? meta.description).trim()}\n\n${meta.tags.map((t) => `#${t.replace(/\s+/g, '')}`).join(' ')}\n`)
   writeFileSync(join(out, 'review_note.md'), [
     `# ${meta.titles[0]}`, '',
     `Thesis: ${script.thesis}`, `Area: ${script.area} · Format: ${script.format}`, '',
@@ -94,7 +108,7 @@ export const packageJob = async (dir: string, now = new Date()) => {
     })(),
     '## QA', qa ? `${JSON.stringify(qa.stats)} · flicker flags: ${qa.flags.length}` : 'not run', '',
     '## Upload checklist',
-    `- [ ] Pick a title (titles.txt) and ${short ? 'a cover (thumb_1..3.jpg, 1080×1920) — upload it in YouTube Studio on desktop (no A/B test for Shorts); post as a Short (vertical, under 3:00)' : 'a thumbnail (thumb_1..3.jpg) — A/B test with "Test & compare"'}`,
+    `- [ ] Pick a title (titles.txt) and ${short ? 'a cover (thumb_1..3.jpg, 1080×1920) — upload it in YouTube Studio on desktop (no A/B test for Shorts); post as a Short (vertical, under 3:00)' : 'a thumbnail (thumb_1..3.jpg) — A/B test with "Test & compare"; Instagram: ig_cover.jpg (1080×1920)'}`,
     '- [ ] Paste description.txt (chapters + sources included) and tags.txt',
     `- [ ] ${short ? 'Burned-in captions are in the video' : 'Upload captions.srt as English subtitles'}`,
     '- [ ] Altered/synthetic content: "No" (illustrated animation, no realistic people) — the voice is AI; mention it in the description if you prefer',
@@ -102,7 +116,8 @@ export const packageJob = async (dir: string, now = new Date()) => {
   ].join('\n'))
 
   // # history feeds the variety gate and the topic quota for later videos
-  const plan = readJson<PlanDoc>(join(dir, 'plan.json'))
+  // # ink Shorts have no plan.json → no scene/slide history entries
+  const plan: PlanDoc = existsSync(join(dir, 'plan.json')) ? readJson<PlanDoc>(join(dir, 'plan.json')) : ({ shots: [] } as unknown as PlanDoc)
   const hist = readHistory()
   hist.push({ job: dir, scenes: [...new Set(plan.shots.flatMap((s) => (s.kind === 'scene' ? [s.scene] : [])))],
     slides: [...new Set(plan.shots.flatMap((s) => (s.kind === 'slide' ? [s.slide] : [])))], area: script.area, format: script.format, kind: job.kind, title: meta.titles[0], date: now.toISOString() })
@@ -123,6 +138,8 @@ register('package', 'package <job>  — metadata.json → thumbnails, captions, 
     if (!t.cover) continue
     const cv = COVERS.find((x) => x.id === t.cover) ?? refuse(`unknown cover "${t.cover}"`)
     if ((cv.canvas === 'tall') !== short) refuse(`cover ${cv.id} is ${cv.canvas}, wrong shape for this video`)
+    // # v2 covers (owner 2026-11-13+) follow the newer rules (2–4 huge words, mascot optional) and are owner-reviewed, so the old gate (hero + 3–12 words) does not apply
+    if (cv.job === 'v2') continue
     const { problems } = checkCover(cv)
     if (problems.length) { for (const p of problems) console.log(`  - ${cv.id}: ${p}`); refuse(`cover ${cv.id} fails the cover gate`) }
   }

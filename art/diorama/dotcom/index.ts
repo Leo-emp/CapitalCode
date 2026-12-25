@@ -1,0 +1,15 @@
+// # all pieces of "How Bubbles Actually Work: The Dot-Com Crash and the AI Test" (dc- prefix; world "THE 1999 DESKTOP")
+import { DC_HOOK } from './hook'
+import { DC_BAKERY } from './bakery'
+import { DC_FRENZY } from './frenzy'
+import { DC_POP } from './pop'
+import { DC_NETSCAPE } from './netscape'
+import { DC_LOOP } from './loop'
+import { DC_PEAK } from './peak'
+import { DC_CRASH } from './crash'
+import { DC_FALL } from './fall'
+import { DC_SURVIVE } from './survive'
+import { DC_TEST1 } from './test1'
+import { DC_TEST2 } from './test2'
+import { DC_END } from './end'
+export const DOTCOM = [DC_HOOK, DC_BAKERY, DC_FRENZY, DC_POP, DC_NETSCAPE, DC_LOOP, DC_PEAK, DC_CRASH, DC_FALL, DC_SURVIVE, DC_TEST1, DC_TEST2, DC_END]

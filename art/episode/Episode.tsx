@@ -50,7 +50,7 @@ type RPiece = { id: string; kind: 'piece'; start: number; piece: string; mood?: 
 export type RShot = (RScene | RSlide | RVignette | RChapter | RBrand | RPiece) & { enter?: { zoomInto: string | { x: number; y: number } } }
 // # canvas: 'tall' = a 1080×1920 Short (pieces drawn for a phone, word-by-word captions); default wide 1920×1080
 export type EpisodeTimeline = { fps: number; durationInFrames: number; shots: { shot: RShot; from: number; to: number }[]; sfx: { name: string; t: number; volume: number }[]; speech?: [number, number][]; cues?: CueMap
-  canvas?: Canvas; captions?: CaptionChunk[] }
+  canvas?: Canvas; captions?: CaptionChunk[]; hardCuts?: boolean }
 export type EpisodeProps = { timeline: EpisodeTimeline; voice?: string; width?: number; height?: number }
 
 export const TRANSITION = 8 // # frames of zoom-through between shots
@@ -266,7 +266,9 @@ const ShotView: React.FC<{ s: RShot; f: number; from: number; to: number; speech
     const z = zoomIntoAt((f - to) / ZOOM_INTO, exitAt).outgoing
     return <AbsoluteFill style={{ transformOrigin: '0 0', transform: `translate(${z.tx}px, ${z.ty}px) scale(${z.k})` }}>{body}</AbsoluteFill>
   }
-  return <AbsoluteFill style={{ opacity: from === 0 || enterAt ? 1 : inP, transform: `scale(${from === 0 || enterAt ? 1 + 0.08 * outP : scale})` }}>{body}</AbsoluteFill>
+  // # owner 2026-11-16 ("i dont want zooms in zoom out"): cards only fade in, they never scale
+  void scale
+  return <AbsoluteFill style={{ opacity: from === 0 || enterAt ? 1 : inP }}>{body}</AbsoluteFill>
 }
 
 // # A diorama piece: its own stage and choreography in one 1920×1080 SVG, reading cue words by name
@@ -303,7 +305,8 @@ export const EpisodeFrame: React.FC<{ timeline: EpisodeTimeline; f: number }> = 
   const cues = timeline.cues ?? {}, canvas = timeline.canvas ?? 'wide', { w, h } = CANVAS[canvas]
   // # a piece that follows another piece comes in behind a zig-zag paper wipe (the reference's drawn transition):
   // # the paper covers the old picture in the last WIPE frames, the cut happens under it, then it uncovers the new one
-  const wipeOf = (i: number) => (i > 0 && sh[i].shot.kind === 'piece' && sh[i - 1].shot.kind === 'piece' ? sh[i].from : undefined)
+  // # plan.cuts 'hard' (owner 2026-12-06: "i dont want the transitions") turns the wipe off: pieces just cut
+  const wipeOf = (i: number) => (!timeline.hardCuts && i > 0 && sh[i].shot.kind === 'piece' && sh[i - 1].shot.kind === 'piece' ? sh[i].from : undefined)
   const wipes = sh.map((_, i) => wipeOf(i)).filter((x): x is number => x !== undefined && f >= x - WIPE && f < x + WIPE + 4)
   return <>
     {visibleShots(timeline, f).map((x) => {

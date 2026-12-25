@@ -8,7 +8,6 @@ import React from 'react'
 import { lerp, on, pop, span } from '../kit'
 import { makePiece, type PieceProps } from '../registry'
 import { Headline, Person, win } from '../aimoney/common'
-import { camera } from '../aimoney/common'
 import { Back, Basket, C, Calendar, Cash, Defs, Dollar, Grain, Shop, Tag, Thermo, big, fadeIn, scene } from './kit'
 
 const G = 900
@@ -22,7 +21,7 @@ const Hook: React.FC<PieceProps> = ({ f, c }) => {
   const A = scene(f, -20, AB), B = fadeIn(f, AB)
   const pw = lerp(1, 0.55, on(f, weaker - 4, 20))
   return (
-    <g transform={camera(f, ACC.map((k, i) => [c(k), 960, 540, i % 2 ? 1 : 1.025] as [number, number, number, number]), 26)}>
+    <g>
       <Defs />
       {A > 0 && <g opacity={A}>
         <Back sky="day" f={f} />
@@ -45,6 +44,8 @@ const Hook: React.FC<PieceProps> = ({ f, c }) => {
           <Cash x={620} y={G - 30} n={lerp(14, 10.4, on(f, seven - 4, 24))} s={1.3} o={on(f, ten - 4, 8)} />
           <Tag x={620} y={300} text={f >= seven ? 'BUYS WHAT $7,400 BUYS TODAY' : '$10,000 IN CASH'} size={44} color={f >= seven ? C.coral : C.cream} ink={f >= seven ? '#fff' : C.ink} o={on(f, cash - 2, 8)} />
           <Calendar x={1260} y={560} s={1.4} text={`YEAR ${Math.max(1, Math.round(lerp(1, 10, span(f, years - 20, years + 10))))}`} o={on(f, years - 20, 8)} />
+          {/* # "…buys today": the loss stamped on the pile (10,000 → 7,400 = −26%) */}
+          <Tag x={620} y={980} text="−26% BUYING POWER" size={40} color={C.coral} ink="#fff" rot={-3} o={on(f, c('s6:today') - 2, 8)} />
           <Tag x={1260} y={760} text="3% INFLATION" size={40} color={C.mustard} o={on(f, years - 10, 8)} />
         </g>
         {['WHAT IT IS', 'HOW IT\'S MEASURED', '3 CAUSES', 'ON PURPOSE', 'SPIRALS', 'THE FIGHT', 'WINNERS + LOSERS'].map((t, i) => { const o = pop(f, P[i] - 2, 10); return o > 0.01 && <g key={i} opacity={o * (1 - on(f, econ - 6, 8))} transform={`translate(${260 + i * 235} ${450 + (i % 2) * 150})`}>
@@ -60,8 +61,7 @@ const Hook: React.FC<PieceProps> = ({ f, c }) => {
     </g>
   )
 }
-const ACC = ["s1:say","s2:exact","s2:dollars","s2:cents","s3:prices","s4:going","s5:happening","s6:percent","s6:only","s6:buys#2","s7:together","s7:going","s7:cause","s7:control","s7:loses","s8:end"]  // # accent words: a gentle camera push on each (fills >2 s gaps)
-const BEATS = ['s1:shop', 's1:hundred', 's2:next', 's2:cost', 's2:eggs', 's2:bread', 's2:coffee', 's3:thinking', 's3:life', 's4:groceries', 's4:valuable', 's4:weaker', 's5:earn', 's5:save', 's5:owe', 's6:ten', 's6:cash', 's6:years', 's6:seven', 's7:really', 's7:measured', 's7:three', 's7:purpose', 's7:spirals', 's7:fight', 's7:wins', 's8:economists', 's8:go']
+const BEATS = ['s1:shop', 's1:hundred', 's2:next', 's2:cost', 's2:eggs', 's2:bread', 's2:coffee', 's3:thinking', 's3:life', 's4:groceries', 's4:valuable', 's4:weaker', 's5:earn', 's5:save', 's5:owe', 's6:ten', 's6:cash', 's6:years', 's6:seven', 's6:today', 's7:really', 's7:measured', 's7:three', 's7:purpose', 's7:spirals', 's7:fight', 's7:wins', 's8:economists', 's8:go']
 export const DD_HOOK = makePiece('dd-hook', 'Inflation deep-dive hook in a paper-cut risograph street: a wicker basket drops with a $120 price tag that flips to $123.60 (SAME BASKET, NEXT YEAR; EGGS, BREAD, COFFEE tags), a shopper shrugs THAT\'S JUST LIFE, a paper banknote shrinks (YOUR DOLLAR: WEAKER) next to BASKET: SAME, three small dollars EARN / SAVE / OWE; $10,000 IN CASH bundles shrink as a calendar counts YEAR 1→10 at 3% INFLATION (BUYS WHAT $7,400 BUYS TODAY); seven paper discs WHAT IT IS, HOW IT\'S MEASURED, 3 CAUSES, ON PURPOSE, SPIRALS, THE FIGHT, WINNERS + LOSERS; a paper thermometer rises, LET\'S GO', {
-  mood: 'light', Component: Hook, beats: [...BEATS, ...ACC],
+  mood: 'light', Component: Hook, beats: BEATS,
   sfx: [['s1:hundred', 'pop', 0.1], ['s2:cost', 'ding', 0.1], ['s4:weaker', 'swish', 0.12], ['s5:earn', 'pop', 0.08], ['s5:save', 'pop', 0.08], ['s5:owe', 'pop', 0.08], ['s6:ten', 'cash', 0.1], ['s6:seven', 'thud', 0.1], ['s7:really', 'pop', 0.07], ['s7:measured', 'pop', 0.07], ['s7:three', 'pop', 0.07], ['s7:purpose', 'pop', 0.07], ['s7:spirals', 'pop', 0.07], ['s7:fight', 'pop', 0.07], ['s7:wins', 'pop', 0.07], ['s8:go', 'riser', 0.1]] })

@@ -16,6 +16,10 @@ export const FONT_FILES: { family: string; file: string; weight?: string }[] = [
   { family: 'Bebas Neue', file: 'fonts/BebasNeue-Regular.woff2' },
   { family: 'JetBrains Mono', file: 'fonts/JetBrainsMono-Bold.woff2', weight: '700' },
   { family: 'JetBrains Mono', file: 'fonts/JetBrainsMono-Regular.woff2', weight: '400' },
+  // # "ink" reel style (2026-12-11, owner ref5): headline sans + red italic serif keyword + big red numbers
+  ...[600, 700].map((w) => ({ family: 'Manrope', file: `fonts/Manrope-${w}.woff2`, weight: String(w) })),
+  { family: 'Instrument Serif', file: 'fonts/InstrumentSerif-Italic.woff2' },
+  { family: 'Anton', file: 'fonts/Anton-Regular.woff2' },
 ]
 
 let started = false

@@ -18,10 +18,12 @@
     "@aws-sdk/client-s3": "^3.1103.0",
     "@google/genai": "^2.15.0",
     "@libsql/client": "^0.17.4",
+    "@react-three/fiber": "^9.8.2",
     "@remotion/cli": "^4.0.506",
     "@remotion/fonts": "4.0.506",
     "@remotion/lambda": "4.0.506",
     "@remotion/renderer": "^4.0.506",
+    "@remotion/three": "^4.0.506",
     "@tailwindcss/postcss": "^4.3.3",
     "drizzle-orm": "^0.45.2",
     "microsoft-cognitiveservices-speech-sdk": "1.53.0",
@@ -30,12 +32,14 @@
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
     "remotion": "^4.0.506",
-    "tailwindcss": "^4.3.3"
+    "tailwindcss": "^4.3.3",
+    "three": "^0.187.0"
   },
   "devDependencies": {
     "@types/node": "^26.1.2",
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.2.4",
+    "@types/three": "^0.187.0",
     "@vitejs/plugin-react": "^6.0.5",
     "drizzle-kit": "^0.31.10",
     "tsx": "^4.23.8",

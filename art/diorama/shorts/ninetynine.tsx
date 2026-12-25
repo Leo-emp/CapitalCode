@@ -213,58 +213,111 @@ const Bag: React.FC<{ x: number; y: number; s?: number; o?: number; color?: stri
 
 // ---------------------------------------------------------------- s1–s4: $4.99 is one cent less than $5 — so why the 99? — the cent buys the store more — your brain
 const Hook: React.FC<PieceProps> = ({ f, c }) => {
-  const s1 = c('s1'), nn = c('s1:ninetynine'), one = c('s1:one'), cent = c('s1:cent'), less = c('s1:less'), five = c('s1:five')
-  const s2 = c('s2'), why = c('s2:why'), many = c('s2:many'), prices = c('s2:prices'), nn2 = c('s2:ninetynine')
-  const s3 = c('s3'), cent3 = c('s3:cent'), buys = c('s3:buys'), store = c('s3:store'), something = c('s3:something'), far = c('s3:far'), more = c('s3:more')
-  const s4 = c('s4'), number = c('s4:number'), brain = c('s4:brain'), first = c('s4:first')
-  // # scene windows (each leaves before the next arrives)
-  const A = win(f, s1, s2), B = win(f, s2, s3), Cc = win(f, s3, s4), D = on(f, s4, 8)
-  // # A: one big $4.99 tag, then it steps left for the $5.00 tag
-  const side = easeInOut(span(f, five - 4, five + 12))
-  // # B: a wall of prices that all end in 99
-  const wall: [string, string][] = [['$1', '.99'], ['$9', '.99'], ['$19', '.99'], ['$2', '.99'], ['$49', '.99'], ['$0', '.99'], ['$7', '.99'], ['$99', '.99'], ['$14', '.99']]
-  const heroB: Beat[] = [[s2, 'think', 'thinking'], [why, 'scratchHead', 'thinking'], [nn2, 'shrug', 'shocked']]
-  // # C: the cent flies into the store; a bag of money comes out and grows
-  const heroC: Beat[] = [[s3, 'present', 'smiling'], [buys, 'point', 'smiling'], [more, 'shrug', 'shocked']]
-  const hp = hand(f, heroC, 170, 1255, 0.7)
-  const flyT = easeInOut(span(f, buys, store + 8))
-  // # the coin is held out in front of the hand (clear of the body), then flies into the shop
-  const pen = arc({ x: hp.x + 70, y: hp.y - 40 }, { x: 680, y: 1000 }, flyT, 260)
-  const bag = on(f, something, 10) * lerp(0.55, 1.12, easeOut(span(f, far, more + 10)))
+  // # NEW HOOK (owner r104, 2026-11-17): "You're being manipulated every time you see a price ending in ninety-nine.
+  // #   It's called the left-digit effect, and businesses use it to trick your brain into spending more.
+  // #   Here is the secret behind this trick."
+  const s1 = c('s1'), manip = c('s1:manipulated'), every = c('s1:every'), price = c('s1:price'), nn = c('s1:ninetynine')
+  const s2 = c('s2'), ld = c('s2:leftdigit'), effect = c('s2:effect'), biz = c('s2:businesses'), trick = c('s2:trick'), brain = c('s2:brain'), spending = c('s2:spending'), more = c('s2:more')
+  const s3 = c('s3'), secret = c('s3:secret'), trick3 = c('s3:trick')
+  // # three scenes, each leaves before the next arrives
+  // # A starts fully visible on frame 0 (visual hook r100: never open on an empty frame)
+  const A = win(f, -10, s2), B = win(f, s2, s3), Cc = on(f, s3, 6)
+
+  // # A — VISUAL HOOK "THE BAIT" (owner picked option B, 2026-11-17): underwater teal world, a giant fishing hook with the
+  // #   $4.99 tag on it as bait. YOUR wallet swims up like a fish (already at the bait on frame 0), bites on "manipulated"
+  // #   and gets yanked up, coins raining out of it. On "ninety-nine" the tag's 4 lights gold.
+  const yk = easeOut(span(f, manip, manip + 12))           // # the yank: 0 → 1 in 12 frames after "manipulated"
+  const bob = Math.sin(f / 7) * 10 * (1 - yk)               // # the bait bobs gently before the bite
+  const hookX = 620, hookY = lerp(700, 600, yk) + bob + Math.sin(f / 3) * 6 * yk   // # after the yank it shakes
+  // # the wallet-fish: swims in toward the bait, then hangs off the hook wriggling
+  const swimT = easeInOut(span(f, -20, manip))
+  const fishX = yk > 0 ? lerp(lerp(hookX - 470, hookX - 330, swimT), hookX - 250, yk) : lerp(hookX - 470, hookX - 330, swimT)
+  const fishY = yk > 0 ? lerp(hookY + 300, hookY + 330, yk) : hookY + 300 + Math.sin(f / 5) * 14
+  const fishR = yk > 0 ? -70 * yk + Math.sin(f / 2) * 14 * yk : -12 + Math.sin(f / 6) * 6
+  // # coins burst out of the wallet after the bite and sink, spinning
+  const coinsA = Array.from({ length: 12 }, (_, k) => k)
+  // # light shafts and bubbles of the underwater set
+  const beams = [[160, 120], [430, 180], [720, 140], [930, 110]]
+  const bubbles = Array.from({ length: 14 }, (_, k) => k)
+
+  // # B — the brain sees only the first digit; meanwhile coins drain out of your wallet into the shop
+  const youB: Beat[] = [[s2, 'hold', 'thinking'], [trick, 'shrug', 'worried'], [spending, 'emptyPockets', 'shocked']]
+  const hpB = hand(f, youB, 170, 1255, 0.66)
+  const coins = [0, 1, 2, 3, 4, 5]
+
+  // # C — the secret: a padlock in the middle of the tag springs open with light
+  const open = on(f, secret + 2, 10)
   return (
     <g>
       <TallStage id="nh" f={f} />
-      <Headline f={f} until={9e9} lines={[[cent, 'ONE CENT LESS', P.goldInk, 110], [why, 'SO WHY 99?', P.ink, 130], [s3, '', P.ink, 100], [store, 'FOR THE STORE…', P.ink, 100], [more, 'WORTH FAR MORE', P.goldInk, 112], [brain, 'YOUR BRAIN', P.ink, 120]]} />
-      {/* # A */}
+
+      {/* # A: THE BAIT — underwater, the $4.99 tag on a giant hook, your wallet bites and is yanked up */}
       <g opacity={A}>
-        <Tag x={lerp(CX, 270, side)} y={lerp(720, 700, side)} s={pop(f, s1) * lerp(1.6, 0.95, side)} r={-4} first="$4" rest=".99" restO={on(f, nn, 6)} />
-        <g opacity={on(f, five, 6)}><Tag x={760} y={700} s={pop(f, five) * 0.95} r={4} first="$5" rest=".00" /></g>
-        {/* # the penny: drops in on "cent", sits between the two tags (below them), pointing out the gap */}
-        <g opacity={on(f, one, 6)}><Penny x={CX} y={lerp(1080, 1040, side) - (1 - easeOut(span(f, one, cent + 6))) * 320} s={pop(f, cent) * 1.4} spin={f < cent + 6 ? f / 3 : 0} /></g>
-        <g opacity={on(f, less, 6)}><Label x={CX} y={1225} text="$5.00 − $4.99 = 1¢" size={84} font="Bebas Neue" color={P.ink2} /></g>
-      </g>
-      {/* # B */}
-      <g opacity={B}>
-        {wall.map(([a, b], k) => {
-          const at = (k < 3 ? many : prices) + (k % 3) * 3 + Math.floor(k / 3) * 2
-          return <g key={k} opacity={on(f, at, 6)}><Tag x={210 + (k % 3) * 290} y={470 + Math.floor(k / 3) * 142} s={0.58 * pop(f, at)} string={false} r={(k % 2 ? 4 : -4)} first={a} rest={b} glow={on(f, nn2, 8)} glowColor={P.gold} /></g>
+        {/* # the sea: teal at the top, almost black at the bottom (covers the stage) */}
+        <defs><linearGradient id="nh-sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#0F5C6E" /><stop offset="100%" stopColor="#05202A" /></linearGradient></defs>
+        <rect x={0} y={0} width={W} height={H} fill="url(#nh-sea)" />
+        {/* # sunbeams slanting down from the surface, swaying slowly */}
+        {beams.map(([x, w], k) => <path key={k} d={`M${x - w / 2 + Math.sin(f / 40 + k) * 20} 0 L${x + w / 2 + Math.sin(f / 40 + k) * 20} 0 L${x + w * 1.6 - 160} 1500 L${x - w * 0.2 - 260} 1500 Z`} fill="#BFF3F0" opacity={0.07} />)}
+        {/* # rising bubbles */}
+        {bubbles.map((k) => { const by = 1500 - ((f * (2 + (k % 4)) + k * 137) % 1500); return <circle key={k} cx={70 + ((k * 211) % 900) + Math.sin(f / 9 + k) * 10} cy={by} r={4 + (k % 5) * 3} fill="none" stroke="#CFF7F5" strokeWidth={3} opacity={0.45} /> })}
+        {/* # the fishing line, from the surface down to the hook — snaps tight on the yank */}
+        <path d={`M${hookX + 40} -10 Q${hookX + 40 + 30 * (1 - yk)} ${hookY / 2} ${hookX + 40} ${hookY - 150}`} stroke="#E8F4F2" strokeWidth={4} fill="none" opacity={0.85} />
+        {/* # the bait: the $4.99 tag threaded on the hook's curve */}
+        <Tag x={hookX - 56 + 124 * 0.95} y={hookY + 294} s={0.95} r={6 + Math.sin(f / 8) * 4 * (1 - yk)} first="$4" rest=".99" string={false} lit={on(f, nn, 6)} glow={0.6 + 0.4 * on(f, nn, 6)} glowColor={P.gold} />
+        {/* # the giant hook: an eye, a long shank and a barbed J, in steel */}
+        <g transform={`translate(${hookX} ${hookY}) scale(1.4)`}>
+          <circle cx={40} cy={-150} r={20} fill="none" stroke="#C7D3DA" strokeWidth={12} />
+          <path d="M40 -130 L40 110 Q40 210 -40 210 Q-120 210 -120 120 L-120 70" stroke="#C7D3DA" strokeWidth={22} fill="none" strokeLinecap="round" />
+          <path d="M40 -130 L40 110 Q40 210 -40 210 Q-120 210 -120 120" stroke="#FFFFFF" strokeWidth={6} fill="none" opacity={0.5} transform="translate(-6 -4)" />
+          <path d="M-120 60 L-150 110 L-112 104 Z" fill="#C7D3DA" />
+        </g>
+        {/* # YOUR wallet as the fish: tail fin, eye, open mouth — bites and dangles */}
+        <g transform={`translate(${fishX} ${fishY}) rotate(${fishR})`}>
+          <path d={`M-70 0 L-150 ${-60 + Math.sin(f / 2) * 12} L-150 ${60 + Math.sin(f / 2) * 12} Z`} fill="#8A5A2B" stroke="#5E3A17" strokeWidth={4} />
+          <Prop id="wallet" x={0} y={0} size={340} f={f} />
+          <circle cx={70} cy={-50} r={22} fill="#FFFFFF" stroke="#2A1A0A" strokeWidth={4} /><circle cx={76} cy={-50} r={10} fill="#111" />
+          {yk > 0 && <path d="M60 -90 L80 -120 M90 -84 L116 -108" stroke="#FFFFFF" strokeWidth={6} strokeLinecap="round" opacity={yk} />}
+        </g>
+        {/* # coins burst out after the bite and sink, spinning */}
+        {coinsA.map((k) => {
+          const at = manip + 4 + k * 3
+          const tt = span(f, at, at + 60)
+          if (tt <= 0 || tt >= 1) return null
+          const cx0 = fishX + 40, cy0 = fishY + 40
+          const vx = ((k * 53) % 9 - 4) * 38
+          return <g key={k} transform={`translate(${cx0 + vx * tt} ${cy0 + 900 * tt * tt + 60 * tt}) scale(${0.9 * Math.abs(Math.cos(f / 4 + k))} 0.9)`} opacity={1 - tt * 0.6}>
+            <circle r={34} fill={P.gold} stroke={P.goldD} strokeWidth={5} /><text y={14} textAnchor="middle" fill={P.goldD} style={{ font: '400 40px "Bebas Neue"' }}>$</text>
+          </g>
         })}
-        <Person f={f} who="hero" beats={heroB} x={CX} y={1255} s={0.7} life={2} o={on(f, s2, 8)} />
+        {/* # a red flash on the bite */}
+        <rect x={0} y={0} width={W} height={H} fill={P.coral} opacity={0.22 * (on(f, manip, 2) - on(f, manip + 4, 8))} />
       </g>
-      {/* # C */}
+
+      {/* # B: brain + draining wallet */}
+      <g opacity={B}>
+        <g opacity={on(f, s2, 6)}><Brain x={CX + 20} y={720} s={pop(f, s2) * 1.15} lit={on(f, ld, 10)} digit="4" digitO={on(f, ld, 6)} /></g>
+        {/* # the price under the brain: the 4 swells, the .99 shrinks away */}
+        <Tag x={CX + 20} y={1010} s={0.7 * pop(f, s2)} first="$4" rest=".99" lit={on(f, effect, 6)} grow={on(f, effect, 10)} dim={on(f, effect, 10)} o={on(f, s2, 6) * (1 - on(f, biz, 6))} />
+        <Person f={f} who="buyer" beats={youB} x={170} y={1255} s={0.66} life={4} o={on(f, s2, 8)} />
+        <g transform={`translate(780 1080) scale(${pop(f, biz) * 1.2})`} opacity={on(f, biz, 6)}><Prop id="shop-mini" x={0} y={0} size={420} f={f} /></g>
+        {coins.map((k) => {
+          const at = spending - 4 + k * 3
+          const tt = easeInOut(span(f, at, at + 14))
+          const pt = arc({ x: hpB.x + 30, y: hpB.y }, { x: 760, y: 1040 }, tt, 220)
+          return tt > 0 && tt < 1 ? <g key={k}><Penny x={pt.x} y={pt.y} s={0.42} spin={tt * 10} /></g> : null
+        })}
+        <g opacity={on(f, more, 6)} transform={`translate(900 860) scale(${pop(f, more) * lerp(0.6, 1, on(f, more, 12))})`}><Prop id="money-bag" x={0} y={0} size={220} f={f} /></g>
+      </g>
+
+      {/* # C: the secret — a padlock on the tag pops open with light */}
       <g opacity={Cc}>
-        <g opacity={on(f, s3, 6) * (1 - on(f, something - 6, 6))}><Tag x={CX + 60} y={560} s={pop(f, s3) * 0.8} r={-3} first="$4" rest=".99" dim={on(f, buys, 8)} /></g>
-        <g opacity={on(f, s3, 6) * (1 - on(f, store + 10, 6))}><Penny x={pen.x} y={pen.y} s={pop(f, s3) * lerp(0.72, 0.4, flyT) * (1 + 0.2 * on(f, cent3, 6) * (1 - on(f, buys, 6)))} spin={flyT * 12} /></g>
-        <Person f={f} who="hero" beats={heroC} x={170} y={1255} s={0.7} life={6} o={on(f, s3, 8)} />
-        <g transform={`translate(660 1000) scale(${pop(f, store) * 1.5})`} opacity={on(f, store, 6)}><Prop id="shop-mini" x={0} y={0} size={500} f={f} /></g>
-        <g opacity={on(f, something, 6)} transform={`translate(${lerp(680, 290, easeInOut(span(f, something, far)))} ${lerp(900, 610, easeInOut(span(f, something, far)))}) scale(${bag})`}><Prop id="money-bag" x={0} y={0} size={430} f={f} /></g>
+        <Tag x={CX} y={820} s={pop(f, s3) * 1.35} r={-3} first="$4" rest=".99" string={false} />
+        <g opacity={open} transform={`translate(${CX} 820)`}><circle r={lerp(120, 420, open)} fill={P.gold} opacity={0.22 * open} /></g>
+        <g transform={`translate(${CX} ${lerp(1110, 1080, open)}) rotate(${lerp(0, -14, open)}) scale(${pop(f, s3 + 2)})`}><Prop id={f >= secret + 4 ? 'key' : 'padlock'} x={0} y={0} size={230} f={f} /></g>
+        <g opacity={on(f, trick3, 6)}><Person f={f} who="buyer" beats={[[s3, 'lookFar', 'thinking'], [trick3, 'point', 'smug']]} x={210} y={1255} s={0.6} life={5} /></g>
       </g>
-      {/* # D: the number your brain notices first — the "4" lifts off the tag into the brain */}
-      <g opacity={D}>
-        <g opacity={on(f, brain, 6)}><Brain x={CX} y={680} s={pop(f, brain) * 1.3} lit={on(f, first, 10)} digit="4" digitO={on(f, first + 8, 6)} /></g>
-        <Tag x={CX} y={1130} s={pop(f, s4) * lerp(0.85, 1, on(f, number, 10))} first="$4" rest=".99" lit={on(f, first, 6) * (1 - on(f, first + 8, 6))} o={on(f, s4, 6)} />
-        {f >= first && f < first + 16 && (() => { const p = arc({ x: CX - 40, y: 1120 }, { x: CX, y: 680 }, easeInOut(span(f, first, first + 12)), 60); return <text x={p.x} y={p.y + 40} textAnchor="middle" fill={P.gold} style={{ font: '400 120px "Bebas Neue"' }} opacity={1 - on(f, first + 10, 6)}>4</text> })()}
-      </g>
+      {/* # headline drawn last so the sea never covers it */}
+      <Headline f={f} until={9e9} lines={[[manip, 'MANIPULATED', P.coral, 132], [ld, 'THE LEFT-DIGIT EFFECT', P.ink, 98], [spending, 'SPENDING MORE', P.goldInk, 120], [secret, 'THE SECRET', P.ink, 132]]} />
       <Vignette id="nh" w={W} h={H} />
     </g>
   )
@@ -273,7 +326,8 @@ const Hook: React.FC<PieceProps> = ({ f, c }) => {
 // ---------------------------------------------------------------- s5–s7: we read left to right · the left-digit effect · four-something vs five
 const Read: React.FC<PieceProps> = ({ f, c }) => {
   const s5 = c('s5'), price = c('s5:price'), left = c('s5:left'), right = c('s5:right'), first = c('s5:first'), digit = c('s5:digit'), most = c('s5:most')
-  const res = c('s6:researchers'), call = c('s6:call'), ld = c('s6:leftdigit')
+  // # s6 was cut 2026-11-17 (the new hook already names the left-digit effect): its magnifier + label never show
+  const res = 9e9, call = 9e9, ld = 9e9
   const s7 = c('s7'), nn = c('s7:ninetynine'), fs = c('s7:foursomething'), five = c('s7:five'), five2 = c('s7:five#2')
   // # a clean cut just before "four-something": the reading scene's $4.99 tag carries "So four ninety-nine", then tag + cloud land together
   const cut = fs - 4
@@ -297,7 +351,7 @@ const Read: React.FC<PieceProps> = ({ f, c }) => {
         </g>
         {/* # researchers: a magnifier comes to the first digit */}
         <g opacity={on(f, res, 8)} transform={`translate(${lerp(840, 740, on(f, call, 14))} ${lerp(1080, 1020, on(f, call, 14))}) rotate(-20) scale(${pop(f, res)})`}><Prop id="magnifier" x={0} y={0} size={260} f={f} /></g>
-        <Person f={f} who="hero" beats={hero} x={220} y={1255} s={0.78} life={4} o={on(f, s5, 8)} />
+        <Person f={f} who="buyer" beats={hero} x={220} y={1255} s={0.78} life={4} o={on(f, s5, 8)} />
       </g>
       {/* # B: four ninety-nine feels like "4…", five dollars feels like "5" */}
       <g opacity={B}>
@@ -374,7 +428,7 @@ const DressTest: React.FC<PieceProps> = ({ f, c }) => {
   const s13 = c('s13'), study = c('s13:study'), in13 = c('s13:in'), womens = c("s13:women's"), cat = c('s13:catalogue')
   const s14 = c('s14'), same = c('s14:same'), dress = c('s14:dress'), different = c('s14:different'), prices = c('s14:prices')
   const t39 = c('s15:thirtynine'), sold = c('s15:sold'), third = c('s15:third'), more = c('s15:more'), t34 = c('s15:thirtyfour')
-  const fiveD = c('s16:five'), people16 = c('s16:people'), bought = c('s16:bought')
+  const fiveD = c('s16:five'), dearer = c('s16:expensive'), people16 = c('s16:people'), bought = c('s16:bought')
   const y2003 = in13 + 6
   const A = win(f, s12, s13), B = win(f, s13, dress), Cc = on(f, dress - 2, 8)
   const hero: Beat[] = [[s12, 'think', 'thinking'], [change, 'scratchHead', 'thinking'], [buy, 'hold', 'smiling']]
@@ -417,6 +471,8 @@ const DressTest: React.FC<PieceProps> = ({ f, c }) => {
         </g>
         {/* # +$5 on the $39 tag */}
         <Pill x={880} y={700} text="+$5" size={76} color={P.coralInk} o={on(f, fiveD, 6)} s={pop(f, fiveD)} />
+        {/* # on "expensive": a red up-arrow climbs beside the +$5 (fills the 2 s before "people") */}
+        <g opacity={on(f, dearer, 6)} transform={`translate(880 ${lerp(880, 820, on(f, dearer, 12))}) scale(${pop(f, dearer)})`}><Prop id="arrow-up" x={0} y={0} size={150} f={f} /></g>
         {/* # buyers: 3 at $34 (on "thirty-four"), 4 at $39 (3 on "sold", the 4th — a third more — on "third") */}
         {queue(3, 110, (k) => t34 + k * 3, () => false, ['buyer', 'worker', 'investor'])}
         {queue(4, 590, (k) => (k < 3 ? sold + k * 3 : third), (k) => k === 3, ['hero', 'buyer', 'owner', 'worker'])}
@@ -562,8 +618,11 @@ const End: React.FC<PieceProps> = ({ f, c, to }) => {
   const s28 = c('s28'), number = c('s28:number'), brain = c('s28:brain'), first = c('s28:first')
   const s29 = c('s29'), see = c('s29:see'), round = c('s29:round'), up = c('s29:up'), head = c('s29:head')
   const four = c('s30:four'), that = c('s30:that'), five = c('s30:five')
+  // # CTA (r102, owner wording): 'In the next video, we'll talk about why supermarkets put the milk at the back of the store. Follow for more!'
+  // #   teaser: a supermarket aisle; the milk glows at the far end; you walk in with a basket; a floor arrow runs to the back
+  const cta = c('cta'), next = c('cta:next'), smk = c('cta:supermarkets'), milk = c('cta:milk'), back = c('cta:back'), follow = c('cta:follow')
   const end = on(f, to - 50, 12)
-  const A = win(f, s27, s28), B = win(f, s28, four) , Cc = on(f, four, 8) * (1 - on(f, to - 64, 8))
+  const A = win(f, s27, s28), B = win(f, s28, four) , Cc = win(f, four, cta), D = on(f, cta, 8) * (1 - on(f, to - 56, 8))
   const hero: Beat[] = [[s27, 'idle', 'neutral'], [never, 'shrug', 'smug'], [cent, 'present', 'smiling']]
   const hp = hand(f, hero, CX, 1255, 0.8)
   // # the roll: each digit slides up to its rounded value between "round" and "up"
@@ -575,7 +634,7 @@ const End: React.FC<PieceProps> = ({ f, c, to }) => {
       {/* # A: the 99 · you shrug · saving a cent */}
       <g opacity={A}>
         <g opacity={on(f, nn, 6)}><Tag x={CX} y={620} s={pop(f, nn) * 1.2} first="$4" rest=".99" lit={0} string={false} /></g>
-        <Person f={f} who="hero" beats={hero} x={CX} y={1255} s={0.8} life={2} o={on(f, s27, 8)} />
+        <Person f={f} who="buyer" beats={hero} x={CX} y={1255} s={0.8} life={2} o={on(f, s27, 8)} />
         <g opacity={on(f, saving, 6)} transform={`translate(820 1130) scale(${pop(f, saving)})`}><Prop id="piggy-bank" x={0} y={0} size={230} f={f} /></g>
         <g opacity={on(f, cent, 6)}><Penny x={hp.x} y={hp.y - 50} s={0.55 * pop(f, cent)} /></g>
       </g>
@@ -606,7 +665,34 @@ const End: React.FC<PieceProps> = ({ f, c, to }) => {
         <Tag x={250} y={640} s={pop(f, four) * 0.9} r={-4} first="$4" rest=".99" string={false} />
         <Equals x={CX + 5} y={640} o={on(f, that, 6)} s={pop(f, that) * 1.3} color={P.ink} />
         <g opacity={on(f, five, 6)}><Tag x={765} y={640} s={pop(f, five) * 0.9} r={4} first="$5" rest="" string={false} grow={0.35 * on(f, five, 10)} /></g>
-        <Person f={f} who="hero" beats={[[four, 'present', 'smiling'], [that, 'explain', 'smiling'], [five, 'thumbsUp', 'smiling']]} x={CX} y={1255} s={0.76} life={2} o={on(f, four, 8)} />
+        <Person f={f} who="buyer" beats={[[four, 'present', 'smiling'], [that, 'explain', 'smiling'], [five, 'thumbsUp', 'smiling']]} x={CX} y={1255} s={0.76} life={2} o={on(f, four, 8)} />
+      </g>
+      {/* # D: the CTA teaser — the supermarket aisle with the milk at the very back */}
+      <g opacity={D}>
+        {/* # back wall + the aisle's two shelf runs converging on it */}
+        <g opacity={on(f, next - 4, 8)}>
+          <rect x={380} y={520} width={240} height={200} fill="#2C3F5E" />
+          <path d="M80 300 L380 520 L380 720 L80 1180 Z" fill="#3D5680" /><path d="M920 300 L620 520 L620 720 L920 1180 Z" fill="#3D5680" />
+          {[0, 1, 2, 3].map((k) => <g key={k}>
+            <path d={`M80 ${420 + k * 190} L380 ${560 + k * 40}`} stroke="#C9D6EA" strokeWidth={6} />
+            <path d={`M920 ${420 + k * 190} L620 ${560 + k * 40}`} stroke="#C9D6EA" strokeWidth={6} />
+            {[0, 1, 2].map((j) => <rect key={j} x={110 + j * 80 + k * 6} y={360 + k * 190 - j * 20} width={44} height={60 - j * 12} rx={6} fill={[P.gold, P.mint, P.sky][(j + k) % 3]} opacity={0.8} />)}
+            {[0, 1, 2].map((j) => <rect key={'r' + j} x={846 - j * 80 - k * 6} y={360 + k * 190 - j * 20} width={44} height={60 - j * 12} rx={6} fill={[P.sky, P.gold, P.mint][(j + k) % 3]} opacity={0.8} />)}
+          </g>)}
+          <path d="M380 720 L620 720 L920 1180 L80 1180 Z" fill="#22324D" />
+        </g>
+        {/* # the milk at the very back, glowing on "milk" */}
+        <g transform={`translate(500 640) scale(${pop(f, milk) * 0.9})`} opacity={on(f, milk, 6)}>
+          <circle r={lerp(40, 150, on(f, milk, 12))} fill={P.gold} opacity={0.3} />
+          <path d="M-34 -40 L-34 60 L34 60 L34 -40 L20 -70 L-20 -70 Z" fill="#FFFFFF" stroke={P.navy1} strokeWidth={4} />
+          <rect x={-34} y={-10} width={68} height={34} fill={P.sky} /><text y={14} textAnchor="middle" fill={P.navy1} style={{ font: '400 26px "Bebas Neue"' }}>MILK</text>
+        </g>
+        {/* # the floor arrow from you all the way to the back, marching on "back" */}
+        <path d="M500 1150 L500 760" stroke={P.gold} strokeWidth={14} strokeLinecap="round" strokeDasharray="30 26" strokeDashoffset={-f * 2} opacity={on(f, back, 6)} />
+        <path d="M470 790 L500 740 L530 790 Z" fill={P.gold} opacity={on(f, back, 6)} />
+        <Person f={f} who="buyer" beats={[[cta, 'idle', 'thinking'], [smk, 'walkA', 'smiling', 'walkB', 14], [milk, 'point', 'shocked'], [follow, 'waveA', 'smiling', 'waveB', 14]]} x={250} y={1255} s={0.7} life={2} />
+        <g opacity={on(f, smk, 6)} transform={`translate(390 1150) scale(${pop(f, smk)})`}><Prop id="grocery-basket" x={0} y={0} size={170} f={f} /></g>
+        <g opacity={on(f, next, 6) * (1 - on(f, smk, 6))}><Label x={CX} y={240} text="NEXT VIDEO" size={110} font="Bebas Neue" color={P.ink} /></g>
       </g>
       <g opacity={end}><svg x={W / 2 - 80} y={600} width={160} height={160}><Emblem size={160} /></svg>
         <Label x={W / 2} y={850} text="CAPITALCODE" size={80} font="Bebas Neue" color={P.ink} /></g>
@@ -617,12 +703,12 @@ const End: React.FC<PieceProps> = ({ f, c, to }) => {
 
 const beat = (sid: string, ws: string[]) => ws.map((w) => (w ? `${sid}:${w}` : sid))
 export const NINETYNINE = [
-  makePiece('n99-hook', 'Short: $4.99 is one cent less than $5 — so why 99? — the cent buys the store more — your brain', { canvas: 'tall', mood: 'dark', Component: Hook,
-    beats: [...beat('s1', ['', 'ninetynine', 'one', 'cent', 'less', 'five']), ...beat('s2', ['', 'why', 'many', 'prices', 'ninetynine']), ...beat('s3', ['', 'cent', 'buys', 'store', 'something', 'far', 'more']), ...beat('s4', ['', 'number', 'brain', 'first'])],
-    sfx: [['s1', 'pop', 0.5], ['s1:cent', 'coin', 0.6], ['s1:five', 'pop', 0.5], ['s2:many', 'flutter', 0.4], ['s2:ninetynine', 'ding', 0.4], ['s3:buys', 'whoosh', 0.4], ['s3:store', 'cash', 0.5], ['s3:more', 'pop', 0.5], ['s4:brain', 'softpop', 0.5], ['s4:first', 'chime', 0.5]] }),
+  makePiece('n99-hook', 'Short hook (r104, 2026-11-17): a giant $4.99 tag works you like a puppet (MANIPULATED); the 4 glows in your brain while coins drain from your wallet into the shop (LEFT-DIGIT EFFECT, SPENDING MORE); a padlock on the tag opens into a key: the secret', { canvas: 'tall', mood: 'dark', Component: Hook,
+    beats: [...beat('s1', ['', 'manipulated', 'every', 'price', 'ninetynine']), ...beat('s2', ['', 'leftdigit', 'effect', 'businesses', 'trick', 'brain', 'spending', 'more']), ...beat('s3', ['', 'secret', 'trick'])],
+    sfx: [['s1', 'impact', 0.5], ['s1:manipulated', 'crack', 0.4], ['s1:ninetynine', 'ding', 0.5], ['s2:leftdigit', 'chime', 0.4], ['s2:businesses', 'pop', 0.4], ['s2:spending', 'cash', 0.5], ['s3:secret', 'whoosh', 0.4], ['s3:trick', 'click', 0.5]] }),
   makePiece('n99-read', 'Short: we read left to right — the first digit counts most — the left-digit effect — 4-something vs 5', { canvas: 'tall', mood: 'light', Component: Read,
-    beats: [...beat('s5', ['', 'price', 'left', 'right', 'first', 'digit', 'most']), ...beat('s6', ['researchers', 'call', 'leftdigit']), ...beat('s7', ['', 'ninetynine', 'foursomething', 'five', 'five#2'])],
-    sfx: [['s5:price', 'pop', 0.5], ['s5:left', 'swish', 0.4], ['s5:digit', 'ding', 0.5], ['s6:researchers', 'whoosh', 0.3], ['s6:leftdigit', 'click', 0.5], ['s7:foursomething', 'softpop', 0.5], ['s7:five#2', 'softpop', 0.5]] }),
+    beats: [...beat('s5', ['', 'price', 'left', 'right', 'first', 'digit', 'most']), ...beat('s7', ['', 'ninetynine', 'foursomething', 'five', 'five#2'])],
+    sfx: [['s5:price', 'pop', 0.5], ['s5:left', 'swish', 0.4], ['s5:digit', 'ding', 0.5], ['s7:foursomething', 'softpop', 0.5], ['s7:five#2', 'softpop', 0.5]] }),
   makePiece('n99-lab', 'Short: 2005 NYU, five experiments — 9-endings look cheaper only when the first digit changes', { canvas: 'tall', mood: 'dark', Component: Lab,
     beats: [...beat('s8', ['', 'professors', 'new', 'tested', 'five', 'experiments']), ...beat('s9', ['price', 'nine', 'cheaper', 'one', 'higher', 'only', 'cent#2', 'first']), ...beat('s10', ['two', 'three', 'felt', 'cheaper']),
       ...beat('s11', ['', 'same', 'nineteen', 'twenty', 'effect', 'away'])],
@@ -630,7 +716,7 @@ export const NINETYNINE = [
       ['s11:same', 'tick', 0.4], ['s11:nineteen', 'click', 0.4], ['s11:twenty', 'click', 0.4], ['s11:away', 'thud', 0.4]] }),
   makePiece('n99-dress', 'Short: 2003 catalogue — the same dress at $39 sold about a third more than at $34', { canvas: 'tall', mood: 'light', Component: DressTest,
     beats: [...beat('s12', ['', 'change', 'people', 'buy']), ...beat('s13', ['study', 'in', "women's", 'catalogue']), ...beat('s14', ['same', 'dress', 'different', 'prices']), ...beat('s15', ['thirtynine', 'sold', 'third', 'thirtyfour']),
-      ...beat('s16', ['five', 'people', 'bought'])],
+      ...beat('s16', ['five', 'expensive', 'people', 'bought'])],
     sfx: [['s12:buy', 'softpop', 0.4], ['s13:study', 'swish', 0.4], ['s13:catalogue', 'flutter', 0.4], ['s14:dress', 'pop', 0.5], ['s15:thirtynine', 'click', 0.4], ['s15:third', 'ding', 0.5], ['s15:thirtyfour', 'click', 0.4], ['s16:five', 'tick', 0.4], ['s16:bought', 'cash', 0.5]] }),
   makePiece('n99-maths', 'Short: example — 100 × $34 = $3,400; 133 × $39 = $5,187 (+53%); $49 beat $44 and $54', { canvas: 'tall', mood: 'dark', Component: Maths,
     beats: [...beat('s17', ['', 'hundred', 'thirtyfour', 'brings', 'thousand']), ...beat('s18', ['', 'third', 'thirtythree', 'five']), ...beat('s19', ['half', 'money', 'dress']), ...beat('s20', ['', 'test', 'fortyfour', 'fortynine', 'fiftyfour', 'sold', 'most'])],
@@ -641,6 +727,6 @@ export const NINETYNINE = [
     sfx: [['s21:small', 'pop', 0.4], ['s22:twentytwo', 'flutter', 0.4], ['s22:auctions', 'impact', 0.4], ['s23:car', 'pop', 0.4], ['s23:two', 'cash', 0.5], ['s23:over', 'thud', 0.5], ['s24:car', 'pop', 0.4], ['s24:ten', 'tick', 0.4], ['s25:drop', 'whoosh', 0.4],
       ['s25:seven', 'click', 0.4], ['s25:eight', 'crack', 0.5], ['s26:traced', 'whoosh', 0.3], ['s26:buy', 'ding', 0.4]] }),
   makePiece('n99-end', 'Short: never about the cent — the first number — round it up — $4.99 = $5', { canvas: 'tall', mood: 'dark', Component: End,
-    beats: [...beat('s27', ['', 'ninetynine', 'never', 'saving', 'cent']), ...beat('s28', ['', 'number', 'brain', 'first']), ...beat('s29', ['', 'see', 'round', 'up', 'head']), ...beat('s30', ['four', 'that', 'five'])],
+    beats: [...beat('s27', ['', 'ninetynine', 'never', 'saving', 'cent']), ...beat('s28', ['', 'number', 'brain', 'first']), ...beat('s29', ['', 'see', 'round', 'up', 'head']), ...beat('s30', ['four', 'that', 'five']), ...beat('cta', ['', 'next', 'supermarkets', 'milk', 'back', 'follow'])],
     sfx: [['s27:ninetynine', 'pop', 0.4], ['s27:never', 'tick', 0.4], ['s27:cent', 'coin', 0.5], ['s28:brain', 'softpop', 0.4], ['s28:first', 'chime', 0.5], ['s29:round', 'flutter', 0.4], ['s29:head', 'ding', 0.5], ['s30:five', 'impact', 0.5]] }),
 ]

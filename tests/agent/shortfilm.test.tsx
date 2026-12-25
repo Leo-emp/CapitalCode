@@ -4,7 +4,7 @@ import React from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { expect, test } from 'vitest'
 import { PACE } from '../../agent/commands/plan'
-import { SHORT_WORDS } from '../../agent/commands/script'
+import { OWNER_SHORT_MAX, SHORT_WORDS } from '../../agent/commands/script'
 import { gatePlan } from '../../agent/gates/plan'
 import { gateScript } from '../../agent/gates/script'
 import type { PlanDoc, ScriptDoc, TimedWord } from '../../agent/schema'
@@ -53,8 +53,9 @@ test('the timeline of a Short is tall and carries its captions; the Episode draw
   expect(Episode).toBeDefined()
 })
 
-test('a Short script is 360–530 words (2:00–2:58 at ~182 words/min)', () => {
-  expect(SHORT_WORDS).toEqual([360, 530])
+test('a Short script is 160–360 words; an owner-written one may run to 530 (under 3:00)', () => {
+  expect(SHORT_WORDS).toEqual([160, 360])
+  expect(OWNER_SHORT_MAX).toBe(530)
   const script: ScriptDoc = { title: 't', area: 'investing', format: 'explainer', thesis: 'ten companies carry most of your index fund', chapters: [{ title: 'c', sentences: [{ id: 's1', text: 'Why does this matter so much to you?' }] }] }
   const r = gateScript(script, { facts: [] }, { sources: [], minWords: 360, maxWords: 530, label: 'a 2–3 min Short' })
   expect(r.problems).toContain('script has 8 words; needs 360–530 for a 2–3 min Short')

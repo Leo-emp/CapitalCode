@@ -23,6 +23,7 @@ export type PostSlide = {
   head: string[]         // # the big Bebas headline, 1–2 lines
   hot?: number           // # which headline line is drawn in the warm "hot" colour
   note?: string          // # optional one short sentence under the headline
+  pill?: string          // # slide 1 only: the 4:5 swipe pill text (default "Why? →"), e.g. "See the 5 tricks →"
   facts?: string[]       // # fact ids (facts.json) behind the important numbers/years on this slide
   examples?: string[]    // # example numbers on purpose (e.g. "$14", "$31") — fine without a source (owner 2026-12-04)
 }
@@ -37,6 +38,10 @@ export type Post = {
   job: string | null     // # spin-off: the video job folder name it comes from; fresh topic: null
   art: string            // # the art folder its scenes may import from (art/diorama/<art>), e.g. 'storyuber'
   palette: Palette
+  // # where the words sit. 'center' (default, owner 2026-12-19 r164): text is the value, so the text block sits in the
+  // # vertical middle on a soft band wash and the scene frames it above + below. 'top' = the old Uber-reference layout,
+  // # kept only for the posts made before 2026-12-19.
+  layout?: 'center' | 'top'
   slides: PostSlide[]    // # 5–7
   save: string           // # the save pill on the last slide ("Save for the next storm")
   caption: {

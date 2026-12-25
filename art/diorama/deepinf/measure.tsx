@@ -8,8 +8,7 @@ import React from 'react'
 import { lerp, on, pop, span } from '../kit'
 import { makePiece, type PieceProps } from '../registry'
 import { Headline, Person, win } from '../aimoney/common'
-import { camera } from '../aimoney/common'
-import { Back, Basket, C, Cut, Defs, Grain, House, Shop, Tag, Thermo, big, box, fadeIn, scene } from './kit'
+import { Arrow, Back, Basket, C, Cut, Defs, Grain, House, Shop, Tag, Thermo, big, box, fadeIn, scene } from './kit'
 
 const G = 900
 const wedge = (r: number, a0: number, a1: number) => { const p = (a: number) => [r * Math.sin(a * 2 * Math.PI), -r * Math.cos(a * 2 * Math.PI)]; const [x0, y0] = p(a0), [x1, y1] = p(a1); return `M0 0 L${x0} ${y0} A ${r} ${r} 0 ${a1 - a0 > 0.5 ? 1 : 0} 1 ${x1} ${y1} Z` }
@@ -21,16 +20,20 @@ const Measure: React.FC<PieceProps> = ({ f, c }) => {
   const catchW = c('s32:catch'), rent = c('s33:rent'), drive = c('s33:drive'), own = c('s33:own')
   const fifteen = c('s34:fifteen'), six = c('s34:six'), two = c('s34:two'), total = c('s34:total')
   const five = c('s35:five'), seventy = c('s35:seventy'), eighteen = c('s36:eighteen'), four = c('s37:four'), add = c('s38:add'), eightyNine = c('s38:eighty'), personal = c('s39:personal'), rent39 = c('s39:rent')
+  // # gap fillers (2026-11-13, zooms removed): each is a real change on the spoken word
+  const three21 = c('s21:three'), govt = c('s21:government'), swing = c('s28:swing'), pushing = c('s30:pushing'), faster = c('s33:faster'), slower = c('s33:slower'), step = c('s34:step'), cheaper = c('s37:cheaper'), gas39 = c('s39:gas')
+  const sw = 9 * Math.sin((f - swing) / 5) * on(f, swing - 2, 6) * (1 - on(f, headline - 8, 8))
   const AB = c('s25') - 6, BC = c('s32') - 6
   const A = scene(f, -20, AB), B = scene(f, AB, BC), Cc = fadeIn(f, BC)
   const pieOn = 1 - on(f, core - 6, 8)
   return (
-    <g transform={camera(f, ACC.map((k, i) => [c(k), 960, 540, i % 2 ? 1 : 1.025] as [number, number, number, number]), 26)}>
+    <g>
       <Defs />
       {A > 0 && <g opacity={A}>
         <Back sky="grey" f={f} sun={null} />
         <g opacity={1 - on(f, thousand - 6, 8)}>
-          <g opacity={on(f, bureau - 6, 8)}>
+          <Tag x={1180} y={420} text="WHO SAYS PRICES ROSE 3%?" size={48} color={C.mustard} o={win(f, three21 - 2, eighty - 4, 8)} rot={-2} />
+          <g opacity={on(f, govt - 4, 8)}>
             <Cut d={`${box(260, 380, 520, 520, 6)}`} fill={C.paperD} /><Cut d="M240 390 L520 260 L800 390 Z" fill={C.cream} />
             {[0, 1, 2, 3].map((k) => <rect key={k} x={300 + k * 120} y={420} width={60} height={460} fill={C.cream} stroke={C.ink} strokeWidth={3} />)}
             <rect x={300} y={330} width={440} height={50} rx={6} fill={C.ink} /><text x={520} y={366} textAnchor="middle" fill={C.cream} style={big(30)}>BUREAU OF LABOR STATISTICS</text>
@@ -67,11 +70,12 @@ const Measure: React.FC<PieceProps> = ({ f, c }) => {
         <g opacity={on(f, core - 6, 8)}>
           <g opacity={1 - on(f, headline - 6, 8)}>
             <Basket x={960} y={G - 60} s={1.8} />
-            <g opacity={pop(f, food - 2, 10)}><Tag x={600} y={420} text="FOOD" size={60} color={C.mustard} rot={-8} /><line x1={500} y1={420} x2={720} y2={420} stroke={C.coral} strokeWidth={12} opacity={on(f, food + 10, 8)} /></g>
-            <g opacity={pop(f, energy - 2, 10)}><Tag x={1320} y={420} text="ENERGY" size={60} color={C.mustard} rot={8} /><line x1={1200} y1={420} x2={1460} y2={420} stroke={C.coral} strokeWidth={12} opacity={on(f, energy + 10, 8)} /></g>
+            <g opacity={pop(f, food - 2, 10)}><Tag x={600} y={420} text="FOOD" size={60} color={C.mustard} rot={-8 + sw} /><line x1={500} y1={420} x2={720} y2={420} stroke={C.coral} strokeWidth={12} opacity={on(f, food + 10, 8)} /></g>
+            <g opacity={pop(f, energy - 2, 10)}><Tag x={1320} y={420} text="ENERGY" size={60} color={C.mustard} rot={8 - sw} /><line x1={1200} y1={420} x2={1460} y2={420} stroke={C.coral} strokeWidth={12} opacity={on(f, energy + 10, 8)} /></g>
             <Tag x={960} y={300} text="CORE = WITHOUT FOOD + ENERGY" size={48} color={C.teal} ink="#fff" o={on(f, core, 8)} />
           </g>
           <g opacity={on(f, headline - 6, 8)}>
+            <Arrow x1={800} y1={820} x2={800} y2={560} o={win(f, pushing - 2, pce + 20, 8)} col={C.coral} />
             <Thermo x={640} y={780} v={3.7 * on(f, headline, 20)} max={8} label="HEADLINE 3.7%" />
             <Thermo x={1280} y={780} v={2.6 * on(f, core29, 20)} max={8} label="CORE 2.6%" o={on(f, core29 - 4, 8)} />
             <Tag x={960} y={240} text="THE GAP = FOOD + ENERGY PUSHING" size={44} color={C.coral} ink="#fff" o={on(f, gap - 2, 8) * (1 - on(f, pce - 6, 8))} />
@@ -86,6 +90,9 @@ const Measure: React.FC<PieceProps> = ({ f, c }) => {
           <g opacity={on(f, rent - 4, 8)}><House x={1180} y={G - 60} s={1.3} col={C.coral} /><Tag x={1180} y={420} text="RENT IN A HOT CITY" size={36} /></g>
           <g opacity={on(f, drive - 4, 8)}><Tag x={1560} y={560} text="DRIVE A LOT" size={36} color={C.mustard} /></g>
           <Thermo x={1480} y={980} v={lerp(3.7, 6, on(f, rent, 20))} max={8} s={0.6} label="" o={on(f, rent, 8) * (1 - on(f, own - 2, 8))} />
+          <Tag x={560} y={250} text="YOUR BASKET: FASTER?" size={40} color={C.coral} ink="#fff" o={win(f, faster - 2, own - 2, 8)} />
+          <Thermo x={1700} y={980} v={lerp(3.7, 2, on(f, slower, 20))} max={8} s={0.6} label="" o={win(f, slower - 2, step - 2, 8)} />
+          <Tag x={560} y={250} text="YOUR NUMBER, STEP BY STEP" size={40} color={C.mustard} o={win(f, step - 2, fifteen - 6, 8)} />
           <Tag x={1180} y={300} text="OWN YOUR HOME? MAYBE SLOWER" size={36} color={C.teal} ink="#fff" o={on(f, own, 8)} />
         </g>
         <g opacity={on(f, fifteen - 6, 8)}>
@@ -94,6 +101,8 @@ const Measure: React.FC<PieceProps> = ({ f, c }) => {
               <Cut d={box(-110, G - 40 - h, 220, h, 12)} fill={col} />
               <text y={G - 60 - h} textAnchor="middle" fill={C.ink} style={big(44)}>{t}</text>
               <text y={G + 50} textAnchor="middle" fill={C.ink} style={big(48)}>{v}</text>
+              {k === 2 && <Arrow x1={170} y1={G - 200} x2={170} y2={G - 60} o={on(f, cheaper - 2, 8)} col={C.teal} />}
+              {k === 2 && <rect x={-130} y={G - 60 - h - 60} width={260} height={h + 140} rx={18} fill="none" stroke={C.teal} strokeWidth={8} opacity={on(f, gas39 - 2, 8)} />}
               <Tag x={0} y={G - 120 - h - 60} text={d} size={50} color={k === 2 ? C.teal : C.cream} ink={k === 2 ? '#fff' : C.ink} o={pop(f, b - 2, 10)} />
             </g> })}
           <Tag x={760} y={250} text="TOTAL $2,300 A MONTH" size={44} o={on(f, total - 2, 8) * (1 - on(f, five - 4, 6))} />
@@ -111,8 +120,7 @@ const Measure: React.FC<PieceProps> = ({ f, c }) => {
     </g>
   )
 }
-const ACC = ["s21:decides","s21:percent","s21:government","s21:statistics","s22:items","s23:those","s23:consumer","s24:like","s24:whole","s24:year","s24:same","s24:inflation","s24:seven#2","s25:basket","s25:same","s25:spend","s26:biggest","s26:shelter","s26:end","s27:jumps","s28:economists","s28:something","s28:that's","s28:two","s28:wildly","s29:september","s29:point","s29:point#2","s30:doing","s31:federal","s31:cousin","s31:index","s31:official","s32:own","s32:very","s32:average","s33:basket","s33:faster","s33:number","s33:maybe","s34:out","s34:step#2","s34:each","s34:food","s34:that's","s35:year","s35:more","s36:goes","s36:percent","s37:gas","s37:gets","s37:cheaper","s38:eighteen","s38:four","s38:twenty","s39:three","s39:even","s39:down","s39:thing","s39:drives"]  // # accent words: a gentle camera push on each (fills >2 s gaps)
-const BEATS = ['s21:bureau', 's22:month', 's22:eighty', 's22:stores', 's22:rental', 's22:doctors', 's23:giant', 's23:cpi', 's24:thousand', 's24:thirty', 's24:point', 's25:weighted', 's26:housing', 's26:thirty', 's27:rents', 's27:gum', 's27:nobody', 's28:core', 's28:food', 's28:energy', 's29:headline', 's29:core', 's30:gap', 's31:pce', 's32:catch', 's33:rent', 's33:drive', 's33:own', 's34:fifteen', 's34:six', 's34:two', 's34:total', 's35:five', 's35:seventy', 's36:eighteen', 's37:four', 's38:add', 's38:eighty', 's39:personal', 's39:rent']
+const BEATS = ['s21:three', 's21:government', 's28:swing', 's30:pushing', 's33:faster', 's33:slower', 's34:step', 's37:cheaper', 's39:gas', 's21:bureau', 's22:month', 's22:eighty', 's22:stores', 's22:rental', 's22:doctors', 's23:giant', 's23:cpi', 's24:thousand', 's24:thirty', 's24:point', 's25:weighted', 's26:housing', 's26:thirty', 's27:rents', 's27:gum', 's27:nobody', 's28:core', 's28:food', 's28:energy', 's29:headline', 's29:core', 's30:gap', 's31:pce', 's32:catch', 's33:rent', 's33:drive', 's33:own', 's34:fifteen', 's34:six', 's34:two', 's34:total', 's35:five', 's35:seventy', 's36:eighteen', 's37:four', 's38:add', 's38:eighty', 's39:personal', 's39:rent']
 export const DD_MEASURE = makePiece('dd-measure', 'Measuring inflation in paper-cut: a BUREAU OF LABOR STATISTICS building and a clerk with a clipboard, 80,000 ITEMS A MONTH from a store, a rental home and a doctor\'s office, all dropping into one giant basket CONSUMER PRICE INDEX (CPI); $1,000 LAST YEAR vs $1,037 TODAY = INFLATION 3.7%; a paper pie where SHELTER is 36% (THE BIGGEST PIECE), a thermometer jumps when RENTS JUMP but barely moves for GUM x2; CORE = WITHOUT FOOD + ENERGY, thermometers HEADLINE 3.7% vs CORE 2.6% (THE GAP = FOOD + ENERGY PUSHING; THE FED\'S TARGET USES PCE); your own inflation: RENT IN A HOT CITY, DRIVE A LOT; paper jars RENT $1,500 +$75, FOOD $600 +$18, GAS $200 −$4, $89 ÷ $2,300, YOU: 3.9%, RENT DRIVES YOUR NUMBER', {
-  mood: 'light', Component: Measure, beats: [...BEATS, ...ACC],
+  mood: 'light', Component: Measure, beats: BEATS,
   sfx: [['s22:eighty', 'pop', 0.1], ['s23:giant', 'whoosh', 0.1], ['s24:point', 'ding', 0.1], ['s26:thirty', 'pop', 0.1], ['s27:rents', 'riser', 0.08], ['s27:gum', 'softpop', 0.08], ['s28:food', 'swish', 0.08], ['s28:energy', 'swish', 0.08], ['s29:headline', 'tick', 0.08], ['s34:fifteen', 'pop', 0.08], ['s34:six', 'pop', 0.08], ['s34:two', 'pop', 0.08], ['s35:seventy', 'coin', 0.08], ['s36:eighteen', 'coin', 0.08], ['s37:four', 'coin', 0.08], ['s39:personal', 'ding', 0.12]] })

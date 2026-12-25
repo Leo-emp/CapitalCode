@@ -5,6 +5,7 @@ import { IKEA_BUILD } from './ikea-build'
 import { BUFFET_SMILE } from './buffet-smile'
 import { HOTEL_FEE } from './why-your-hotel-room-costs-more-than-it-said'
 import { ANTHROPIC_SHARES } from './anthropic-shares'
+import { TAX_REFUND } from './your-tax-refund-is-a-0-loan-to-the-government'
 
 export const POSTS: Post[] = [
   UBER_RAIN,
@@ -12,6 +13,7 @@ export const POSTS: Post[] = [
   BUFFET_SMILE,
   HOTEL_FEE,
   ANTHROPIC_SHARES,
+  TAX_REFUND,
 ]
 
 export const getPost = (id: string): Post => {

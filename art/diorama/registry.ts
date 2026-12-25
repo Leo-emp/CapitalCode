@@ -16,10 +16,24 @@ export type Piece = {
   Component: React.FC<PieceProps>
   mood?: Mood                                  // # the piece's usual mood (light/dark); a plan shot can override it
   canvas?: Canvas                              // # 'wide' 1920×1080 (long videos, the default) or 'tall' 1080×1920 (Shorts)
+  // # owner HARD RULE 2026-11-18: never one scene for a video, never plain-colour backgrounds. A Short piece declares
+  // # the illustrated settings it shows: from which cue each one starts, its name, and the things drawn in it
+  // # (at least 3 — a gradient sky is not a scene). The Short plan gate turns these into a scene timeline and checks it.
+  scenes?: { at: string; name: string; drawn: string[] }[]
+  src?: string                                 // # the source file that made the piece (filled in by makePiece; the gate lints it)
 }
 export type Canvas = 'wide' | 'tall'
 export const CANVAS: Record<Canvas, { w: number; h: number }> = { wide: { w: 1920, h: 1080 }, tall: { w: 1080, h: 1920 } }
-export const makePiece = (id: string, title: string, p: Omit<Piece, 'id' | 'title'>): Piece => ({ id, title, ...p })
+// # the file that called makePiece, from the stack (so the Short gate can lint the art source for looping motion / text lists)
+const callerFile = (): string | undefined => {
+  for (const l of (new Error().stack ?? '').split('\n').slice(1)) {
+    const m = l.match(/(file:\/\/\/[^\s)]+?\.tsx?|[A-Za-z]:[\\/][^\s)]+?\.tsx?|\/[^\s)]+?\.tsx?):\d+:\d+/)
+    if (!m || /registry\.tsx?$/.test(m[1])) continue
+    return m[1].startsWith('file:///') ? decodeURIComponent(m[1].slice(8)) : m[1]
+  }
+  return undefined
+}
+export const makePiece = (id: string, title: string, p: Omit<Piece, 'id' | 'title'>): Piece => ({ id, title, src: callerFile(), ...p })
 
 const LIST: Piece[] = []
 export const PIECES: readonly Piece[] = LIST

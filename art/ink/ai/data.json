@@ -1,0 +1,1411 @@
+{
+  "job": "temp/jobs/20261216-1720_why-ai-uses-so-much-electricity",
+  "voice": "ink/ai/voice.wav",
+  "frames": 2476,
+  "words": [
+    {
+      "t": "You",
+      "s": 0,
+      "e": 0.14,
+      "sid": "s1"
+    },
+    {
+      "t": "ask",
+      "s": 0.14,
+      "e": 0.36,
+      "sid": "s1"
+    },
+    {
+      "t": "ChatGPT",
+      "s": 0.36,
+      "e": 0.66,
+      "sid": "s1"
+    },
+    {
+      "t": "what",
+      "s": 1.16,
+      "e": 1.52,
+      "sid": "s1"
+    },
+    {
+      "t": "to",
+      "s": 1.52,
+      "e": 1.7,
+      "sid": "s1"
+    },
+    {
+      "t": "cook",
+      "s": 1.7,
+      "e": 1.88,
+      "sid": "s1"
+    },
+    {
+      "t": "for",
+      "s": 1.88,
+      "e": 2.08,
+      "sid": "s1"
+    },
+    {
+      "t": "dinner",
+      "s": 2.08,
+      "e": 2.32,
+      "sid": "s1"
+    },
+    {
+      "t": "Two",
+      "s": 2.807,
+      "e": 2.94,
+      "sid": "s2"
+    },
+    {
+      "t": "seconds",
+      "s": 2.94,
+      "e": 3.22,
+      "sid": "s2"
+    },
+    {
+      "t": "later",
+      "s": 3.22,
+      "e": 3.56,
+      "sid": "s2"
+    },
+    {
+      "t": "you",
+      "s": 3.983,
+      "e": 4.06,
+      "sid": "s2"
+    },
+    {
+      "t": "get",
+      "s": 4.06,
+      "e": 4.18,
+      "sid": "s2"
+    },
+    {
+      "t": "an",
+      "s": 4.18,
+      "e": 4.28,
+      "sid": "s2"
+    },
+    {
+      "t": "answer",
+      "s": 4.28,
+      "e": 4.62,
+      "sid": "s2"
+    },
+    {
+      "t": "But",
+      "s": 5.257,
+      "e": 5.32,
+      "sid": "s3"
+    },
+    {
+      "t": "that",
+      "s": 5.32,
+      "e": 5.48,
+      "sid": "s3"
+    },
+    {
+      "t": "tiny",
+      "s": 5.48,
+      "e": 5.8,
+      "sid": "s3"
+    },
+    {
+      "t": "question",
+      "s": 5.8,
+      "e": 6.16,
+      "sid": "s3"
+    },
+    {
+      "t": "is",
+      "s": 6.16,
+      "e": 6.58,
+      "sid": "s3"
+    },
+    {
+      "t": "part",
+      "s": 6.58,
+      "e": 6.8,
+      "sid": "s3"
+    },
+    {
+      "t": "of",
+      "s": 6.8,
+      "e": 6.94,
+      "sid": "s3"
+    },
+    {
+      "t": "something",
+      "s": 6.94,
+      "e": 7.22,
+      "sid": "s3"
+    },
+    {
+      "t": "that",
+      "s": 7.22,
+      "e": 7.4,
+      "sid": "s3"
+    },
+    {
+      "t": "could",
+      "s": 7.4,
+      "e": 7.52,
+      "sid": "s3"
+    },
+    {
+      "t": "soon",
+      "s": 7.52,
+      "e": 7.86,
+      "sid": "s3"
+    },
+    {
+      "t": "consume",
+      "s": 7.86,
+      "e": 8.28,
+      "sid": "s3"
+    },
+    {
+      "t": "as",
+      "s": 8.28,
+      "e": 8.62,
+      "sid": "s3"
+    },
+    {
+      "t": "much",
+      "s": 8.62,
+      "e": 8.98,
+      "sid": "s3"
+    },
+    {
+      "t": "electricity",
+      "s": 8.98,
+      "e": 9.44,
+      "sid": "s3"
+    },
+    {
+      "t": "as",
+      "s": 9.44,
+      "e": 10.02,
+      "sid": "s3"
+    },
+    {
+      "t": "an",
+      "s": 10.02,
+      "e": 10.12,
+      "sid": "s3"
+    },
+    {
+      "t": "entire",
+      "s": 10.12,
+      "e": 10.5,
+      "sid": "s3"
+    },
+    {
+      "t": "country",
+      "s": 10.5,
+      "e": 10.86,
+      "sid": "s3"
+    },
+    {
+      "t": "Here's",
+      "s": 11.407,
+      "e": 11.6,
+      "sid": "s4"
+    },
+    {
+      "t": "why",
+      "s": 11.6,
+      "e": 11.86,
+      "sid": "s4"
+    },
+    {
+      "t": "Your",
+      "s": 12.54,
+      "e": 12.62,
+      "sid": "s5"
+    },
+    {
+      "t": "question",
+      "s": 12.62,
+      "e": 12.94,
+      "sid": "s5"
+    },
+    {
+      "t": "is",
+      "s": 12.94,
+      "e": 13.1,
+      "sid": "s5"
+    },
+    {
+      "t": "processed",
+      "s": 13.1,
+      "e": 13.58,
+      "sid": "s5"
+    },
+    {
+      "t": "inside",
+      "s": 13.58,
+      "e": 14.1,
+      "sid": "s5"
+    },
+    {
+      "t": "a",
+      "s": 14.1,
+      "e": 14.28,
+      "sid": "s5"
+    },
+    {
+      "t": "massive",
+      "s": 14.28,
+      "e": 14.66,
+      "sid": "s5"
+    },
+    {
+      "t": "data",
+      "s": 14.66,
+      "e": 14.9,
+      "sid": "s5"
+    },
+    {
+      "t": "center",
+      "s": 14.9,
+      "e": 15.22,
+      "sid": "s5"
+    },
+    {
+      "t": "packed",
+      "s": 15.22,
+      "e": 15.58,
+      "sid": "s5"
+    },
+    {
+      "t": "with",
+      "s": 15.58,
+      "e": 15.8,
+      "sid": "s5"
+    },
+    {
+      "t": "powerful",
+      "s": 15.8,
+      "e": 16.16,
+      "sid": "s5"
+    },
+    {
+      "t": "computers",
+      "s": 16.16,
+      "e": 16.68,
+      "sid": "s5"
+    },
+    {
+      "t": "And",
+      "s": 17.253,
+      "e": 17.34,
+      "sid": "s6"
+    },
+    {
+      "t": "every",
+      "s": 17.34,
+      "e": 17.58,
+      "sid": "s6"
+    },
+    {
+      "t": "question",
+      "s": 17.58,
+      "e": 18.02,
+      "sid": "s6"
+    },
+    {
+      "t": "image",
+      "s": 18.39,
+      "e": 18.62,
+      "sid": "s6"
+    },
+    {
+      "t": "and",
+      "s": 19.08,
+      "e": 19.16,
+      "sid": "s6"
+    },
+    {
+      "t": "AI-generated",
+      "s": 19.16,
+      "e": 19.8,
+      "sid": "s6"
+    },
+    {
+      "t": "video",
+      "s": 19.8,
+      "e": 20.3,
+      "sid": "s6"
+    },
+    {
+      "t": "requires",
+      "s": 20.3,
+      "e": 20.86,
+      "sid": "s6"
+    },
+    {
+      "t": "electricity",
+      "s": 20.86,
+      "e": 21.52,
+      "sid": "s6"
+    },
+    {
+      "t": "But",
+      "s": 22.02,
+      "e": 22.26,
+      "sid": "s7"
+    },
+    {
+      "t": "the",
+      "s": 22.26,
+      "e": 22.36,
+      "sid": "s7"
+    },
+    {
+      "t": "real",
+      "s": 22.36,
+      "e": 22.54,
+      "sid": "s7"
+    },
+    {
+      "t": "problem",
+      "s": 22.54,
+      "e": 22.92,
+      "sid": "s7"
+    },
+    {
+      "t": "isn't",
+      "s": 22.92,
+      "e": 23.36,
+      "sid": "s7"
+    },
+    {
+      "t": "one",
+      "s": 23.36,
+      "e": 23.68,
+      "sid": "s7"
+    },
+    {
+      "t": "person",
+      "s": 23.68,
+      "e": 24.06,
+      "sid": "s7"
+    },
+    {
+      "t": "asking",
+      "s": 24.06,
+      "e": 24.44,
+      "sid": "s7"
+    },
+    {
+      "t": "one",
+      "s": 24.44,
+      "e": 24.82,
+      "sid": "s7"
+    },
+    {
+      "t": "question",
+      "s": 24.82,
+      "e": 25.3,
+      "sid": "s7"
+    },
+    {
+      "t": "It's",
+      "s": 25.74,
+      "e": 26.04,
+      "sid": "s8"
+    },
+    {
+      "t": "billions",
+      "s": 26.04,
+      "e": 26.5,
+      "sid": "s8"
+    },
+    {
+      "t": "of",
+      "s": 26.5,
+      "e": 26.8,
+      "sid": "s8"
+    },
+    {
+      "t": "requests",
+      "s": 26.8,
+      "e": 27.32,
+      "sid": "s8"
+    },
+    {
+      "t": "happening",
+      "s": 27.32,
+      "e": 27.86,
+      "sid": "s8"
+    },
+    {
+      "t": "around",
+      "s": 27.86,
+      "e": 28.14,
+      "sid": "s8"
+    },
+    {
+      "t": "the",
+      "s": 28.14,
+      "e": 28.28,
+      "sid": "s8"
+    },
+    {
+      "t": "clock",
+      "s": 28.28,
+      "e": 28.58,
+      "sid": "s8"
+    },
+    {
+      "t": "And",
+      "s": 28.58,
+      "e": 29.18,
+      "sid": "s9"
+    },
+    {
+      "t": "those",
+      "s": 29.18,
+      "e": 29.36,
+      "sid": "s9"
+    },
+    {
+      "t": "computers",
+      "s": 29.36,
+      "e": 29.72,
+      "sid": "s9"
+    },
+    {
+      "t": "need",
+      "s": 29.72,
+      "e": 30.04,
+      "sid": "s9"
+    },
+    {
+      "t": "even",
+      "s": 30.04,
+      "e": 30.36,
+      "sid": "s9"
+    },
+    {
+      "t": "more",
+      "s": 30.36,
+      "e": 30.72,
+      "sid": "s9"
+    },
+    {
+      "t": "electricity",
+      "s": 30.72,
+      "e": 31.18,
+      "sid": "s9"
+    },
+    {
+      "t": "to",
+      "s": 31.18,
+      "e": 31.72,
+      "sid": "s9"
+    },
+    {
+      "t": "keep",
+      "s": 31.72,
+      "e": 31.9,
+      "sid": "s9"
+    },
+    {
+      "t": "themselves",
+      "s": 31.9,
+      "e": 32.3,
+      "sid": "s9"
+    },
+    {
+      "t": "cool",
+      "s": 32.3,
+      "e": 32.72,
+      "sid": "s9"
+    },
+    {
+      "t": "In",
+      "s": 33.14,
+      "e": 33.22,
+      "sid": "s10"
+    },
+    {
+      "t": "twenty",
+      "s": 33.22,
+      "e": 33.627,
+      "sid": "s10"
+    },
+    {
+      "t": "twenty-four",
+      "s": 33.627,
+      "e": 34.44,
+      "sid": "s10"
+    },
+    {
+      "t": "data",
+      "s": 34.44,
+      "e": 34.5,
+      "sid": "s10"
+    },
+    {
+      "t": "centers",
+      "s": 34.5,
+      "e": 34.88,
+      "sid": "s10"
+    },
+    {
+      "t": "worldwide",
+      "s": 34.88,
+      "e": 35.5,
+      "sid": "s10"
+    },
+    {
+      "t": "consumed",
+      "s": 35.5,
+      "e": 36.02,
+      "sid": "s10"
+    },
+    {
+      "t": "around",
+      "s": 36.02,
+      "e": 36.4,
+      "sid": "s10"
+    },
+    {
+      "t": "four",
+      "s": 36.4,
+      "e": 36.596,
+      "sid": "s10"
+    },
+    {
+      "t": "hundred",
+      "s": 36.596,
+      "e": 36.794,
+      "sid": "s10"
+    },
+    {
+      "t": "and",
+      "s": 36.794,
+      "e": 36.878,
+      "sid": "s10"
+    },
+    {
+      "t": "fifteen",
+      "s": 36.878,
+      "e": 37.3,
+      "sid": "s10"
+    },
+    {
+      "t": "terawatt-hours",
+      "s": 37.3,
+      "e": 38.22,
+      "sid": "s10"
+    },
+    {
+      "t": "of",
+      "s": 38.48,
+      "e": 38.7,
+      "sid": "s10"
+    },
+    {
+      "t": "electricity",
+      "s": 38.7,
+      "e": 39.14,
+      "sid": "s10"
+    },
+    {
+      "t": "That's",
+      "s": 39.88,
+      "e": 40.22,
+      "sid": "s11"
+    },
+    {
+      "t": "enough",
+      "s": 40.22,
+      "e": 40.4,
+      "sid": "s11"
+    },
+    {
+      "t": "to",
+      "s": 40.4,
+      "e": 40.58,
+      "sid": "s11"
+    },
+    {
+      "t": "power",
+      "s": 40.58,
+      "e": 40.82,
+      "sid": "s11"
+    },
+    {
+      "t": "about",
+      "s": 40.82,
+      "e": 41.1,
+      "sid": "s11"
+    },
+    {
+      "t": "forty",
+      "s": 41.1,
+      "e": 41.5,
+      "sid": "s11"
+    },
+    {
+      "t": "million",
+      "s": 41.5,
+      "e": 41.86,
+      "sid": "s11"
+    },
+    {
+      "t": "American",
+      "s": 41.86,
+      "e": 42.4,
+      "sid": "s11"
+    },
+    {
+      "t": "homes",
+      "s": 42.4,
+      "e": 42.8,
+      "sid": "s11"
+    },
+    {
+      "t": "for",
+      "s": 42.8,
+      "e": 43.04,
+      "sid": "s11"
+    },
+    {
+      "t": "a",
+      "s": 43.04,
+      "e": 43.18,
+      "sid": "s11"
+    },
+    {
+      "t": "whole",
+      "s": 43.18,
+      "e": 43.38,
+      "sid": "s11"
+    },
+    {
+      "t": "year",
+      "s": 43.38,
+      "e": 43.78,
+      "sid": "s11"
+    },
+    {
+      "t": "By",
+      "s": 44.352,
+      "e": 44.44,
+      "sid": "s12"
+    },
+    {
+      "t": "twenty",
+      "s": 44.44,
+      "e": 44.741,
+      "sid": "s12"
+    },
+    {
+      "t": "thirty",
+      "s": 44.741,
+      "e": 45.34,
+      "sid": "s12"
+    },
+    {
+      "t": "that",
+      "s": 45.358,
+      "e": 45.46,
+      "sid": "s12"
+    },
+    {
+      "t": "could",
+      "s": 45.46,
+      "e": 45.58,
+      "sid": "s12"
+    },
+    {
+      "t": "reach",
+      "s": 45.58,
+      "e": 45.82,
+      "sid": "s12"
+    },
+    {
+      "t": "nine",
+      "s": 45.82,
+      "e": 46.101,
+      "sid": "s12"
+    },
+    {
+      "t": "hundred",
+      "s": 46.101,
+      "e": 46.38,
+      "sid": "s12"
+    },
+    {
+      "t": "and",
+      "s": 46.38,
+      "e": 46.5,
+      "sid": "s12"
+    },
+    {
+      "t": "forty-five",
+      "s": 46.5,
+      "e": 47.1,
+      "sid": "s12"
+    },
+    {
+      "t": "terawatt-hours",
+      "s": 47.1,
+      "e": 47.6,
+      "sid": "s12"
+    },
+    {
+      "t": "More",
+      "s": 48.288,
+      "e": 48.44,
+      "sid": "s13"
+    },
+    {
+      "t": "than",
+      "s": 48.44,
+      "e": 48.64,
+      "sid": "s13"
+    },
+    {
+      "t": "double",
+      "s": 48.64,
+      "e": 48.86,
+      "sid": "s13"
+    },
+    {
+      "t": "in",
+      "s": 49.329,
+      "e": 49.42,
+      "sid": "s13"
+    },
+    {
+      "t": "just",
+      "s": 49.42,
+      "e": 49.62,
+      "sid": "s13"
+    },
+    {
+      "t": "six",
+      "s": 49.62,
+      "e": 49.92,
+      "sid": "s13"
+    },
+    {
+      "t": "years",
+      "s": 49.92,
+      "e": 50.26,
+      "sid": "s13"
+    },
+    {
+      "t": "That's",
+      "s": 50.78,
+      "e": 51.12,
+      "sid": "s14"
+    },
+    {
+      "t": "roughly",
+      "s": 51.12,
+      "e": 51.38,
+      "sid": "s14"
+    },
+    {
+      "t": "as",
+      "s": 51.38,
+      "e": 51.62,
+      "sid": "s14"
+    },
+    {
+      "t": "much",
+      "s": 51.62,
+      "e": 51.82,
+      "sid": "s14"
+    },
+    {
+      "t": "electricity",
+      "s": 51.82,
+      "e": 52.2,
+      "sid": "s14"
+    },
+    {
+      "t": "as",
+      "s": 52.2,
+      "e": 52.56,
+      "sid": "s14"
+    },
+    {
+      "t": "Japan",
+      "s": 52.56,
+      "e": 52.86,
+      "sid": "s14"
+    },
+    {
+      "t": "uses",
+      "s": 52.86,
+      "e": 53.22,
+      "sid": "s14"
+    },
+    {
+      "t": "in",
+      "s": 53.22,
+      "e": 53.46,
+      "sid": "s14"
+    },
+    {
+      "t": "a",
+      "s": 53.46,
+      "e": 53.6,
+      "sid": "s14"
+    },
+    {
+      "t": "year",
+      "s": 53.6,
+      "e": 53.78,
+      "sid": "s14"
+    },
+    {
+      "t": "An",
+      "s": 54.362,
+      "e": 54.46,
+      "sid": "s15"
+    },
+    {
+      "t": "entire",
+      "s": 54.46,
+      "e": 54.82,
+      "sid": "s15"
+    },
+    {
+      "t": "country's",
+      "s": 54.82,
+      "e": 55.38,
+      "sid": "s15"
+    },
+    {
+      "t": "worth",
+      "s": 55.38,
+      "e": 55.48,
+      "sid": "s15"
+    },
+    {
+      "t": "of",
+      "s": 55.48,
+      "e": 55.66,
+      "sid": "s15"
+    },
+    {
+      "t": "power",
+      "s": 55.66,
+      "e": 56.04,
+      "sid": "s15"
+    },
+    {
+      "t": "just",
+      "s": 56.04,
+      "e": 56.46,
+      "sid": "s15"
+    },
+    {
+      "t": "to",
+      "s": 56.46,
+      "e": 56.64,
+      "sid": "s15"
+    },
+    {
+      "t": "run",
+      "s": 56.64,
+      "e": 56.84,
+      "sid": "s15"
+    },
+    {
+      "t": "data",
+      "s": 56.84,
+      "e": 57.06,
+      "sid": "s15"
+    },
+    {
+      "t": "centers",
+      "s": 57.06,
+      "e": 57.42,
+      "sid": "s15"
+    },
+    {
+      "t": "And",
+      "s": 57.42,
+      "e": 58.22,
+      "sid": "s16"
+    },
+    {
+      "t": "here's",
+      "s": 58.22,
+      "e": 58.48,
+      "sid": "s16"
+    },
+    {
+      "t": "the",
+      "s": 58.48,
+      "e": 58.6,
+      "sid": "s16"
+    },
+    {
+      "t": "part",
+      "s": 58.6,
+      "e": 58.78,
+      "sid": "s16"
+    },
+    {
+      "t": "most",
+      "s": 58.78,
+      "e": 59.04,
+      "sid": "s16"
+    },
+    {
+      "t": "people",
+      "s": 59.04,
+      "e": 59.28,
+      "sid": "s16"
+    },
+    {
+      "t": "never",
+      "s": 59.28,
+      "e": 59.58,
+      "sid": "s16"
+    },
+    {
+      "t": "think",
+      "s": 59.58,
+      "e": 59.84,
+      "sid": "s16"
+    },
+    {
+      "t": "about",
+      "s": 59.84,
+      "e": 60.12,
+      "sid": "s16"
+    },
+    {
+      "t": "Each",
+      "s": 60.746,
+      "e": 60.92,
+      "sid": "s17"
+    },
+    {
+      "t": "answer",
+      "s": 60.92,
+      "e": 61.28,
+      "sid": "s17"
+    },
+    {
+      "t": "is",
+      "s": 61.28,
+      "e": 61.66,
+      "sid": "s17"
+    },
+    {
+      "t": "actually",
+      "s": 61.66,
+      "e": 62.08,
+      "sid": "s17"
+    },
+    {
+      "t": "getting",
+      "s": 62.08,
+      "e": 62.36,
+      "sid": "s17"
+    },
+    {
+      "t": "more",
+      "s": 62.36,
+      "e": 62.76,
+      "sid": "s17"
+    },
+    {
+      "t": "efficient",
+      "s": 62.76,
+      "e": 63.26,
+      "sid": "s17"
+    },
+    {
+      "t": "Google",
+      "s": 63.88,
+      "e": 64,
+      "sid": "s17"
+    },
+    {
+      "t": "says",
+      "s": 64,
+      "e": 64.28,
+      "sid": "s17"
+    },
+    {
+      "t": "the",
+      "s": 64.28,
+      "e": 64.5,
+      "sid": "s17"
+    },
+    {
+      "t": "power",
+      "s": 64.5,
+      "e": 64.74,
+      "sid": "s17"
+    },
+    {
+      "t": "for",
+      "s": 64.74,
+      "e": 65,
+      "sid": "s17"
+    },
+    {
+      "t": "one",
+      "s": 65,
+      "e": 65.32,
+      "sid": "s17"
+    },
+    {
+      "t": "typical",
+      "s": 65.32,
+      "e": 65.7,
+      "sid": "s17"
+    },
+    {
+      "t": "question",
+      "s": 65.7,
+      "e": 66.16,
+      "sid": "s17"
+    },
+    {
+      "t": "dropped",
+      "s": 66.16,
+      "e": 66.54,
+      "sid": "s17"
+    },
+    {
+      "t": "about",
+      "s": 66.54,
+      "e": 66.82,
+      "sid": "s17"
+    },
+    {
+      "t": "thirty-three",
+      "s": 66.82,
+      "e": 67.28,
+      "sid": "s17"
+    },
+    {
+      "t": "times",
+      "s": 67.28,
+      "e": 67.82,
+      "sid": "s17"
+    },
+    {
+      "t": "in",
+      "s": 67.82,
+      "e": 68.04,
+      "sid": "s17"
+    },
+    {
+      "t": "a",
+      "s": 68.04,
+      "e": 68.18,
+      "sid": "s17"
+    },
+    {
+      "t": "single",
+      "s": 68.18,
+      "e": 68.4,
+      "sid": "s17"
+    },
+    {
+      "t": "year",
+      "s": 68.4,
+      "e": 68.8,
+      "sid": "s17"
+    },
+    {
+      "t": "But",
+      "s": 69.32,
+      "e": 69.4,
+      "sid": "s18"
+    },
+    {
+      "t": "cheaper",
+      "s": 69.4,
+      "e": 69.7,
+      "sid": "s18"
+    },
+    {
+      "t": "answers",
+      "s": 69.7,
+      "e": 70.2,
+      "sid": "s18"
+    },
+    {
+      "t": "don't",
+      "s": 70.2,
+      "e": 70.68,
+      "sid": "s18"
+    },
+    {
+      "t": "mean",
+      "s": 70.68,
+      "e": 70.86,
+      "sid": "s18"
+    },
+    {
+      "t": "less",
+      "s": 70.86,
+      "e": 71.12,
+      "sid": "s18"
+    },
+    {
+      "t": "electricity",
+      "s": 71.12,
+      "e": 71.62,
+      "sid": "s18"
+    },
+    {
+      "t": "They",
+      "s": 72.315,
+      "e": 72.42,
+      "sid": "s18"
+    },
+    {
+      "t": "mean",
+      "s": 72.42,
+      "e": 72.56,
+      "sid": "s18"
+    },
+    {
+      "t": "more",
+      "s": 72.56,
+      "e": 72.76,
+      "sid": "s18"
+    },
+    {
+      "t": "questions",
+      "s": 72.76,
+      "e": 73.24,
+      "sid": "s18"
+    },
+    {
+      "t": "More",
+      "s": 73.88,
+      "e": 73.96,
+      "sid": "s19"
+    },
+    {
+      "t": "images",
+      "s": 73.96,
+      "e": 74.32,
+      "sid": "s19"
+    },
+    {
+      "t": "More",
+      "s": 75,
+      "e": 75.08,
+      "sid": "s19"
+    },
+    {
+      "t": "videos",
+      "s": 75.08,
+      "e": 75.42,
+      "sid": "s19"
+    },
+    {
+      "t": "More",
+      "s": 76.16,
+      "e": 76.3,
+      "sid": "s19"
+    },
+    {
+      "t": "AI",
+      "s": 76.3,
+      "e": 76.64,
+      "sid": "s19"
+    },
+    {
+      "t": "inside",
+      "s": 76.64,
+      "e": 77.12,
+      "sid": "s19"
+    },
+    {
+      "t": "every",
+      "s": 77.12,
+      "e": 77.62,
+      "sid": "s19"
+    },
+    {
+      "t": "app",
+      "s": 77.62,
+      "e": 77.88,
+      "sid": "s19"
+    },
+    {
+      "t": "you",
+      "s": 77.88,
+      "e": 78.04,
+      "sid": "s19"
+    },
+    {
+      "t": "open",
+      "s": 78.04,
+      "e": 78.34,
+      "sid": "s19"
+    },
+    {
+      "t": "And",
+      "s": 79.007,
+      "e": 79.08,
+      "sid": "s20"
+    },
+    {
+      "t": "the",
+      "s": 79.08,
+      "e": 79.18,
+      "sid": "s20"
+    },
+    {
+      "t": "AI",
+      "s": 79.18,
+      "e": 79.42,
+      "sid": "s20"
+    },
+    {
+      "t": "revolution",
+      "s": 79.42,
+      "e": 79.82,
+      "sid": "s20"
+    },
+    {
+      "t": "It's",
+      "s": 79.82,
+      "e": 80.68,
+      "sid": "s20"
+    },
+    {
+      "t": "only",
+      "s": 80.68,
+      "e": 80.8,
+      "sid": "s20"
+    },
+    {
+      "t": "getting",
+      "s": 80.8,
+      "e": 81.02,
+      "sid": "s20"
+    },
+    {
+      "t": "started",
+      "s": 81.02,
+      "e": 81.32,
+      "sid": "s20"
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "text": "You ask *ChatGPT* what to cook for *dinner.*",
+      "chapter": "hook"
+    },
+    {
+      "id": "s2",
+      "text": "[*2*|Two] seconds later, you get an *answer.*",
+      "chapter": "hook"
+    },
+    {
+      "id": "s3",
+      "text": "But that *tiny* question / is part of something that could soon consume / as much *electricity* as an *entire country.*",
+      "chapter": "hook"
+    },
+    {
+      "id": "s4",
+      "text": "Here's *why.*",
+      "chapter": "why"
+    },
+    {
+      "id": "s5",
+      "text": "Your question is processed inside a *massive data center* / packed with powerful *computers.*",
+      "chapter": "why"
+    },
+    {
+      "id": "s6",
+      "text": "And every *question,* *image,* and *AI-generated video* / requires *electricity.*",
+      "chapter": "why"
+    },
+    {
+      "id": "s7",
+      "text": "But the real problem isn't / *one person* asking *one question.*",
+      "chapter": "why"
+    },
+    {
+      "id": "s8",
+      "text": "It's *billions* of requests, / happening *around the clock.*",
+      "chapter": "why"
+    },
+    {
+      "id": "s9",
+      "text": "And those computers need *even more* electricity / to keep themselves *cool.*",
+      "chapter": "why"
+    },
+    {
+      "id": "s10",
+      "text": "In [2024,|twenty twenty-four,] data centers worldwide consumed around / [*415 terawatt-hours*|four hundred and fifteen terawatt-hours] of electricity.",
+      "chapter": "reveal"
+    },
+    {
+      "id": "s11",
+      "text": "That's enough to power about [*40 million*|forty million] *American homes* / for a whole year.",
+      "chapter": "reveal"
+    },
+    {
+      "id": "s12",
+      "text": "By [2030,|twenty thirty,] that could reach / [*945 terawatt-hours.*|nine hundred and forty-five terawatt-hours.]",
+      "chapter": "reveal"
+    },
+    {
+      "id": "s13",
+      "text": "More than *double,* in just [*6*|six] years.",
+      "chapter": "reveal"
+    },
+    {
+      "id": "s14",
+      "text": "That's roughly as much electricity / as *Japan* uses in a year.",
+      "chapter": "reveal"
+    },
+    {
+      "id": "s15",
+      "text": "An *entire country's* worth of power, / just to run *data centers.*",
+      "chapter": "reveal"
+    },
+    {
+      "id": "s16",
+      "text": "And here's the part / most people *never* think about.",
+      "chapter": "twist"
+    },
+    {
+      "id": "s17",
+      "text": "Each answer is actually getting *more efficient.* / Google says the power for one typical question / dropped about [*33 times*|thirty-three times] in a single year.",
+      "chapter": "twist"
+    },
+    {
+      "id": "s18",
+      "text": "But *cheaper* answers don't mean *less* electricity. / They mean *more questions.*",
+      "chapter": "twist"
+    },
+    {
+      "id": "s19",
+      "text": "More *images.* More *videos.* / More *AI* inside every app you open.",
+      "chapter": "twist"
+    },
+    {
+      "id": "s20",
+      "text": "And the *AI revolution?* / It's only getting *started.*",
+      "chapter": "twist"
+    }
+  ]
+}

@@ -3,7 +3,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { register } from '../cli'
 import { isDone, loadJob, markStep, readJson, unmarkFrom } from '../jobs'
-import { artFingerprint, autoSfx, MIX, chunkKeys, concatVideos, countFrames, mixAudio, mux, pruneChunks, remotionRange, renderChunks, renderStills, splitChunks } from '../render'
+import { artFingerprint, autoSfx, jobMix, chunkKeys, concatVideos, countFrames, mixAudio, mux, pruneChunks, remotionRange, renderChunks, renderStills, splitChunks } from '../render'
 import { pickTarget, renderOnAws, renderOnGithub, stillsOnAws, type Target } from '../cloud'
 import { refuse, result } from '../result'
 import { renderKeyFor } from '../run'
@@ -57,9 +57,11 @@ export const renderVideo = async (dir: string, tl: Timeline, voiceWav: string, o
 
   // # 4. audio: voice + planned SFX + soft whooshes on cuts, −14 LUFS, 5. mux
   const audio = join(dir, 'render', 'audio.wav')
-  const sfx = autoSfx(tl)
-  const aKey = `${fileHash(voiceWav)}:${JSON.stringify(sfx)}:${tl.durationInFrames}:${tl.canvas ?? 'wide'}:${JSON.stringify(tl.canvas === 'tall' ? MIX.short : MIX.long)}`
-  if (!stamped(audio, aKey)) { log(`mix: voice + ${sfx.length} sfx`); mixAudio(voiceWav, sfx, tl.durationInFrames / tl.fps, audio, undefined, tl.canvas === 'tall' ? MIX.short : MIX.long); stamp(audio, aKey) }
+  // # story Shorts (owner 2026-11-21: "a lot of repeated sound effect"): no automatic whoosh on every cut — only the few planned SFX
+  const sfx = (loadJob(dir) as { story?: unknown }).story === true ? tl.sfx : autoSfx(tl)
+  const mix = jobMix(dir, tl.canvas === 'tall') // # the approved loudness, plus this video's mix.json boost if it has one
+  const aKey = `${fileHash(voiceWav)}:${JSON.stringify(sfx)}:${tl.durationInFrames}:${tl.canvas ?? 'wide'}:${JSON.stringify(mix)}`
+  if (!stamped(audio, aKey)) { log(`mix: voice + ${sfx.length} sfx`); mixAudio(voiceWav, sfx, tl.durationInFrames / tl.fps, audio, undefined, mix); stamp(audio, aKey) }
   mux(video, audio, out)
   const secs = (Date.now() - t0) / 1000
   return { file: out, frames: tl.durationInFrames, seconds: Math.round(secs), chunks: chunks.length }
@@ -69,6 +71,13 @@ register('render', 'render <job> [--on=laptop|aws|github]  — pre-flight stills
   const dir = a.find((x) => !x.startsWith('--')) ?? refuse('give the job folder')
   if (!isDone(dir, 'gate_plan')) refuse('run gate-plan first')
   if (loadJob(dir).steps.gate_plan?.hash !== fileHash(join(dir, 'plan.json'))) refuse('plan.json changed since gate-plan — run gate-plan again')
+  // # owner HARD RULES (2026-11-18): a Short renders only after gate-stills passed for this exact plan + art source
+  if (loadJob(dir).kind === 'short') {
+    const sc = existsSync(join(dir, 'scenecheck.json')) ? readJson<{ ok: boolean; hash: string }>(join(dir, 'scenecheck.json')) : null
+    if (!sc?.ok) refuse('run gate-stills first — a Short needs rich illustrated backgrounds and no empty frames before it renders')
+    const { sceneHash } = await import('./stills')
+    if (!sc || sc.hash !== sceneHash(dir)) refuse('plan.json or the art changed since gate-stills — run gate-stills again')
+  }
   let on: Target = 'laptop'
   try { on = pickTarget(a) } catch (e) { refuse((e as Error).message) }
   const r = await renderVideo(dir, readJson<Timeline>(join(dir, 'timeline.json')), join(dir, 'voice.wav'), undefined, on)

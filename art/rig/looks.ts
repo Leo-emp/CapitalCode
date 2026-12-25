@@ -64,7 +64,22 @@ export const WORKER: Look = {
   hair: 'short', hairColor: '#1A1410', glasses: false, accessory: 'hardhat',
 }
 
-export const LOOKS: Record<string, Look> = { hero: HERO, buyer: BUYER, investor: INVESTOR, owner: OWNER, worker: WORKER }
+// # Story cast (2026-11-17): founders and customers for story-led videos — plain clothes, no ties
+const casual = (jacket: [string, string, string], outline: string, rim: string, hair: Look['hair'], hairColor: string, glasses = false, pants: [string, string] = ['#1E2633', '#323D4F']): Look => ({
+  jacket, jacketShade: jacket[2], sleeve: [jacket[1], jacket[2]], outline, rim, collar: jacket[0], tie: jacket[1],
+  pants, skin: ['#2B2A3A', '#13121C'], hair, hairColor, glasses, accessory: 'none',
+})
+// # Roommate one: coral-red hoodie, short dark hair
+export const ROOMIE: Look = casual(['#FF8A7A', '#E0493A', '#9A2A20'], '#5A1610', '#FFC2B8', 'short', '#1A1210')
+// # Roommate two: mustard sweater, cap
+export const ROOMIE2: Look = casual(['#FFD36B', '#E0A21E', '#8E6410'], '#4E3608', '#FFE9B0', 'cap', '#2A1E10', false, ['#2A3550', '#3B4868'])
+// # The engineer: slate-grey hoodie, glasses
+export const CODER: Look = casual(['#AFC0D4', '#6E8098', '#3C4A5E'], '#1E2836', '#DCE6F2', 'short', '#14100C', true)
+// # Guests / customers: violet coat with long hair, teal jacket bald
+export const GUEST: Look = casual(['#C9A4FF', '#8A5CE0', '#53309A'], '#2C1458', '#E6D6FF', 'long', '#2A1A12')
+export const GUEST2: Look = casual(['#7FE3D6', '#20A89A', '#0E6A60'], '#063A34', '#BFF5EE', 'bald', '#0E1320', false, ['#22303A', '#34444F'])
+
+export const LOOKS: Record<string, Look> = { hero: HERO, buyer: BUYER, investor: INVESTOR, owner: OWNER, worker: WORKER, roomie: ROOMIE, roomie2: ROOMIE2, coder: CODER, guest: GUEST, guest2: GUEST2 }
 
 // # Engine-facing lookup: never silently fall back to the hero on a typo
 export const getLook = (id: string): Look => {

@@ -4,13 +4,15 @@
 // ============================================================
 import React from 'react'
 import { approxMeasure } from '../thumbnails/fitText'
-import { useReport } from './kit'
+import { IgCtx, useReport } from './kit'
 
 // # lines centred on x; y = top of the first line; size = px (Bebas Neue)
 export type Line = { t: string; size: number; color?: string }
 export const Words: React.FC<{ name?: string; lines: Line[]; x: number; y: number; rotate?: number; ring?: string; ink?: string; outline?: string
-  gap?: number; touches?: string[] }> = ({ name = 'words', lines, x, y, rotate = 0, ring = '#FFFFFF', ink = '#FFFFFF', outline = '#05070C', gap = 0.06, touches }) => {
+  gap?: number; touches?: string[] }> = ({ name = 'words', lines, x, y, rotate = 0, ring = '#16223D', ink = '#FFFFFF', outline = '#05070C', gap = 0.06, touches }) => {
   const report = useReport()
+  const ig = React.useContext(IgCtx)
+  if (ig) { if (ig.mode === 'measure') ig.words.push({ lines, ring, ink, outline, x, w: Math.max(...lines.map((l) => approxMeasure(l.t, l.size) + l.size * 0.3)) }); return null } // the Instagram adapter re-sets these words
   let cy = y
   const rows = lines.map((l) => {
     const r = { ...l, w: approxMeasure(l.t, l.size) + l.size * 0.3, top: cy }

@@ -36,7 +36,9 @@ register('cover', 'cover <job> [--check]  — check + render the job\'s drawn co
   // # one sheet of all covers side by side for review
   const sheet = join(out, 'sheet.png')
   const tall = list[0].canvas === 'tall'
-  if (files.length === 1) ff(['-i', files[0], '-vf', tall ? 'scale=540:960' : 'scale=960:540', sheet], 'cover sheet')
+  const mixed = list.some((c) => c.canvas !== list[0].canvas) // e.g. a wide YouTube cover + a tall Instagram cover
+  if (mixed) ff([...files.flatMap((f) => ['-i', f]), '-filter_complex', `${files.map((_, i) => `[${i}:v]scale=-2:720[v${i}]`).join(';')};${files.map((_, i) => `[v${i}]`).join('')}hstack=inputs=${files.length}`, sheet], 'cover sheet')
+  else if (files.length === 1) ff(['-i', files[0], '-vf', tall ? 'scale=540:960' : 'scale=960:540', sheet], 'cover sheet')
   else ff([...files.flatMap((f) => ['-i', f]), '-filter_complex', `${files.map((_, i) => `[${i}:v]scale=${tall ? '540:960' : '960:540'}[v${i}]`).join(';')};${files.map((_, i) => `[v${i}]`).join('')}${tall ? 'hstack' : 'vstack'}=inputs=${files.length}`, sheet], 'cover sheet')
   result({ ok: true, covers: files, sheet })
 })

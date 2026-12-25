@@ -64,7 +64,7 @@ const Paper: React.FC<{ x: number; y: number; s?: number; r?: number; o?: number
 
 // ------------------------------------------------------------ 1) s1–s6: the newspaper test
 const Hook: React.FC<PieceProps> = ({ f, c }) => {
-  const s1 = c('s1'), paper = c('s1:newspaper'), free = c('s1:free'), cheap = c('s1:cheap'), two = c('s1:2'), readers = c('s1:readers')
+  const s1 = c('s1'), tested = c('s1:tested'), paper = c('s1:newspaper'), free = c('s1:free'), cheap = c('s1:cheap'), two = c('s1:2'), readers = c('s1:readers')
   const some = c('s2:some'), ended = c('s2:ended'), others = c('s3:others'), paid3 = c('s3:paid'), unless = c('s3:unless'), cancelled = c('s3:cancelled')
   const first = c('s4:first'), months = c('s4:months'), won = c('s4:won'), d20 = c('s4:20')
   const but = c('s5:but'), half = c('s5:half'), kept = c('s5:kept'), want = c('s5:want')
@@ -76,6 +76,8 @@ const Hook: React.FC<PieceProps> = ({ f, c }) => {
       <Headline f={f} lines={[[paper, 'A EUROPEAN NEWSPAPER', P.ink, 84], [two, '2 MILLION+ READERS', P.ink], [ended, 'ENDS BY ITSELF', P.ink], [paid3, 'TURNS INTO PAID', P.goldInk], [won, '+20% SUBSCRIBERS', P.mintInk, 104], [half, 'HALF DIDN\'T WANT IT', P.coralInk], [card, 'WHY IT WANTS YOUR CARD', P.goldInk, 80]]} />
       {A > 0 && <g opacity={A}>
         <g opacity={on(f, s1, 5)} transform={`translate(${CX} 640) scale(${pop(f, s1)})`}><Prop id="newspaper" x={0} y={0} size={300} f={f} /></g>
+        {/* # 2026-11-17: on "tested" a magnifier swings over the paper (the experiment begins) */}
+        <g opacity={on(f, tested, 5) * (1 - on(f, free, 6))} transform={`translate(${CX + 170} ${lerp(560, 600, on(f, tested, 12))}) rotate(-20) scale(${pop(f, tested)})`}><Prop id="magnifier" x={0} y={0} size={180} f={f} /></g>
         <g opacity={on(f, free, 5)}><Pass x={290} y={880} s={0.7 * pop(f, free)} /></g>
         <g opacity={on(f, cheap, 5)}><Pass x={710} y={880} s={0.7 * pop(f, cheap)} text="€0.99 TRIAL" /></g>
         <g opacity={on(f, two, 5)}>{Array.from({ length: 6 }, (_, k) => <Mini key={k} look={LOOKS[k]} x={170 + k * 132} y={1230} scale={0.85} frame={f} seed={k + 2} mood="happy" />)}</g>
@@ -172,7 +174,7 @@ const Flip: React.FC<PieceProps> = ({ f, c }) => {
 const Inertia: React.FC<PieceProps> = ({ f, c }) => {
   const s12 = c('s12'), study = c('s12:study'), renewed = c('s12:renewed'), d72 = c('s12:72'), cancelling = c('s12:cancelling'), month12 = c('s12:month')
   const so = c('s13:so'), month13 = c('s13:month'), after = c('s13:after'), month13b = c('s13:month#2'), card13 = c('s13:card'), kept13 = c('s13:kept'), charged = c('s13:charged')
-  const browsing = c('s14:browsing'), rarely = c('s14:rarely'), read = c('s14:read')
+  const browsing = c('s14:browsing'), rarely = c('s14:readers') /*  */, read = c('s14:read')
   const outside = c('s15:outside'), same15 = c('s15:same'), survey = c('s16:survey'), d42 = c('s16:42'), forgotten = c('s16:forgotten'), paying16 = c('s16:paying'), subscription16 = c('s16:subscription')
   const average = c('s17:average'), d133 = c('s17:133'), month17 = c('s17:month'), guessed = c('s17:guessed')
   const A = win(f, s12, so), B = win(f, so, outside), C = win(f, outside, average), D = on(f, average, 6)
@@ -286,7 +288,7 @@ const Maze: React.FC<PieceProps> = ({ f, c }) => {
 
 // ------------------------------------------------------------ 5) s21–s28: the twist and the self-check
 const Twist: React.FC<PieceProps> = ({ f, c }) => {
-  const twist = c('s21:twist'), years = c('s22:years'), autorenew = c('s22:autorenew'), d10 = c('s22:10'), more = c('s22:more')
+  const twist = c('s21:twist'), years = c('s22:years'), autorenew = c('s22:autorenew'), d10 = c('s22:10'), fewer = c('s22:fewer'), more = c('s22:more')
   const many = c('s23:many'), catchW = c('s23:catch'), never = c('s23:never')
   const wins = c('s24:wins'), scares = c('s24:scares'), away = c('s24:away')
   const want = c('s25:want'), open = c('s26:open'), count = c('s26:count'), things = c('s26:things'), last = c('s26:last')
@@ -304,6 +306,8 @@ const Twist: React.FC<PieceProps> = ({ f, c }) => {
     <g>
       <TallStage id="tr-twist" f={f} />
       <Headline f={f} lines={[[twist, 'THE TWIST', P.ink, 110], [d10, '10% FEWER SUBSCRIBERS', P.coralInk, 84], [catchW, 'THEY SAW THE CATCH', P.ink, 92], [wins, 'WINS EARLY…', P.mintInk], [scares, '…LOSES LATER', P.coralInk], [want, 'TRY THIS', P.ink], [count, 'COUNT THE UNUSED', P.ink, 92], [free27, 'FREE, WITH YOUR CARD', P.goldInk, 84], [free28, 'THE TRIAL WAS FREE', P.ink, 90], [doing, 'DOING NOTHING COSTS', P.coralInk, 90]]} />
+      {/* # 2026-11-17: on "fewer" a red down-arrow drops beside the headline (gap fix after re-voice) */}
+      <g opacity={on(f, fewer, 6) * (1 - on(f, c('s23'), 6))} transform={`translate(890 ${lerp(420, 470, on(f, fewer, 12))}) scale(${pop(f, fewer)})`}><Prop id="arrow-down" x={0} y={0} size={130} f={f} /></g>
       {A > 0 && <g opacity={A}>
         <g opacity={on(f, twist, 5) * (1 - on(f, years, 6))} transform="translate(500 780)"><Prop id="exclamation" x={0} y={0} size={260} f={f} /></g>
         <g opacity={on(f, years, 5)}>
@@ -364,18 +368,18 @@ const Phone2: React.FC<{ f: number; at: number }> = ({ f, at }) => (
 
 export const TRIALS = [
   makePiece('tr-hook', 'Short: a newspaper tested free and cheap trials on 2M+ readers — some ended, others turned paid — paid won by 20% for 4 months — half didn\'t want it — why a trial asks for your card', { canvas: 'tall', mood: 'light', Component: Hook,
-    beats: ["s1", "s1:free", "s1:cheap", "s1:2", "s1:readers", "s2:some", "s2:ended", "s3:others", "s3:paid", "s3:unless", "s3:cancelled", "s4:first", "s4:months", "s4:won", "s4:20", "s5:but", "s5:half", "s5:kept", "s5:want", "s6:reason", "s6:free", "s6:card"],
+    beats: ["s1", "s1:newspaper", "s1:tested", "s1:free", "s1:cheap", "s1:2", "s1:readers", "s2:some", "s2:ended", "s3:others", "s3:paid", "s3:unless", "s3:cancelled", "s4:first", "s4:months", "s4:won", "s4:20", "s5:but", "s5:half", "s5:kept", "s5:want", "s6:reason", "s6:free", "s6:card"],
     sfx: [['s1:newspaper', 'flutter', 0.3], ['s1:2', 'tick', 0.3], ['s2:ended', 'thud', 0.3], ['s3:paid', 'coin', 0.35], ['s4:20', 'riser', 0.3], ['s5:half', 'thud', 0.3], ['s6:card', 'swish', 0.3]] }),
   makePiece('tr-flip', 'Short: the last day — no card: nothing happens, you choose to pay — card: it pays by itself, you choose to cancel — same trial, only the default changed — doing nothing is easy', { canvas: 'tall', mood: 'dark', Component: Flip,
     beats: ["s7", "s7:last", "s8:without", "s8:nothing", "s8:ends", "s8:keep", "s8:choose", "s8:pay", "s9:with", "s9:flips", "s9:payment", "s9:itself", "s9:stop", "s9:choose", "s9:cancel", "s10:same", "s10:price", "s10:only", "s10:changed", "s10:happens", "s10:nothing", "s11:doing", "s11:easiest", "s11:world"],
     sfx: [['s7:last', 'tick', 0.3], ['s8:ends', 'thud', 0.3], ['s8:pay', 'click', 0.3], ['s9:flips', 'swish', 0.3], ['s9:payment', 'coin', 0.35], ['s9:cancel', 'click', 0.3], ['s10:nothing', 'ding', 0.3]] }),
   makePiece('tr-inertia', 'Short: 72% don\'t cancel each month — charged month after month — papers pile up unread — 42% forgot a subscription — $133 a month more than guessed', { canvas: 'tall', mood: 'light', Component: Inertia,
-    beats: ["s12", "s12:study", "s12:renewed", "s12:72", "s12:cancelling", "s12:month", "s13:so", "s13:month", "s13:after", "s13:month#2", "s13:card", "s13:kept", "s13:charged", "s14:browsing", "s14:rarely", "s14:read", "s15:outside", "s15:same", "s16:survey", "s16:42", "s16:forgotten", "s16:paying", "s16:subscription", "s17:average", "s17:133", "s17:month", "s17:guessed"],
+    beats: ["s12", "s12:study", "s12:renewed", "s12:72", "s12:cancelling", "s12:month", "s13:so", "s13:month", "s13:after", "s13:month#2", "s13:card", "s13:kept", "s13:charged", "s14:browsing", "s14:readers", "s14:read", "s15:outside", "s15:same", "s16:survey", "s16:42", "s16:forgotten", "s16:paying", "s16:subscription", "s17:average", "s17:133", "s17:month", "s17:guessed"],
     sfx: [['s12:72', 'riser', 0.3], ['s13:charged', 'coin', 0.35], ['s14:read', 'thud', 0.3], ['s16:42', 'tick', 0.3], ['s17:133', 'thud', 0.35]] }),
   makePiece('tr-maze', 'Short: the cancel button at the end of a maze — Amazon 2025, $2.5B FTC settlement — no wrongdoing admitted — its cancel flow nicknamed the Iliad', { canvas: 'tall', mood: 'dark', Component: Maze,
     beats: ["s18", "s18:step", "s18:cancel", "s18:hard", "s18:reach", "s19:amazon", "s19:25", "s19:settle", "s19:signed", "s19:consent", "s19:cancelling", "s19", "s20:cancel", "s20:admit", "s20:reporting", "s20:nickname", "s20:iliad", "s20:poem", "s20:war"],
     sfx: [['s18:hard', 'thud', 0.3], ['s19:25', 'coin', 0.35], ['s19:settle', 'thud', 0.4], ['s20:iliad', 'chime', 0.3]] }),
   makePiece('tr-twist', 'Short: over two years auto-renew got 10% fewer subscribers — readers saw the catch — wins early, loses later — count unused payments — free, with your card — doing nothing costs', { canvas: 'tall', mood: 'light', Component: Twist,
-    beats: ["s21:twist", "s22:years", "s22:autorenew", "s22:10", "s22:more", "s23:many", "s23:catch", "s23:never", "s24:wins", "s24:scares", "s24:away", "s25:want", "s26:open", "s26:count", "s26:things", "s26:last", "s27:started", "s27:free", "s27:card", "s28", "s28:free", "s28:doing", "s28:pay"],
+    beats: ["s21:twist", "s22:years", "s22:autorenew", "s22:10", "s22:fewer", "s22:more", "s23:many", "s23:catch", "s23:never", "s24:wins", "s24:scares", "s24:away", "s25:want", "s26:open", "s26:count", "s26:things", "s26:last", "s27:started", "s27:free", "s27:card", "s28", "s28:free", "s28:doing", "s28:pay"],
     sfx: [['s21:twist', 'whoosh', 0.3], ['s22:10', 'thud', 0.35], ['s23:never', 'swish', 0.3], ['s26:count', 'pop', 0.3], ['s27:card', 'ding', 0.3], ['s28:pay', 'coin', 0.35]] }),
 ]

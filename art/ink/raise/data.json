@@ -1,0 +1,1699 @@
+{
+  "job": "temp/jobs/20261214-1807_why-your-raise-doesn-t-make-you-richer",
+  "voice": "ink/raise/voice.wav",
+  "frames": 2664,
+  "words": [
+    {
+      "t": "You",
+      "s": 0,
+      "e": 0.12,
+      "sid": "s1"
+    },
+    {
+      "t": "finally",
+      "s": 0.12,
+      "e": 0.42,
+      "sid": "s1"
+    },
+    {
+      "t": "get",
+      "s": 0.42,
+      "e": 0.7,
+      "sid": "s1"
+    },
+    {
+      "t": "that",
+      "s": 0.7,
+      "e": 0.94,
+      "sid": "s1"
+    },
+    {
+      "t": "raise",
+      "s": 0.94,
+      "e": 1.22,
+      "sid": "s1"
+    },
+    {
+      "t": "you've",
+      "s": 1.22,
+      "e": 1.44,
+      "sid": "s1"
+    },
+    {
+      "t": "been",
+      "s": 1.44,
+      "e": 1.54,
+      "sid": "s1"
+    },
+    {
+      "t": "waiting",
+      "s": 1.54,
+      "e": 1.78,
+      "sid": "s1"
+    },
+    {
+      "t": "for",
+      "s": 1.78,
+      "e": 2.18,
+      "sid": "s1"
+    },
+    {
+      "t": "Your",
+      "s": 2.648,
+      "e": 2.74,
+      "sid": "s2"
+    },
+    {
+      "t": "salary",
+      "s": 2.74,
+      "e": 3.04,
+      "sid": "s2"
+    },
+    {
+      "t": "goes",
+      "s": 3.04,
+      "e": 3.32,
+      "sid": "s2"
+    },
+    {
+      "t": "up",
+      "s": 3.32,
+      "e": 3.56,
+      "sid": "s2"
+    },
+    {
+      "t": "by",
+      "s": 3.56,
+      "e": 3.72,
+      "sid": "s2"
+    },
+    {
+      "t": "five",
+      "s": 3.72,
+      "e": 3.936,
+      "sid": "s2"
+    },
+    {
+      "t": "hundred",
+      "s": 3.936,
+      "e": 4.098,
+      "sid": "s2"
+    },
+    {
+      "t": "dollars",
+      "s": 4.098,
+      "e": 4.26,
+      "sid": "s2"
+    },
+    {
+      "t": "a",
+      "s": 4.26,
+      "e": 4.66,
+      "sid": "s2"
+    },
+    {
+      "t": "month",
+      "s": 4.66,
+      "e": 4.88,
+      "sid": "s2"
+    },
+    {
+      "t": "You",
+      "s": 5.42,
+      "e": 5.62,
+      "sid": "s3"
+    },
+    {
+      "t": "think",
+      "s": 5.62,
+      "e": 5.8,
+      "sid": "s3"
+    },
+    {
+      "t": "finally",
+      "s": 5.9,
+      "e": 6.2,
+      "sid": "s3"
+    },
+    {
+      "t": "I",
+      "s": 6.561,
+      "e": 6.64,
+      "sid": "s3"
+    },
+    {
+      "t": "can",
+      "s": 6.64,
+      "e": 6.78,
+      "sid": "s3"
+    },
+    {
+      "t": "breathe",
+      "s": 6.78,
+      "e": 7,
+      "sid": "s3"
+    },
+    {
+      "t": "a",
+      "s": 7,
+      "e": 7.16,
+      "sid": "s3"
+    },
+    {
+      "t": "little",
+      "s": 7.16,
+      "e": 7.34,
+      "sid": "s3"
+    },
+    {
+      "t": "But",
+      "s": 7.74,
+      "e": 7.96,
+      "sid": "s4"
+    },
+    {
+      "t": "six",
+      "s": 7.96,
+      "e": 8.22,
+      "sid": "s4"
+    },
+    {
+      "t": "months",
+      "s": 8.22,
+      "e": 8.4,
+      "sid": "s4"
+    },
+    {
+      "t": "later",
+      "s": 8.4,
+      "e": 8.78,
+      "sid": "s4"
+    },
+    {
+      "t": "somehow",
+      "s": 8.86,
+      "e": 9.26,
+      "sid": "s4"
+    },
+    {
+      "t": "you're",
+      "s": 9.787,
+      "e": 9.9,
+      "sid": "s4"
+    },
+    {
+      "t": "still",
+      "s": 9.9,
+      "e": 10.18,
+      "sid": "s4"
+    },
+    {
+      "t": "just",
+      "s": 10.18,
+      "e": 10.5,
+      "sid": "s4"
+    },
+    {
+      "t": "as",
+      "s": 10.5,
+      "e": 10.7,
+      "sid": "s4"
+    },
+    {
+      "t": "broke",
+      "s": 10.7,
+      "e": 10.9,
+      "sid": "s4"
+    },
+    {
+      "t": "as",
+      "s": 10.9,
+      "e": 11.08,
+      "sid": "s4"
+    },
+    {
+      "t": "before",
+      "s": 11.08,
+      "e": 11.46,
+      "sid": "s4"
+    },
+    {
+      "t": "And",
+      "s": 12.02,
+      "e": 12.2,
+      "sid": "s5"
+    },
+    {
+      "t": "the",
+      "s": 12.2,
+      "e": 12.3,
+      "sid": "s5"
+    },
+    {
+      "t": "weirdest",
+      "s": 12.3,
+      "e": 12.6,
+      "sid": "s5"
+    },
+    {
+      "t": "part",
+      "s": 12.6,
+      "e": 12.84,
+      "sid": "s5"
+    },
+    {
+      "t": "You're",
+      "s": 13.28,
+      "e": 13.62,
+      "sid": "s5"
+    },
+    {
+      "t": "not",
+      "s": 13.62,
+      "e": 13.74,
+      "sid": "s5"
+    },
+    {
+      "t": "even",
+      "s": 13.74,
+      "e": 13.92,
+      "sid": "s5"
+    },
+    {
+      "t": "sure",
+      "s": 13.92,
+      "e": 14.1,
+      "sid": "s5"
+    },
+    {
+      "t": "where",
+      "s": 14.1,
+      "e": 14.22,
+      "sid": "s5"
+    },
+    {
+      "t": "the",
+      "s": 14.22,
+      "e": 14.34,
+      "sid": "s5"
+    },
+    {
+      "t": "extra",
+      "s": 14.34,
+      "e": 14.66,
+      "sid": "s5"
+    },
+    {
+      "t": "money",
+      "s": 14.66,
+      "e": 14.86,
+      "sid": "s5"
+    },
+    {
+      "t": "went",
+      "s": 14.86,
+      "e": 15.16,
+      "sid": "s5"
+    },
+    {
+      "t": "Think",
+      "s": 15.82,
+      "e": 15.92,
+      "sid": "s6"
+    },
+    {
+      "t": "about",
+      "s": 15.92,
+      "e": 16.18,
+      "sid": "s6"
+    },
+    {
+      "t": "it",
+      "s": 16.18,
+      "e": 16.44,
+      "sid": "s6"
+    },
+    {
+      "t": "Before",
+      "s": 16.736,
+      "e": 16.94,
+      "sid": "s7"
+    },
+    {
+      "t": "your",
+      "s": 16.94,
+      "e": 17.16,
+      "sid": "s7"
+    },
+    {
+      "t": "raise",
+      "s": 17.16,
+      "e": 17.46,
+      "sid": "s7"
+    },
+    {
+      "t": "that",
+      "s": 17.812,
+      "e": 17.92,
+      "sid": "s7"
+    },
+    {
+      "t": "eight",
+      "s": 17.92,
+      "e": 18.042,
+      "sid": "s7"
+    },
+    {
+      "t": "hundred",
+      "s": 18.042,
+      "e": 18.165,
+      "sid": "s7"
+    },
+    {
+      "t": "dollar",
+      "s": 18.165,
+      "e": 18.36,
+      "sid": "s7"
+    },
+    {
+      "t": "apartment",
+      "s": 18.36,
+      "e": 18.92,
+      "sid": "s7"
+    },
+    {
+      "t": "was",
+      "s": 18.92,
+      "e": 19.22,
+      "sid": "s7"
+    },
+    {
+      "t": "perfectly",
+      "s": 19.22,
+      "e": 19.58,
+      "sid": "s7"
+    },
+    {
+      "t": "fine",
+      "s": 19.58,
+      "e": 20,
+      "sid": "s7"
+    },
+    {
+      "t": "But",
+      "s": 20.52,
+      "e": 20.72,
+      "sid": "s8"
+    },
+    {
+      "t": "now",
+      "s": 20.72,
+      "e": 20.88,
+      "sid": "s8"
+    },
+    {
+      "t": "that",
+      "s": 20.88,
+      "e": 21,
+      "sid": "s8"
+    },
+    {
+      "t": "you're",
+      "s": 21,
+      "e": 21.12,
+      "sid": "s8"
+    },
+    {
+      "t": "earning",
+      "s": 21.12,
+      "e": 21.34,
+      "sid": "s8"
+    },
+    {
+      "t": "more",
+      "s": 21.34,
+      "e": 21.7,
+      "sid": "s8"
+    },
+    {
+      "t": "maybe",
+      "s": 22.04,
+      "e": 22.2,
+      "sid": "s8"
+    },
+    {
+      "t": "eleven",
+      "s": 22.2,
+      "e": 22.355,
+      "sid": "s8"
+    },
+    {
+      "t": "hundred",
+      "s": 22.355,
+      "e": 22.491,
+      "sid": "s8"
+    },
+    {
+      "t": "dollars",
+      "s": 22.491,
+      "e": 22.82,
+      "sid": "s8"
+    },
+    {
+      "t": "doesn't",
+      "s": 22.82,
+      "e": 23.92,
+      "sid": "s8"
+    },
+    {
+      "t": "seem",
+      "s": 23.92,
+      "e": 24.14,
+      "sid": "s8"
+    },
+    {
+      "t": "so",
+      "s": 24.14,
+      "e": 24.4,
+      "sid": "s8"
+    },
+    {
+      "t": "unreasonable",
+      "s": 24.4,
+      "e": 24.88,
+      "sid": "s8"
+    },
+    {
+      "t": "That",
+      "s": 25.72,
+      "e": 25.92,
+      "sid": "s9"
+    },
+    {
+      "t": "old",
+      "s": 25.92,
+      "e": 26.08,
+      "sid": "s9"
+    },
+    {
+      "t": "phone",
+      "s": 26.08,
+      "e": 26.38,
+      "sid": "s9"
+    },
+    {
+      "t": "Suddenly",
+      "s": 26.38,
+      "e": 27.26,
+      "sid": "s9"
+    },
+    {
+      "t": "feels",
+      "s": 27.26,
+      "e": 27.6,
+      "sid": "s9"
+    },
+    {
+      "t": "outdated",
+      "s": 27.6,
+      "e": 28.06,
+      "sid": "s9"
+    },
+    {
+      "t": "Eating",
+      "s": 28.62,
+      "e": 28.92,
+      "sid": "s10"
+    },
+    {
+      "t": "out",
+      "s": 28.92,
+      "e": 29.16,
+      "sid": "s10"
+    },
+    {
+      "t": "twice",
+      "s": 29.16,
+      "e": 29.4,
+      "sid": "s10"
+    },
+    {
+      "t": "a",
+      "s": 29.4,
+      "e": 29.6,
+      "sid": "s10"
+    },
+    {
+      "t": "week",
+      "s": 29.6,
+      "e": 29.76,
+      "sid": "s10"
+    },
+    {
+      "t": "becomes",
+      "s": 29.76,
+      "e": 30.16,
+      "sid": "s10"
+    },
+    {
+      "t": "four",
+      "s": 30.16,
+      "e": 30.54,
+      "sid": "s10"
+    },
+    {
+      "t": "times",
+      "s": 30.54,
+      "e": 30.98,
+      "sid": "s10"
+    },
+    {
+      "t": "And",
+      "s": 30.98,
+      "e": 31.72,
+      "sid": "s11"
+    },
+    {
+      "t": "that",
+      "s": 31.72,
+      "e": 31.84,
+      "sid": "s11"
+    },
+    {
+      "t": "little",
+      "s": 31.84,
+      "e": 32.1,
+      "sid": "s11"
+    },
+    {
+      "t": "monthly",
+      "s": 32.1,
+      "e": 32.38,
+      "sid": "s11"
+    },
+    {
+      "t": "subscription",
+      "s": 32.38,
+      "e": 32.8,
+      "sid": "s11"
+    },
+    {
+      "t": "Why",
+      "s": 33.56,
+      "e": 33.64,
+      "sid": "s11"
+    },
+    {
+      "t": "not",
+      "s": 33.64,
+      "e": 33.88,
+      "sid": "s11"
+    },
+    {
+      "t": "Individually",
+      "s": 34.38,
+      "e": 34.86,
+      "sid": "s12"
+    },
+    {
+      "t": "none",
+      "s": 35.257,
+      "e": 35.42,
+      "sid": "s12"
+    },
+    {
+      "t": "of",
+      "s": 35.42,
+      "e": 35.56,
+      "sid": "s12"
+    },
+    {
+      "t": "these",
+      "s": 35.56,
+      "e": 35.72,
+      "sid": "s12"
+    },
+    {
+      "t": "decisions",
+      "s": 35.72,
+      "e": 36.12,
+      "sid": "s12"
+    },
+    {
+      "t": "feels",
+      "s": 36.12,
+      "e": 36.44,
+      "sid": "s12"
+    },
+    {
+      "t": "like",
+      "s": 36.44,
+      "e": 36.66,
+      "sid": "s12"
+    },
+    {
+      "t": "a",
+      "s": 36.66,
+      "e": 36.78,
+      "sid": "s12"
+    },
+    {
+      "t": "big",
+      "s": 36.78,
+      "e": 36.9,
+      "sid": "s12"
+    },
+    {
+      "t": "deal",
+      "s": 36.9,
+      "e": 37.22,
+      "sid": "s12"
+    },
+    {
+      "t": "But",
+      "s": 37.7,
+      "e": 37.9,
+      "sid": "s13"
+    },
+    {
+      "t": "together",
+      "s": 37.9,
+      "e": 38.3,
+      "sid": "s13"
+    },
+    {
+      "t": "they're",
+      "s": 38.68,
+      "e": 38.98,
+      "sid": "s13"
+    },
+    {
+      "t": "quietly",
+      "s": 38.98,
+      "e": 39.28,
+      "sid": "s13"
+    },
+    {
+      "t": "eating",
+      "s": 39.28,
+      "e": 39.64,
+      "sid": "s13"
+    },
+    {
+      "t": "your",
+      "s": 39.64,
+      "e": 39.88,
+      "sid": "s13"
+    },
+    {
+      "t": "raise",
+      "s": 39.88,
+      "e": 40.14,
+      "sid": "s13"
+    },
+    {
+      "t": "And",
+      "s": 40.88,
+      "e": 40.96,
+      "sid": "s14"
+    },
+    {
+      "t": "here's",
+      "s": 40.96,
+      "e": 41.22,
+      "sid": "s14"
+    },
+    {
+      "t": "where",
+      "s": 41.22,
+      "e": 41.36,
+      "sid": "s14"
+    },
+    {
+      "t": "it",
+      "s": 41.36,
+      "e": 41.46,
+      "sid": "s14"
+    },
+    {
+      "t": "gets",
+      "s": 41.46,
+      "e": 41.62,
+      "sid": "s14"
+    },
+    {
+      "t": "dangerous",
+      "s": 41.62,
+      "e": 42.04,
+      "sid": "s14"
+    },
+    {
+      "t": "Your",
+      "s": 42.843,
+      "e": 42.96,
+      "sid": "s15"
+    },
+    {
+      "t": "expenses",
+      "s": 42.96,
+      "e": 43.34,
+      "sid": "s15"
+    },
+    {
+      "t": "start",
+      "s": 43.34,
+      "e": 43.74,
+      "sid": "s15"
+    },
+    {
+      "t": "growing",
+      "s": 43.74,
+      "e": 44.02,
+      "sid": "s15"
+    },
+    {
+      "t": "at",
+      "s": 44.02,
+      "e": 44.22,
+      "sid": "s15"
+    },
+    {
+      "t": "the",
+      "s": 44.22,
+      "e": 44.38,
+      "sid": "s15"
+    },
+    {
+      "t": "same",
+      "s": 44.38,
+      "e": 44.58,
+      "sid": "s15"
+    },
+    {
+      "t": "speed",
+      "s": 44.58,
+      "e": 44.92,
+      "sid": "s15"
+    },
+    {
+      "t": "as",
+      "s": 44.92,
+      "e": 45.06,
+      "sid": "s15"
+    },
+    {
+      "t": "your",
+      "s": 45.06,
+      "e": 45.18,
+      "sid": "s15"
+    },
+    {
+      "t": "income",
+      "s": 45.18,
+      "e": 45.52,
+      "sid": "s15"
+    },
+    {
+      "t": "So",
+      "s": 45.96,
+      "e": 46.14,
+      "sid": "s16"
+    },
+    {
+      "t": "every",
+      "s": 46.14,
+      "e": 46.4,
+      "sid": "s16"
+    },
+    {
+      "t": "time",
+      "s": 46.4,
+      "e": 46.6,
+      "sid": "s16"
+    },
+    {
+      "t": "you",
+      "s": 46.6,
+      "e": 46.76,
+      "sid": "s16"
+    },
+    {
+      "t": "earn",
+      "s": 46.76,
+      "e": 46.94,
+      "sid": "s16"
+    },
+    {
+      "t": "more",
+      "s": 46.94,
+      "e": 47.26,
+      "sid": "s16"
+    },
+    {
+      "t": "you",
+      "s": 47.62,
+      "e": 47.82,
+      "sid": "s16"
+    },
+    {
+      "t": "need",
+      "s": 47.82,
+      "e": 47.98,
+      "sid": "s16"
+    },
+    {
+      "t": "more",
+      "s": 47.98,
+      "e": 48.24,
+      "sid": "s16"
+    },
+    {
+      "t": "just",
+      "s": 48.24,
+      "e": 48.6,
+      "sid": "s16"
+    },
+    {
+      "t": "to",
+      "s": 48.6,
+      "e": 48.82,
+      "sid": "s16"
+    },
+    {
+      "t": "maintain",
+      "s": 48.82,
+      "e": 49.08,
+      "sid": "s16"
+    },
+    {
+      "t": "your",
+      "s": 49.08,
+      "e": 49.3,
+      "sid": "s16"
+    },
+    {
+      "t": "lifestyle",
+      "s": 49.3,
+      "e": 49.72,
+      "sid": "s16"
+    },
+    {
+      "t": "You",
+      "s": 50.04,
+      "e": 50.12,
+      "sid": "s17"
+    },
+    {
+      "t": "get",
+      "s": 50.12,
+      "e": 50.22,
+      "sid": "s17"
+    },
+    {
+      "t": "a",
+      "s": 50.22,
+      "e": 50.32,
+      "sid": "s17"
+    },
+    {
+      "t": "better",
+      "s": 50.32,
+      "e": 50.52,
+      "sid": "s17"
+    },
+    {
+      "t": "job",
+      "s": 50.52,
+      "e": 50.94,
+      "sid": "s17"
+    },
+    {
+      "t": "a",
+      "s": 51.409,
+      "e": 51.48,
+      "sid": "s17"
+    },
+    {
+      "t": "bigger",
+      "s": 51.48,
+      "e": 51.64,
+      "sid": "s17"
+    },
+    {
+      "t": "salary",
+      "s": 51.64,
+      "e": 52.1,
+      "sid": "s17"
+    },
+    {
+      "t": "nicer",
+      "s": 52.62,
+      "e": 52.82,
+      "sid": "s17"
+    },
+    {
+      "t": "things",
+      "s": 52.82,
+      "e": 53.24,
+      "sid": "s17"
+    },
+    {
+      "t": "But",
+      "s": 53.86,
+      "e": 54.04,
+      "sid": "s18"
+    },
+    {
+      "t": "your",
+      "s": 54.04,
+      "e": 54.16,
+      "sid": "s18"
+    },
+    {
+      "t": "financial",
+      "s": 54.16,
+      "e": 54.5,
+      "sid": "s18"
+    },
+    {
+      "t": "position",
+      "s": 54.5,
+      "e": 54.98,
+      "sid": "s18"
+    },
+    {
+      "t": "barely",
+      "s": 54.98,
+      "e": 55.36,
+      "sid": "s18"
+    },
+    {
+      "t": "changes",
+      "s": 55.36,
+      "e": 55.82,
+      "sid": "s18"
+    },
+    {
+      "t": "There's",
+      "s": 56.38,
+      "e": 56.94,
+      "sid": "s19"
+    },
+    {
+      "t": "actually",
+      "s": 56.94,
+      "e": 57.2,
+      "sid": "s19"
+    },
+    {
+      "t": "a",
+      "s": 57.2,
+      "e": 57.4,
+      "sid": "s19"
+    },
+    {
+      "t": "name",
+      "s": 57.4,
+      "e": 57.52,
+      "sid": "s19"
+    },
+    {
+      "t": "for",
+      "s": 57.52,
+      "e": 57.74,
+      "sid": "s19"
+    },
+    {
+      "t": "this",
+      "s": 57.74,
+      "e": 58,
+      "sid": "s19"
+    },
+    {
+      "t": "It's",
+      "s": 58.584,
+      "e": 58.72,
+      "sid": "s19"
+    },
+    {
+      "t": "called",
+      "s": 58.72,
+      "e": 58.88,
+      "sid": "s19"
+    },
+    {
+      "t": "lifestyle",
+      "s": 58.88,
+      "e": 59.36,
+      "sid": "s19"
+    },
+    {
+      "t": "inflation",
+      "s": 59.36,
+      "e": 59.88,
+      "sid": "s19"
+    },
+    {
+      "t": "The",
+      "s": 60.6,
+      "e": 60.8,
+      "sid": "s20"
+    },
+    {
+      "t": "trick",
+      "s": 60.8,
+      "e": 60.96,
+      "sid": "s20"
+    },
+    {
+      "t": "isn't",
+      "s": 60.96,
+      "e": 61.22,
+      "sid": "s20"
+    },
+    {
+      "t": "to",
+      "s": 61.22,
+      "e": 61.38,
+      "sid": "s20"
+    },
+    {
+      "t": "stop",
+      "s": 61.38,
+      "e": 61.6,
+      "sid": "s20"
+    },
+    {
+      "t": "enjoying",
+      "s": 61.6,
+      "e": 61.96,
+      "sid": "s20"
+    },
+    {
+      "t": "your",
+      "s": 61.96,
+      "e": 62.22,
+      "sid": "s20"
+    },
+    {
+      "t": "money",
+      "s": 62.22,
+      "e": 62.48,
+      "sid": "s20"
+    },
+    {
+      "t": "It's",
+      "s": 62.84,
+      "e": 63.1,
+      "sid": "s21"
+    },
+    {
+      "t": "to",
+      "s": 63.1,
+      "e": 63.2,
+      "sid": "s21"
+    },
+    {
+      "t": "make",
+      "s": 63.2,
+      "e": 63.34,
+      "sid": "s21"
+    },
+    {
+      "t": "sure",
+      "s": 63.34,
+      "e": 63.5,
+      "sid": "s21"
+    },
+    {
+      "t": "your",
+      "s": 63.5,
+      "e": 63.68,
+      "sid": "s21"
+    },
+    {
+      "t": "lifestyle",
+      "s": 63.68,
+      "e": 64.1,
+      "sid": "s21"
+    },
+    {
+      "t": "doesn't",
+      "s": 64.1,
+      "e": 64.48,
+      "sid": "s21"
+    },
+    {
+      "t": "consume",
+      "s": 64.48,
+      "e": 64.88,
+      "sid": "s21"
+    },
+    {
+      "t": "every",
+      "s": 64.88,
+      "e": 65.38,
+      "sid": "s21"
+    },
+    {
+      "t": "increase",
+      "s": 65.38,
+      "e": 65.84,
+      "sid": "s21"
+    },
+    {
+      "t": "in",
+      "s": 65.84,
+      "e": 66.06,
+      "sid": "s21"
+    },
+    {
+      "t": "your",
+      "s": 66.06,
+      "e": 66.18,
+      "sid": "s21"
+    },
+    {
+      "t": "income",
+      "s": 66.18,
+      "e": 66.52,
+      "sid": "s21"
+    },
+    {
+      "t": "Next",
+      "s": 67.08,
+      "e": 67.28,
+      "sid": "s22"
+    },
+    {
+      "t": "time",
+      "s": 67.28,
+      "e": 67.48,
+      "sid": "s22"
+    },
+    {
+      "t": "you",
+      "s": 67.48,
+      "e": 67.6,
+      "sid": "s22"
+    },
+    {
+      "t": "get",
+      "s": 67.6,
+      "e": 67.7,
+      "sid": "s22"
+    },
+    {
+      "t": "a",
+      "s": 67.7,
+      "e": 67.82,
+      "sid": "s22"
+    },
+    {
+      "t": "raise",
+      "s": 67.82,
+      "e": 68.1,
+      "sid": "s22"
+    },
+    {
+      "t": "decide",
+      "s": 68.62,
+      "e": 68.84,
+      "sid": "s22"
+    },
+    {
+      "t": "where",
+      "s": 68.84,
+      "e": 69.06,
+      "sid": "s22"
+    },
+    {
+      "t": "that",
+      "s": 69.06,
+      "e": 69.24,
+      "sid": "s22"
+    },
+    {
+      "t": "extra",
+      "s": 69.24,
+      "e": 69.58,
+      "sid": "s22"
+    },
+    {
+      "t": "money",
+      "s": 69.58,
+      "e": 69.76,
+      "sid": "s22"
+    },
+    {
+      "t": "goes",
+      "s": 69.76,
+      "e": 70.14,
+      "sid": "s22"
+    },
+    {
+      "t": "before",
+      "s": 70.14,
+      "e": 70.54,
+      "sid": "s22"
+    },
+    {
+      "t": "you",
+      "s": 70.54,
+      "e": 70.72,
+      "sid": "s22"
+    },
+    {
+      "t": "get",
+      "s": 70.72,
+      "e": 70.86,
+      "sid": "s22"
+    },
+    {
+      "t": "used",
+      "s": 70.86,
+      "e": 71.08,
+      "sid": "s22"
+    },
+    {
+      "t": "to",
+      "s": 71.08,
+      "e": 71.26,
+      "sid": "s22"
+    },
+    {
+      "t": "spending",
+      "s": 71.26,
+      "e": 71.52,
+      "sid": "s22"
+    },
+    {
+      "t": "it",
+      "s": 71.52,
+      "e": 71.8,
+      "sid": "s22"
+    },
+    {
+      "t": "Because",
+      "s": 72.332,
+      "e": 72.55,
+      "sid": "s23"
+    },
+    {
+      "t": "earning",
+      "s": 72.55,
+      "e": 72.85,
+      "sid": "s23"
+    },
+    {
+      "t": "more",
+      "s": 72.85,
+      "e": 73.13,
+      "sid": "s23"
+    },
+    {
+      "t": "money",
+      "s": 73.13,
+      "e": 73.39,
+      "sid": "s23"
+    },
+    {
+      "t": "and",
+      "s": 73.39,
+      "e": 73.67,
+      "sid": "s23"
+    },
+    {
+      "t": "building",
+      "s": 73.67,
+      "e": 73.95,
+      "sid": "s23"
+    },
+    {
+      "t": "wealth",
+      "s": 73.95,
+      "e": 74.33,
+      "sid": "s23"
+    },
+    {
+      "t": "are",
+      "s": 74.33,
+      "e": 74.59,
+      "sid": "s23"
+    },
+    {
+      "t": "two",
+      "s": 74.59,
+      "e": 74.81,
+      "sid": "s23"
+    },
+    {
+      "t": "completely",
+      "s": 74.81,
+      "e": 75.29,
+      "sid": "s23"
+    },
+    {
+      "t": "different",
+      "s": 75.29,
+      "e": 75.63,
+      "sid": "s23"
+    },
+    {
+      "t": "things",
+      "s": 75.63,
+      "e": 76.07,
+      "sid": "s23"
+    },
+    {
+      "t": "And",
+      "s": 76.529,
+      "e": 76.63,
+      "sid": "s24"
+    },
+    {
+      "t": "sometimes",
+      "s": 76.63,
+      "e": 77.03,
+      "sid": "s24"
+    },
+    {
+      "t": "the",
+      "s": 77.03,
+      "e": 77.37,
+      "sid": "s24"
+    },
+    {
+      "t": "biggest",
+      "s": 77.37,
+      "e": 77.77,
+      "sid": "s24"
+    },
+    {
+      "t": "obstacle",
+      "s": 77.77,
+      "e": 78.29,
+      "sid": "s24"
+    },
+    {
+      "t": "between",
+      "s": 78.29,
+      "e": 78.65,
+      "sid": "s24"
+    },
+    {
+      "t": "you",
+      "s": 78.65,
+      "e": 79.01,
+      "sid": "s24"
+    },
+    {
+      "t": "and",
+      "s": 79.01,
+      "e": 79.23,
+      "sid": "s24"
+    },
+    {
+      "t": "financial",
+      "s": 79.23,
+      "e": 79.67,
+      "sid": "s24"
+    },
+    {
+      "t": "freedom",
+      "s": 79.67,
+      "e": 80.11,
+      "sid": "s24"
+    },
+    {
+      "t": "is",
+      "s": 80.11,
+      "e": 80.55,
+      "sid": "s24"
+    },
+    {
+      "t": "not",
+      "s": 80.55,
+      "e": 80.77,
+      "sid": "s24"
+    },
+    {
+      "t": "how",
+      "s": 80.77,
+      "e": 80.99,
+      "sid": "s24"
+    },
+    {
+      "t": "little",
+      "s": 80.99,
+      "e": 81.25,
+      "sid": "s24"
+    },
+    {
+      "t": "you",
+      "s": 81.25,
+      "e": 81.51,
+      "sid": "s24"
+    },
+    {
+      "t": "earn",
+      "s": 81.51,
+      "e": 81.87,
+      "sid": "s24"
+    },
+    {
+      "t": "It's",
+      "s": 82.15,
+      "e": 82.47,
+      "sid": "s25"
+    },
+    {
+      "t": "what",
+      "s": 82.47,
+      "e": 82.57,
+      "sid": "s25"
+    },
+    {
+      "t": "you",
+      "s": 82.57,
+      "e": 82.75,
+      "sid": "s25"
+    },
+    {
+      "t": "decide",
+      "s": 82.75,
+      "e": 83.03,
+      "sid": "s25"
+    },
+    {
+      "t": "to",
+      "s": 83.03,
+      "e": 83.19,
+      "sid": "s25"
+    },
+    {
+      "t": "do",
+      "s": 83.19,
+      "e": 83.33,
+      "sid": "s25"
+    },
+    {
+      "t": "with",
+      "s": 83.33,
+      "e": 83.51,
+      "sid": "s25"
+    },
+    {
+      "t": "extra",
+      "s": 83.51,
+      "e": 83.91,
+      "sid": "s25"
+    },
+    {
+      "t": "money",
+      "s": 83.91,
+      "e": 84.21,
+      "sid": "s25"
+    },
+    {
+      "t": "every",
+      "s": 84.21,
+      "e": 84.69,
+      "sid": "s25"
+    },
+    {
+      "t": "single",
+      "s": 84.69,
+      "e": 84.99,
+      "sid": "s25"
+    },
+    {
+      "t": "month",
+      "s": 84.99,
+      "e": 85.35,
+      "sid": "s25"
+    },
+    {
+      "t": "Follow",
+      "s": 85.35,
+      "e": 86.05,
+      "sid": "s26"
+    },
+    {
+      "t": "for",
+      "s": 86.05,
+      "e": 86.33,
+      "sid": "s26"
+    },
+    {
+      "t": "more",
+      "s": 86.33,
+      "e": 86.55,
+      "sid": "s26"
+    },
+    {
+      "t": "financial",
+      "s": 86.55,
+      "e": 87.07,
+      "sid": "s26"
+    },
+    {
+      "t": "insights",
+      "s": 87.07,
+      "e": 87.59,
+      "sid": "s26"
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "text": "You finally get that raise you've been waiting for.",
+      "chapter": "the raise"
+    },
+    {
+      "id": "s2",
+      "text": "Your salary goes up by five hundred dollars a month.",
+      "chapter": "the raise"
+    },
+    {
+      "id": "s3",
+      "text": "You think, finally, I can breathe a little.",
+      "chapter": "the raise"
+    },
+    {
+      "id": "s4",
+      "text": "But six months later, somehow, you're still just as broke as before.",
+      "chapter": "six months later"
+    },
+    {
+      "id": "s5",
+      "text": "And the weirdest part? You're not even sure where the extra money went.",
+      "chapter": "six months later"
+    },
+    {
+      "id": "s6",
+      "text": "Think about it.",
+      "chapter": "rewind"
+    },
+    {
+      "id": "s7",
+      "text": "Before your raise, that eight hundred dollar apartment was perfectly fine.",
+      "chapter": "the apartment"
+    },
+    {
+      "id": "s8",
+      "text": "But now that you're earning more, maybe eleven hundred dollars doesn't seem so unreasonable.",
+      "chapter": "the apartment"
+    },
+    {
+      "id": "s9",
+      "text": "That old phone? Suddenly feels outdated.",
+      "chapter": "the phone"
+    },
+    {
+      "id": "s10",
+      "text": "Eating out twice a week becomes four times.",
+      "chapter": "eating out"
+    },
+    {
+      "id": "s11",
+      "text": "And that little monthly subscription? Why not?",
+      "chapter": "subscriptions"
+    },
+    {
+      "id": "s12",
+      "text": "Individually, none of these decisions feels like a big deal.",
+      "chapter": "small stuff"
+    },
+    {
+      "id": "s13",
+      "text": "But together, they're quietly eating your raise.",
+      "chapter": "small stuff"
+    },
+    {
+      "id": "s14",
+      "text": "And here's where it gets dangerous.",
+      "chapter": "the danger"
+    },
+    {
+      "id": "s15",
+      "text": "Your expenses start growing at the same speed as your income.",
+      "chapter": "the race"
+    },
+    {
+      "id": "s16",
+      "text": "So every time you earn more, you need more just to maintain your lifestyle.",
+      "chapter": "the race"
+    },
+    {
+      "id": "s17",
+      "text": "You get a better job, a bigger salary, nicer things.",
+      "chapter": "level up"
+    },
+    {
+      "id": "s18",
+      "text": "But your financial position barely changes.",
+      "chapter": "level up"
+    },
+    {
+      "id": "s19",
+      "text": "There's actually a name for this. It's called lifestyle inflation.",
+      "chapter": "the name"
+    },
+    {
+      "id": "s20",
+      "text": "The trick isn't to stop enjoying your money.",
+      "chapter": "the trick"
+    },
+    {
+      "id": "s21",
+      "text": "It's to make sure your lifestyle doesn't consume every increase in your income.",
+      "chapter": "the trick"
+    },
+    {
+      "id": "s22",
+      "text": "Next time you get a raise, decide where that extra money goes before you get used to spending it.",
+      "chapter": "next raise"
+    },
+    {
+      "id": "s23",
+      "text": "Because earning more money and building wealth are two completely different things.",
+      "chapter": "two different things"
+    },
+    {
+      "id": "s24",
+      "text": "And sometimes, the biggest obstacle between you and financial freedom is not how little you earn.",
+      "chapter": "the real obstacle"
+    },
+    {
+      "id": "s25",
+      "text": "It's what you decide to do with extra money every single month.",
+      "chapter": "the real obstacle"
+    },
+    {
+      "id": "s26",
+      "text": "Follow for more financial insights.",
+      "chapter": "follow"
+    }
+  ]
+}

@@ -51,3 +51,22 @@ export const NVSELL_1 = makeCover({
     </CoverCanvas>
   ),
 })
+
+// # IG — Instagram Reel cover (1080x1920) of nvsell-1. The profile grid shows only the
+// middle 3:4 (y 240–1680), so the logo, words, chip, phone and investor all sit inside it.
+export const NVSELL_IG = makeCover({
+  id: 'nvsell-ig', job: JOB, canvas: 'tall',
+  concept: 'Instagram version of nvsell-1: the same red night sky, cracked glowing AI chip and shocked investor with a red phone, laid out tall with everything inside the 3:4 grid crop.',
+  Component: () => (
+    <CoverCanvas canvas="tall" emblem="tl" emblemY={276}>
+      <Sky canvas="tall" top="#2A0A2E" bottom="#0A0820" />
+      <Burst canvas="tall" cx={700} cy={1150} color={RED} opacity={0.18} rays={22} />
+      <Glow id="chipig" x={700} y={1160} r={380} color={NEON} opacity={0.35} />
+      <Ground canvas="tall" y={1440} color="#0E0A22" edge={RED} />
+      <Part name="chip" kind="object" x={460} y={1000} w={480} h={330}><g transform="translate(700 1150) scale(0.7) translate(-700 -1150)"><BigChip x={700} y={1150} /></g></Part>
+      <Part name="phone" kind="object" x={300} y={1120} w={160} h={280} touches={['hero']}><g transform="translate(380 1260) scale(0.8) translate(-380 -1260)"><RedPhone x={380} y={1260} r={10} /></g></Part>
+      <Hero who="investorF" pose="shock" expression="shocked" x={150} y={1900} scale={1.45} />
+      <Words lines={[{ t: 'WHY NVIDIA LOST', size: 124 }, { t: '$440 BILLION', size: 156, color: RED }, { t: 'IN ONE DAY', size: 124 }]} x={560} y={300} rotate={-2} ring="#2A0A2E" />
+    </CoverCanvas>
+  ),
+})

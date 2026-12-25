@@ -1,0 +1,16 @@
+// # all pieces of "Why Currencies Have Different Values: The Deep Dive" (fx- prefix; drawn fresh, world "THE TRAVELLER'S MAP")
+import { FX_HOOK } from './hook'
+import { FX_PRICE } from './price'
+import { FX_MARKET } from './market'
+import { FX_HISTORY } from './history'
+import { FX_RULER } from './ruler'
+import { FX_TRADE } from './trade'
+import { FX_RATES } from './rates'
+import { FX_WEAK } from './weak'
+import { FX_BOTTLE } from './bottle'
+import { FX_BURGER } from './burger'
+import { FX_VEN } from './ven'
+import { FX_TRUST } from './trust'
+import { FX_HK } from './hk'
+import { FX_END } from './end'
+export const FX = [FX_HOOK, FX_PRICE, FX_MARKET, FX_HISTORY, FX_RULER, FX_TRADE, FX_RATES, FX_WEAK, FX_BOTTLE, FX_BURGER, FX_VEN, FX_TRUST, FX_HK, FX_END]

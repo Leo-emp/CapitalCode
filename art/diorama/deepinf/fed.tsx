@@ -8,7 +8,6 @@ import React from 'react'
 import { lerp, on, pop, span } from '../kit'
 import { makePiece, type PieceProps } from '../registry'
 import { Headline, win } from '../aimoney/common'
-import { camera } from '../aimoney/common'
 import { Back, C, Cash, Cut, Defs, Dollar, Grain, Tag, Thermo, big, box, fadeIn, scene } from './kit'
 
 const G = 900
@@ -27,13 +26,15 @@ const Fed: React.FC<PieceProps> = ({ f, c }) => {
   const famous = c('s99:famous'), volcker = c('s99:volcker'), nineteen = c('s99:nineteen'), fifteen = c('s100:fifteen'), y1983 = c('s100:1983'), three = c('s100:three'), recession = c('s101:recession'), lost = c('s101:lost')
   const latest = c('s102:latest'), zero = c('s102:zero'), five = c('s102:five'), august = c('s102:august'), october = c('s103:october'), threeNine = c('s103:three')
   const balancing = c('s104:balancing'), little = c('s104:little'), much = c('s104:much'), crush = c('s104:crush')
+  // # gap filler (2026-11-13, zooms removed): the spending pile arrives on "less spending", prices cool on "cool"
+  const less96 = c('s96:less')
   const AB = c('s99') - 6
   const A = scene(f, -20, AB), B = fadeIn(f, AB)
   const lv = f < raises ? 0.2 : lerp(0.2, 0.9, on(f, raises, 16))
   const a1 = 1 - on(f, slow - 6, 8)
   const rate = f < latest ? lerp(0, 19.1, on(f, nineteen - 6, 20)) : f < five ? lerp(19.1, 0.08, on(f, latest, 12)) : f < threeNine ? lerp(0.08, 5.33, on(f, five - 4, 20)) : lerp(5.33, 3.88, on(f, threeNine - 4, 16))
   return (
-    <g transform={camera(f, ACC.map((k, i) => [c(k), 960, 540, i % 2 ? 1 : 1.025] as [number, number, number, number]), 26)}>
+    <g>
       <Defs />
       {A > 0 && <g opacity={A}>
         <Back sky="mint" f={f} sun={null} />
@@ -48,9 +49,9 @@ const Fed: React.FC<PieceProps> = ({ f, c }) => {
           </g>
           {([[mortgages, 'MORTGAGES'], [car, 'CAR LOANS'], [credit, 'CREDIT CARDS'], [business, 'BUSINESS LOANS']] as [number, string][]).map(([a, t], k) => <g key={k} opacity={pop(f, a - 2, 10) * (1 - on(f, borrow - 6, 8))} transform={`translate(${900 + (k % 2) * 480} ${lerp(460, 380, on(f, a, 16)) + Math.floor(k / 2) * 200})`}><Tag x={0} y={0} text={`${t} ↑`} size={44} color={C.coral} ink="#fff" /></g>)}
           <g opacity={on(f, borrow - 6, 8)}>
-            <Tag x={1160} y={380} text="BORROW LESS, SPEND LESS" size={44} color={C.mustard} o={1 - on(f, cool - 6, 8)} />
-            <g opacity={on(f, saving - 4, 8) * (1 - on(f, cool - 6, 8))}><Cut d={box(1060, 520, 200, 260, 40)} fill={C.sky} /><Cash x={1160} y={760} n={lerp(1, 7, on(f, saving, 30))} s={0.8} /><Tag x={1160} y={860} text="SAVING PAYS MORE" size={36} /></g>
-            <g opacity={on(f, cool - 6, 8)}><Cash x={1260} y={G - 20} n={lerp(12, 6, on(f, cool, 24))} s={1.2} /><Tag x={1260} y={420} text="PRICES COOL" size={56} color={C.teal} ink="#fff" /><Tag x={1260} y={540} text="THE BREAD MARKET IN REVERSE" size={36} o={on(f, reverse - 2, 8)} /></g>
+            <Tag x={1160} y={380} text="BORROW LESS, SPEND LESS" size={44} color={C.mustard} o={1 - on(f, less96 - 4, 8)} />
+            <g opacity={on(f, saving - 4, 8) * (1 - on(f, less96 - 4, 8))}><Cut d={box(1060, 520, 200, 260, 40)} fill={C.sky} /><Cash x={1160} y={760} n={lerp(1, 7, on(f, saving, 30))} s={0.8} /><Tag x={1160} y={860} text="SAVING PAYS MORE" size={36} /></g>
+            <g opacity={on(f, less96 - 4, 8)}><Cash x={1260} y={G - 20} n={lerp(12, 6, on(f, cool, 24))} s={1.2} /><Tag x={1260} y={420} text="PRICES COOL" size={56} color={C.teal} ink="#fff" o={on(f, cool - 2, 8)} /><Tag x={1260} y={540} text="THE BREAD MARKET IN REVERSE" size={36} o={on(f, reverse - 2, 8)} /></g>
           </g>
         </g>}
         <g opacity={on(f, slow - 6, 8)}>
@@ -87,8 +88,7 @@ const Fed: React.FC<PieceProps> = ({ f, c }) => {
     </g>
   )
 }
-const ACC = ["s92:when","s92:actually","s93:us","s93:possible","s93:inflation","s93:those","s94:more","s95:people","s95:spend","s95:more","s96:spending","s96:same","s96:our","s97:rise","s97:bite","s98:if","s98:expecting","s98:rises","s98:spiral","s99:1980s","s100:inflation","s100:1980","s102:rate","s102:2021","s103:back","s103:percent","s104:sticks"]  // # accent words: a gentle camera push on each (fills >2 s gaps)
-const BEATS = ['s99:1981', 's92:hot', 's92:tool', 's92:interest', 's93:jobs', 's93:stable', 's93:employed', 's93:opposite', 's94:raises', 's94:mortgages', 's94:car', 's94:credit', 's94:business', 's95:borrow', 's95:saving', 's96:cool', 's96:reverse', 's97:slow', 's97:months', 's97:year', 's98:expectations', 's98:serious', 's98:fuel', 's99:famous', 's99:volcker', 's99:nineteen', 's100:fifteen', 's100:1983', 's100:three', 's101:recession', 's101:lost', 's102:latest', 's102:zero', 's102:five', 's102:august', 's103:october', 's103:three', 's104:balancing', 's104:little', 's104:much', 's104:crush']
+const BEATS = ['s96:less', 's99:1981', 's92:hot', 's92:tool', 's92:interest', 's93:jobs', 's93:stable', 's93:employed', 's93:opposite', 's94:raises', 's94:mortgages', 's94:car', 's94:credit', 's94:business', 's95:borrow', 's95:saving', 's96:cool', 's96:reverse', 's97:slow', 's97:months', 's97:year', 's98:expectations', 's98:serious', 's98:fuel', 's99:famous', 's99:volcker', 's99:nineteen', 's100:fifteen', 's100:1983', 's100:three', 's101:recession', 's101:lost', 's102:latest', 's102:zero', 's102:five', 's102:august', 's103:october', 's103:three', 's104:balancing', 's104:little', 's104:much', 's104:crush']
 export const DD_FED = makePiece('dd-fed', 'How central banks fight inflation, paper-cut lever room: a big INTEREST RATE lever, a balance STABLE PRICES vs MAX JOBS (CAN PULL OPPOSITE WAYS), loan tags rise MORTGAGES ↑, CAR LOANS ↑, CREDIT CARDS ↑, BUSINESS LOANS ↑, BORROW LESS, SPEND LESS, a savings jar fills (SAVING PAYS MORE), a cash pile shrinks (PRICES COOL, THE BREAD MARKET IN REVERSE); a slow clock MONTHS, A YEAR OR MORE; an anchor on the thermometer (BELIEVED = EXPECTATIONS ANCHORED, THE SPIRAL LOSES ITS FUEL); sepia 1981: PAUL VOLCKER lever at 19.1%, thermometer 1980: NEARLY 15% → MID-1983: UNDER 3%, a cloud DEEP RECESSION, LOST JOBS; then ~0% END 2021, 5.3% AUG 2023, 3.9% OCT 2026; a see-saw TOO LITTLE: INFLATION STICKS / TOO MUCH: JOBS CRUSHED', {
-  mood: 'light', Component: Fed, beats: [...BEATS, ...ACC],
+  mood: 'light', Component: Fed, beats: BEATS,
   sfx: [['s92:interest', 'click', 0.1], ['s94:raises', 'riser', 0.08], ['s94:mortgages', 'pop', 0.07], ['s94:car', 'pop', 0.07], ['s94:credit', 'pop', 0.07], ['s94:business', 'pop', 0.07], ['s96:cool', 'chime', 0.1], ['s99:nineteen', 'impact', 0.12], ['s100:three', 'ding', 0.1], ['s101:recession', 'thud', 0.1], ['s102:five', 'pop', 0.08], ['s103:three', 'pop', 0.08], ['s104:much', 'swish', 0.08]] })

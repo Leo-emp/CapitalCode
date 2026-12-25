@@ -13,7 +13,7 @@ Design doc: `docs/superpowers/specs/2026-12-12-capitalcode-3d-shorts-studio-desi
 ## Steps
 
 1. **Topic + script.** Use the normal CC script path: facts.json, audit.json, `gate-script`.
-   - The script model is ref7: a hook question, "Here's how it works", one example worked step by step with round numbers, a twist, the honest risk, a "the first … is the hardest" line, then "Follow for more valuable insights."
+   - The script model is ref7: a hook question, "Here's how it works", one example worked step by step with round numbers, a twist, the honest risk, a "the first … is the hardest" line, then one "Follow for more …" line fitted to the topic (rule r159).
    - Numbers are written as words.
    - Aim for 190–260 words, which gives 65–110 s. Re-voice if the result is under 60 s.
 2. **Voice:** `cc voice` (Andrew HD, plain settings, smoothing on). Then `s3d-prep <job> <name>`, which writes `art/s3d/jobs/<name>/data.json` with the word times.
@@ -61,7 +61,7 @@ Design doc: `docs/superpowers/specs/2026-12-12-capitalcode-3d-shorts-studio-desi
 9. Every physical action has its own sound, and ambience changes with the set.
 10. Fresh art: nothing is imported from another job, and the isolation gate passed.
 11. The ending pays off the whole idea in one wide shot (the machine and jar).
-12. Voice is at −14 LUFS, smooth, with no clipping. The CTA is "Follow for more valuable insights." with no CTA card.
+12. Voice is at −14 LUFS, smooth, with no clipping. The CTA is one "Follow for more …" line fitted to the topic (rule r159), with no CTA card.
 
 ## Motion craft (from the animation-director skill, 2026-12-14)
 

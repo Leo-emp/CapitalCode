@@ -352,6 +352,7 @@ export const HOTEL_FEE = makePost({
   job: null,
   art: 'why-your-hotel-room-costs-more-than-it-said',
   // # resort sunset: aqua kicker, flamingo-pink hot line, sea-teal ink, pink save pill
+  layout: 'top', // # made before the text-in-the-middle rule (r164)
   palette: { kicker: AQUA, hot: PINK_L, ink: INK, save: PINK, note: '#FFCFA0' },
   slides: [
     { scene: SceneBook, crop45: 570, kicker: 'THE HOTEL SAID $99 A NIGHT', head: ['YOU BOOK IT FAST.', 'THE BILL IS BIGGER.'], hot: 1, examples: ['$99'] },

@@ -1,0 +1,1125 @@
+{
+  "job": "temp/jobs/20261215-0258_the-bank-is-using-your-money",
+  "voice": "ink/bank/voice.wav",
+  "frames": 1750,
+  "words": [
+    {
+      "t": "You",
+      "s": 0,
+      "e": 0.1,
+      "sid": "s1"
+    },
+    {
+      "t": "walk",
+      "s": 0.1,
+      "e": 0.3,
+      "sid": "s1"
+    },
+    {
+      "t": "into",
+      "s": 0.3,
+      "e": 0.48,
+      "sid": "s1"
+    },
+    {
+      "t": "your",
+      "s": 0.48,
+      "e": 0.64,
+      "sid": "s1"
+    },
+    {
+      "t": "bank",
+      "s": 0.64,
+      "e": 0.84,
+      "sid": "s1"
+    },
+    {
+      "t": "and",
+      "s": 0.84,
+      "e": 1.02,
+      "sid": "s1"
+    },
+    {
+      "t": "deposit",
+      "s": 1.02,
+      "e": 1.36,
+      "sid": "s1"
+    },
+    {
+      "t": "ten",
+      "s": 1.36,
+      "e": 1.762,
+      "sid": "s1"
+    },
+    {
+      "t": "thousand",
+      "s": 1.762,
+      "e": 2.215,
+      "sid": "s1"
+    },
+    {
+      "t": "dollars",
+      "s": 2.215,
+      "e": 3.02,
+      "sid": "s1"
+    },
+    {
+      "t": "Don't",
+      "s": 3.02,
+      "e": 3.38,
+      "sid": "s2"
+    },
+    {
+      "t": "worry",
+      "s": 3.38,
+      "e": 3.66,
+      "sid": "s2"
+    },
+    {
+      "t": "it's",
+      "s": 4.122,
+      "e": 4.26,
+      "sid": "s2"
+    },
+    {
+      "t": "perfectly",
+      "s": 4.26,
+      "e": 4.56,
+      "sid": "s2"
+    },
+    {
+      "t": "safe",
+      "s": 4.56,
+      "e": 4.88,
+      "sid": "s2"
+    },
+    {
+      "t": "with",
+      "s": 4.88,
+      "e": 5.06,
+      "sid": "s2"
+    },
+    {
+      "t": "us",
+      "s": 5.06,
+      "e": 5.46,
+      "sid": "s2"
+    },
+    {
+      "t": "says",
+      "s": 5.684,
+      "e": 5.84,
+      "sid": "s2"
+    },
+    {
+      "t": "the",
+      "s": 5.84,
+      "e": 6,
+      "sid": "s2"
+    },
+    {
+      "t": "bank",
+      "s": 6,
+      "e": 6.14,
+      "sid": "s2"
+    },
+    {
+      "t": "manager",
+      "s": 6.14,
+      "e": 6.58,
+      "sid": "s2"
+    },
+    {
+      "t": "You'll",
+      "s": 7.28,
+      "e": 7.38,
+      "sid": "s3"
+    },
+    {
+      "t": "earn",
+      "s": 7.38,
+      "e": 7.54,
+      "sid": "s3"
+    },
+    {
+      "t": "zero",
+      "s": 7.54,
+      "e": 7.989,
+      "sid": "s3"
+    },
+    {
+      "t": "point",
+      "s": 7.989,
+      "e": 8.276,
+      "sid": "s3"
+    },
+    {
+      "t": "zero",
+      "s": 8.276,
+      "e": 8.646,
+      "sid": "s3"
+    },
+    {
+      "t": "three",
+      "s": 8.646,
+      "e": 8.932,
+      "sid": "s3"
+    },
+    {
+      "t": "percent",
+      "s": 8.932,
+      "e": 9.3,
+      "sid": "s3"
+    },
+    {
+      "t": "interest",
+      "s": 9.3,
+      "e": 9.66,
+      "sid": "s3"
+    },
+    {
+      "t": "Sweet",
+      "s": 10.68,
+      "e": 10.82,
+      "sid": "s4"
+    },
+    {
+      "t": "you",
+      "s": 11.217,
+      "e": 11.32,
+      "sid": "s4"
+    },
+    {
+      "t": "say",
+      "s": 11.32,
+      "e": 11.58,
+      "sid": "s4"
+    },
+    {
+      "t": "and",
+      "s": 12.011,
+      "e": 12.1,
+      "sid": "s4"
+    },
+    {
+      "t": "you",
+      "s": 12.1,
+      "e": 12.22,
+      "sid": "s4"
+    },
+    {
+      "t": "walk",
+      "s": 12.22,
+      "e": 12.42,
+      "sid": "s4"
+    },
+    {
+      "t": "out",
+      "s": 12.42,
+      "e": 12.64,
+      "sid": "s4"
+    },
+    {
+      "t": "happy",
+      "s": 12.64,
+      "e": 12.98,
+      "sid": "s4"
+    },
+    {
+      "t": "Five",
+      "s": 13.722,
+      "e": 13.9,
+      "sid": "s5"
+    },
+    {
+      "t": "minutes",
+      "s": 13.9,
+      "e": 14.1,
+      "sid": "s5"
+    },
+    {
+      "t": "later",
+      "s": 14.1,
+      "e": 14.48,
+      "sid": "s5"
+    },
+    {
+      "t": "someone",
+      "s": 14.775,
+      "e": 15.02,
+      "sid": "s5"
+    },
+    {
+      "t": "else",
+      "s": 15.02,
+      "e": 15.22,
+      "sid": "s5"
+    },
+    {
+      "t": "walks",
+      "s": 15.22,
+      "e": 15.48,
+      "sid": "s5"
+    },
+    {
+      "t": "in",
+      "s": 15.48,
+      "e": 15.72,
+      "sid": "s5"
+    },
+    {
+      "t": "He",
+      "s": 16.28,
+      "e": 16.46,
+      "sid": "s6"
+    },
+    {
+      "t": "needs",
+      "s": 16.46,
+      "e": 16.64,
+      "sid": "s6"
+    },
+    {
+      "t": "a",
+      "s": 16.64,
+      "e": 16.78,
+      "sid": "s6"
+    },
+    {
+      "t": "ten",
+      "s": 16.78,
+      "e": 16.965,
+      "sid": "s6"
+    },
+    {
+      "t": "thousand",
+      "s": 16.965,
+      "e": 17.244,
+      "sid": "s6"
+    },
+    {
+      "t": "dollar",
+      "s": 17.244,
+      "e": 17.46,
+      "sid": "s6"
+    },
+    {
+      "t": "loan",
+      "s": 17.46,
+      "e": 17.78,
+      "sid": "s6"
+    },
+    {
+      "t": "The",
+      "s": 18.372,
+      "e": 18.44,
+      "sid": "s7"
+    },
+    {
+      "t": "bank",
+      "s": 18.44,
+      "e": 18.64,
+      "sid": "s7"
+    },
+    {
+      "t": "manager",
+      "s": 18.64,
+      "e": 18.96,
+      "sid": "s7"
+    },
+    {
+      "t": "says",
+      "s": 18.96,
+      "e": 19.32,
+      "sid": "s7"
+    },
+    {
+      "t": "what",
+      "s": 19.76,
+      "e": 19.94,
+      "sid": "s7"
+    },
+    {
+      "t": "a",
+      "s": 19.94,
+      "e": 20.04,
+      "sid": "s7"
+    },
+    {
+      "t": "coincidence",
+      "s": 20.04,
+      "e": 20.42,
+      "sid": "s7"
+    },
+    {
+      "t": "The",
+      "s": 21.25,
+      "e": 21.34,
+      "sid": "s7"
+    },
+    {
+      "t": "bank",
+      "s": 21.34,
+      "e": 21.54,
+      "sid": "s7"
+    },
+    {
+      "t": "just",
+      "s": 21.54,
+      "e": 21.72,
+      "sid": "s7"
+    },
+    {
+      "t": "happens",
+      "s": 21.72,
+      "e": 22.06,
+      "sid": "s7"
+    },
+    {
+      "t": "to",
+      "s": 22.06,
+      "e": 22.22,
+      "sid": "s7"
+    },
+    {
+      "t": "have",
+      "s": 22.22,
+      "e": 22.42,
+      "sid": "s7"
+    },
+    {
+      "t": "ten",
+      "s": 22.42,
+      "e": 22.654,
+      "sid": "s7"
+    },
+    {
+      "t": "thousand",
+      "s": 22.654,
+      "e": 23.03,
+      "sid": "s7"
+    },
+    {
+      "t": "dollars",
+      "s": 23.03,
+      "e": 23.78,
+      "sid": "s7"
+    },
+    {
+      "t": "Yours",
+      "s": 23.879,
+      "e": 24.12,
+      "sid": "s8"
+    },
+    {
+      "t": "They",
+      "s": 24.929,
+      "e": 25.02,
+      "sid": "s9"
+    },
+    {
+      "t": "lend",
+      "s": 25.02,
+      "e": 25.18,
+      "sid": "s9"
+    },
+    {
+      "t": "it",
+      "s": 25.18,
+      "e": 25.3,
+      "sid": "s9"
+    },
+    {
+      "t": "to",
+      "s": 25.3,
+      "e": 25.44,
+      "sid": "s9"
+    },
+    {
+      "t": "him",
+      "s": 25.44,
+      "e": 25.54,
+      "sid": "s9"
+    },
+    {
+      "t": "at",
+      "s": 25.54,
+      "e": 25.7,
+      "sid": "s9"
+    },
+    {
+      "t": "seven",
+      "s": 25.7,
+      "e": 26.053,
+      "sid": "s9"
+    },
+    {
+      "t": "percent",
+      "s": 26.053,
+      "e": 26.68,
+      "sid": "s9"
+    },
+    {
+      "t": "A",
+      "s": 26.68,
+      "e": 27.22,
+      "sid": "s10"
+    },
+    {
+      "t": "year",
+      "s": 27.22,
+      "e": 27.36,
+      "sid": "s10"
+    },
+    {
+      "t": "later",
+      "s": 27.36,
+      "e": 27.72,
+      "sid": "s10"
+    },
+    {
+      "t": "he",
+      "s": 27.988,
+      "e": 28.1,
+      "sid": "s10"
+    },
+    {
+      "t": "pays",
+      "s": 28.1,
+      "e": 28.3,
+      "sid": "s10"
+    },
+    {
+      "t": "back",
+      "s": 28.3,
+      "e": 28.56,
+      "sid": "s10"
+    },
+    {
+      "t": "the",
+      "s": 28.56,
+      "e": 28.7,
+      "sid": "s10"
+    },
+    {
+      "t": "ten",
+      "s": 28.7,
+      "e": 28.9,
+      "sid": "s10"
+    },
+    {
+      "t": "thousand",
+      "s": 28.9,
+      "e": 29.46,
+      "sid": "s10"
+    },
+    {
+      "t": "plus",
+      "s": 29.46,
+      "e": 29.76,
+      "sid": "s10"
+    },
+    {
+      "t": "seven",
+      "s": 29.76,
+      "e": 29.998,
+      "sid": "s10"
+    },
+    {
+      "t": "hundred",
+      "s": 29.998,
+      "e": 30.182,
+      "sid": "s10"
+    },
+    {
+      "t": "dollars",
+      "s": 30.182,
+      "e": 30.34,
+      "sid": "s10"
+    },
+    {
+      "t": "in",
+      "s": 30.34,
+      "e": 30.76,
+      "sid": "s10"
+    },
+    {
+      "t": "interest",
+      "s": 30.76,
+      "e": 31.04,
+      "sid": "s10"
+    },
+    {
+      "t": "Then",
+      "s": 31.799,
+      "e": 31.9,
+      "sid": "s11"
+    },
+    {
+      "t": "you",
+      "s": 31.9,
+      "e": 32,
+      "sid": "s11"
+    },
+    {
+      "t": "come",
+      "s": 32,
+      "e": 32.14,
+      "sid": "s11"
+    },
+    {
+      "t": "back",
+      "s": 32.14,
+      "e": 32.3,
+      "sid": "s11"
+    },
+    {
+      "t": "for",
+      "s": 32.3,
+      "e": 32.46,
+      "sid": "s11"
+    },
+    {
+      "t": "your",
+      "s": 32.46,
+      "e": 32.56,
+      "sid": "s11"
+    },
+    {
+      "t": "money",
+      "s": 32.56,
+      "e": 32.8,
+      "sid": "s11"
+    },
+    {
+      "t": "Of",
+      "s": 33.427,
+      "e": 33.52,
+      "sid": "s12"
+    },
+    {
+      "t": "course",
+      "s": 33.52,
+      "e": 33.78,
+      "sid": "s12"
+    },
+    {
+      "t": "Perfectly",
+      "s": 34.503,
+      "e": 34.92,
+      "sid": "s12"
+    },
+    {
+      "t": "safe",
+      "s": 34.92,
+      "e": 35.16,
+      "sid": "s12"
+    },
+    {
+      "t": "just",
+      "s": 35.551,
+      "e": 35.66,
+      "sid": "s12"
+    },
+    {
+      "t": "like",
+      "s": 35.66,
+      "e": 35.82,
+      "sid": "s12"
+    },
+    {
+      "t": "you",
+      "s": 35.82,
+      "e": 35.96,
+      "sid": "s12"
+    },
+    {
+      "t": "left",
+      "s": 35.96,
+      "e": 36.1,
+      "sid": "s12"
+    },
+    {
+      "t": "it",
+      "s": 36.1,
+      "e": 36.34,
+      "sid": "s12"
+    },
+    {
+      "t": "Oh",
+      "s": 37,
+      "e": 37.16,
+      "sid": "s13"
+    },
+    {
+      "t": "and",
+      "s": 37.571,
+      "e": 37.64,
+      "sid": "s13"
+    },
+    {
+      "t": "here's",
+      "s": 37.64,
+      "e": 37.84,
+      "sid": "s13"
+    },
+    {
+      "t": "your",
+      "s": 37.84,
+      "e": 37.96,
+      "sid": "s13"
+    },
+    {
+      "t": "interest",
+      "s": 37.96,
+      "e": 38.32,
+      "sid": "s13"
+    },
+    {
+      "t": "Three",
+      "s": 38.96,
+      "e": 39.08,
+      "sid": "s14"
+    },
+    {
+      "t": "dollars",
+      "s": 39.08,
+      "e": 39.36,
+      "sid": "s14"
+    },
+    {
+      "t": "The",
+      "s": 40.116,
+      "e": 40.2,
+      "sid": "s15"
+    },
+    {
+      "t": "bank",
+      "s": 40.2,
+      "e": 40.36,
+      "sid": "s15"
+    },
+    {
+      "t": "made",
+      "s": 40.36,
+      "e": 40.6,
+      "sid": "s15"
+    },
+    {
+      "t": "seven",
+      "s": 40.6,
+      "e": 40.75,
+      "sid": "s15"
+    },
+    {
+      "t": "hundred",
+      "s": 40.75,
+      "e": 41.001,
+      "sid": "s15"
+    },
+    {
+      "t": "dollars",
+      "s": 41.277,
+      "e": 41.678,
+      "sid": "s15"
+    },
+    {
+      "t": "with",
+      "s": 41.2,
+      "e": 41.62,
+      "sid": "s15"
+    },
+    {
+      "t": "your",
+      "s": 41.62,
+      "e": 41.78,
+      "sid": "s15"
+    },
+    {
+      "t": "money",
+      "s": 41.78,
+      "e": 42,
+      "sid": "s15"
+    },
+    {
+      "t": "You",
+      "s": 42.48,
+      "e": 42.66,
+      "sid": "s15"
+    },
+    {
+      "t": "made",
+      "s": 42.66,
+      "e": 42.8,
+      "sid": "s15"
+    },
+    {
+      "t": "three",
+      "s": 42.8,
+      "e": 43.1,
+      "sid": "s15"
+    },
+    {
+      "t": "That's",
+      "s": 43.74,
+      "e": 44.08,
+      "sid": "s16"
+    },
+    {
+      "t": "how",
+      "s": 44.08,
+      "e": 44.2,
+      "sid": "s16"
+    },
+    {
+      "t": "banks",
+      "s": 44.2,
+      "e": 44.52,
+      "sid": "s16"
+    },
+    {
+      "t": "get",
+      "s": 44.52,
+      "e": 44.78,
+      "sid": "s16"
+    },
+    {
+      "t": "rich",
+      "s": 44.78,
+      "e": 45.1,
+      "sid": "s16"
+    },
+    {
+      "t": "They",
+      "s": 45.8,
+      "e": 45.94,
+      "sid": "s16"
+    },
+    {
+      "t": "don't",
+      "s": 45.94,
+      "e": 46.14,
+      "sid": "s16"
+    },
+    {
+      "t": "grow",
+      "s": 46.14,
+      "e": 46.32,
+      "sid": "s16"
+    },
+    {
+      "t": "with",
+      "s": 46.32,
+      "e": 46.5,
+      "sid": "s16"
+    },
+    {
+      "t": "their",
+      "s": 46.5,
+      "e": 46.64,
+      "sid": "s16"
+    },
+    {
+      "t": "own",
+      "s": 46.64,
+      "e": 46.78,
+      "sid": "s16"
+    },
+    {
+      "t": "money",
+      "s": 46.78,
+      "e": 47.02,
+      "sid": "s16"
+    },
+    {
+      "t": "They",
+      "s": 47.48,
+      "e": 47.6,
+      "sid": "s16"
+    },
+    {
+      "t": "grow",
+      "s": 47.6,
+      "e": 47.8,
+      "sid": "s16"
+    },
+    {
+      "t": "with",
+      "s": 47.8,
+      "e": 47.96,
+      "sid": "s16"
+    },
+    {
+      "t": "yours",
+      "s": 47.96,
+      "e": 48.22,
+      "sid": "s16"
+    },
+    {
+      "t": "So",
+      "s": 48.22,
+      "e": 48.78,
+      "sid": "s17"
+    },
+    {
+      "t": "keep",
+      "s": 48.78,
+      "e": 48.98,
+      "sid": "s17"
+    },
+    {
+      "t": "enough",
+      "s": 48.98,
+      "e": 49.22,
+      "sid": "s17"
+    },
+    {
+      "t": "in",
+      "s": 49.22,
+      "e": 49.38,
+      "sid": "s17"
+    },
+    {
+      "t": "the",
+      "s": 49.38,
+      "e": 49.5,
+      "sid": "s17"
+    },
+    {
+      "t": "bank",
+      "s": 49.5,
+      "e": 49.7,
+      "sid": "s17"
+    },
+    {
+      "t": "for",
+      "s": 49.7,
+      "e": 49.9,
+      "sid": "s17"
+    },
+    {
+      "t": "emergencies",
+      "s": 49.9,
+      "e": 50.36,
+      "sid": "s17"
+    },
+    {
+      "t": "and",
+      "s": 50.36,
+      "e": 51.04,
+      "sid": "s17"
+    },
+    {
+      "t": "move",
+      "s": 51.04,
+      "e": 51.2,
+      "sid": "s17"
+    },
+    {
+      "t": "the",
+      "s": 51.2,
+      "e": 51.38,
+      "sid": "s17"
+    },
+    {
+      "t": "rest",
+      "s": 51.38,
+      "e": 51.56,
+      "sid": "s17"
+    },
+    {
+      "t": "to",
+      "s": 51.56,
+      "e": 51.74,
+      "sid": "s17"
+    },
+    {
+      "t": "a",
+      "s": 51.74,
+      "e": 51.88,
+      "sid": "s17"
+    },
+    {
+      "t": "high-yield",
+      "s": 51.88,
+      "e": 52.08,
+      "sid": "s17"
+    },
+    {
+      "t": "account",
+      "s": 52.32,
+      "e": 52.7,
+      "sid": "s17"
+    },
+    {
+      "t": "or",
+      "s": 52.7,
+      "e": 53.14,
+      "sid": "s17"
+    },
+    {
+      "t": "an",
+      "s": 53.14,
+      "e": 53.24,
+      "sid": "s17"
+    },
+    {
+      "t": "investment",
+      "s": 53.24,
+      "e": 53.6,
+      "sid": "s17"
+    },
+    {
+      "t": "that",
+      "s": 53.6,
+      "e": 53.9,
+      "sid": "s17"
+    },
+    {
+      "t": "actually",
+      "s": 53.9,
+      "e": 54.32,
+      "sid": "s17"
+    },
+    {
+      "t": "works",
+      "s": 54.32,
+      "e": 54.58,
+      "sid": "s17"
+    },
+    {
+      "t": "for",
+      "s": 54.58,
+      "e": 54.82,
+      "sid": "s17"
+    },
+    {
+      "t": "you",
+      "s": 54.82,
+      "e": 55.06,
+      "sid": "s17"
+    },
+    {
+      "t": "Follow",
+      "s": 55.06,
+      "e": 55.88,
+      "sid": "s18"
+    },
+    {
+      "t": "for",
+      "s": 55.88,
+      "e": 56.1,
+      "sid": "s18"
+    },
+    {
+      "t": "more",
+      "s": 56.1,
+      "e": 56.3,
+      "sid": "s18"
+    },
+    {
+      "t": "financial",
+      "s": 56.3,
+      "e": 56.7,
+      "sid": "s18"
+    },
+    {
+      "t": "insights",
+      "s": 56.7,
+      "e": 57.12,
+      "sid": "s18"
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "text": "You walk into your bank and deposit ten thousand dollars.",
+      "chapter": "the deposit"
+    },
+    {
+      "id": "s2",
+      "text": "Don't worry, it's perfectly safe with us, says the bank manager.",
+      "chapter": "the deposit"
+    },
+    {
+      "id": "s3",
+      "text": "You'll earn zero point zero three percent interest.",
+      "chapter": "the deposit"
+    },
+    {
+      "id": "s4",
+      "text": "Sweet, you say, and you walk out happy.",
+      "chapter": "the deposit"
+    },
+    {
+      "id": "s5",
+      "text": "Five minutes later, someone else walks in.",
+      "chapter": "the loan"
+    },
+    {
+      "id": "s6",
+      "text": "He needs a ten thousand dollar loan.",
+      "chapter": "the loan"
+    },
+    {
+      "id": "s7",
+      "text": "The bank manager says, what a coincidence. The bank just happens to have ten thousand dollars.",
+      "chapter": "the loan"
+    },
+    {
+      "id": "s8",
+      "text": "Yours.",
+      "chapter": "the loan"
+    },
+    {
+      "id": "s9",
+      "text": "They lend it to him at seven percent.",
+      "chapter": "the loan"
+    },
+    {
+      "id": "s10",
+      "text": "A year later, he pays back the ten thousand, plus seven hundred dollars in interest.",
+      "chapter": "a year later"
+    },
+    {
+      "id": "s11",
+      "text": "Then you come back for your money.",
+      "chapter": "a year later"
+    },
+    {
+      "id": "s12",
+      "text": "Of course. Perfectly safe, just like you left it.",
+      "chapter": "a year later"
+    },
+    {
+      "id": "s13",
+      "text": "Oh, and here's your interest.",
+      "chapter": "your interest"
+    },
+    {
+      "id": "s14",
+      "text": "Three dollars.",
+      "chapter": "your interest"
+    },
+    {
+      "id": "s15",
+      "text": "The bank made seven hundred dollars with your money. You made three.",
+      "chapter": "the difference"
+    },
+    {
+      "id": "s16",
+      "text": "That's how banks get rich. They don't grow with their own money. They grow with yours.",
+      "chapter": "how banks get rich"
+    },
+    {
+      "id": "s17",
+      "text": "So keep enough in the bank for emergencies, and move the rest to a high-yield account or an investment that actually works for you.",
+      "chapter": "the move"
+    },
+    {
+      "id": "s18",
+      "text": "Follow for more financial insights.",
+      "chapter": "follow"
+    }
+  ]
+}

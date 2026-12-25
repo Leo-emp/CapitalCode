@@ -84,6 +84,14 @@ export const ensureSite = async (log: (s: string) => void) => {
   // # not been touched for SITE_KEEP_HOURS are deleted — deleting all others broke a render mid-flight (S3 AccessDenied).
   const cutoff = Date.now() - SITE_KEEP_HOURS * 3600 * 1000
   for (const old of sites.filter((s) => s.id !== siteName && s.id.startsWith('cc-') && (s.lastModified ?? 0) < cutoff)) await deleteSite({ region, bucketName, siteName: old.id })
+  // # 2026-11-17: two renders with the same art version started 20 s apart — the second saw the site listed while the
+  // # first was still uploading it, and its runners got S3 AccessDenied on index.html. A site touched in the last
+  // # 3 minutes may still be uploading, so wait until it has been quiet for that long before using it.
+  if (have && Date.now() - (have.lastModified ?? 0) < 3 * 60 * 1000) {
+    const wait = 3 * 60 * 1000 - (Date.now() - (have.lastModified ?? 0))
+    log(`cloud: art bundle ${siteName} was just uploaded by another render — waiting ${Math.ceil(wait / 1000)} s for it to finish`)
+    await new Promise((r) => setTimeout(r, wait))
+  }
   if (have) return { region, bucketName, serveUrl: have.serveUrl }
   log(`cloud: uploading art bundle ${siteName}`)
   const { serveUrl } = await deploySite({ region, bucketName, siteName, entryPoint: join(ROOT, 'art', 'index.tsx'), options: { publicDir: PUBLIC_DIR } })

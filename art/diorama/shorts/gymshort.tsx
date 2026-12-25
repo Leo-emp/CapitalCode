@@ -154,7 +154,7 @@ const Owner: React.FC<PieceProps> = ({ f, c }) => {
   const s11 = c('s11'), owner = c("s11:owner's"), bills = c('s11:bills'), rent = c('s11:rent'), machines = c('s11:machines'), staff = c('s11:staff'), power = c('s11:power')
   const cost = c('s12:cost'), same = c('s12:same'), many = c('s12:many'), walk = c('s12:walk')
   const signs = c('s13:signs'), home = c('s13:home'), gets = c('s13:gets'), nothing = c('s13:nothing')
-  const sell = c('s14:sell'), memberships = c('s14:memberships'), fit = c('s14:fit')
+  const sell = c('s14') /* 2026-11-17: on the sentence start so no 2 s gap after the re-voice */, memberships = c('s14:memberships'), fit = c('s14:fit')
   const machine = c('s14a:machine'), towel = c('s14a:towel'), washed = c('s14a:washed')
   const A = win(f, s11, signs), B = win(f, signs, sell), C = win(f, sell, machine), D = on(f, machine, 6)
   const BILLS: ['rent' | 'machines' | 'staff' | 'power', string, number][] = [['rent', 'RENT', rent], ['machines', 'MACHINES', machines], ['staff', 'STAFF', staff], ['power', 'POWER', power]]
@@ -198,7 +198,7 @@ const Owner: React.FC<PieceProps> = ({ f, c }) => {
 const Study: React.FC<PieceProps> = ({ f, c }) => {
   const s15 = c('s15'), home15 = c('s15:home'), expect = c('s15:expect')
   const econ = c('s16:economists'), berkeley = c('s16:berkeley'), records = c('s16:records'), d7752 = c('s16:7752')
-  const plans = c('s17:plans'), d70 = c('s17:70'), went = c('s17:went'), d4 = c('s17:4')
+  const plans = c('s17') /*  */, d70 = c('s17:70'), went = c('s17:went'), d4 = c('s17:4')
   const worked = c('s18:worked'), d17 = c('s18:17'), pass = c('s18:10visit'), d10 = c('s18:10')
   const sign19 = c('s19:sign'), plan = c('s19:plan'), are = c('s19:are')
   const signup = c('s19a:signup'), picture = c('s19a:picture'), three = c('s19a:three')
@@ -311,10 +311,10 @@ export const GYMSHORT = [
     beats: ["s6", "s6:buy", "s6:member", "s6:basic", "s6:15", "s6:month", "s7:same", "s7:15", "s7:every", "s7:never", "s7:all", "s8:12", "s8:month", "s8:each", "s8:dollar", "s9:once", "s9:workout", "s9:full", "s9:15", "s10:gym", "s10:both", "s10:worth", "s10:same", "s10:15"],
     sfx: [['s6:member', 'ding', 0.3], ['s6:15', 'coin', 0.35], ['s8:12', 'pop', 0.3], ['s9:once', 'pop', 0.3], ['s10:worth', 'coin', 0.35]] }),
   makePiece('gs-owner', 'Short: rent, machines, staff, power — same bills any crowd — a stay-home member adds $15 at ≈ no cost — sell more than fits — nothing wears out', { canvas: 'tall', mood: 'dark', Component: Owner,
-    beats: ["s11", "s11:owner's", "s11:bills", "s11:rent", "s11:machines", "s11:staff", "s11:power", "s12:cost", "s12:same", "s12:many", "s12:walk", "s13:signs", "s13:home", "s13:gets", "s13:nothing", "s14:sell", "s14:memberships", "s14:fit", "s14a:machine", "s14a:towel", "s14a:washed"],
+    beats: ["s11", "s11:owner's", "s11:bills", "s11:rent", "s11:machines", "s11:staff", "s11:power", "s12:cost", "s12:same", "s12:many", "s12:walk", "s13:signs", "s13:home", "s13:gets", "s13:nothing", "s14", "s14:memberships", "s14:fit", "s14a:machine", "s14a:towel", "s14a:washed"],
     sfx: [['s11:rent', 'pop', 0.3], ['s11:machines', 'pop', 0.3], ['s11:staff', 'pop', 0.3], ['s11:power', 'pop', 0.3], ['s13:gets', 'coin', 0.4], ['s14:memberships', 'riser', 0.3], ['s14a:washed', 'ding', 0.3]] }),
   makePiece('gs-study', 'Short: they stay home — Berkeley, 7,752 members — $70+ plans, ≈ 4 visits — $17+ a visit vs $10 pass — the person we plan to be — paid for by who stays home', { canvas: 'tall', mood: 'light', Component: Study,
-    beats: ["s15", "s15:home", "s15:expect", "s16:economists", "s16:berkeley", "s16:records", "s16:7752", "s17:plans", "s17:70", "s17:went", "s17:4", "s18:worked", "s18:17", "s18:10visit", "s18:10", "s19:sign", "s19:plan", "s19:are", "s19a:signup", "s19a:picture", "s19a:three", "s19b:busy", "s19b:another", "s19b:payment", "s20:low", "s20:real", "s20:paid", "s20:home", "s19b:account", "s20"],
+    beats: ["s15", "s15:home", "s15:expect", "s16:economists", "s16:berkeley", "s16:records", "s16:7752", "s17", "s17:70", "s17:went", "s17:4", "s18:worked", "s18:17", "s18:10visit", "s18:10", "s19:sign", "s19:plan", "s19:are", "s19a:signup", "s19a:picture", "s19a:three", "s19b:busy", "s19b:another", "s19b:payment", "s20:low", "s20:real", "s20:paid", "s20:home", "s19b:account", "s20"],
     sfx: [['s16:berkeley', 'pop', 0.3], ['s16:7752', 'tick', 0.3], ['s18:17', 'thud', 0.35], ['s18:10visit', 'click', 0.3], ['s19b:payment', 'coin', 0.35], ['s20:paid', 'swish', 0.3]] }),
   makePiece('gs-test', 'Short: which side are you on — paid ÷ visits — $1–2 others help pay; $15+ you pay for theirs — 6,500 members, room for 300', { canvas: 'tall', mood: 'dark', Component: Test,
     beats: ["s21:want", "s21:side", "s22:take", "s22:paid", "s22:divide", "s22:times", "s22:went", "s23:dollar", "s23:other", "s23:helping", "s23:workouts", "s24:15", "s24:more", "s24:helping", "s24:theirs", "s25", "s25:6500", "s25:fit", "s25:built", "s25:300"],

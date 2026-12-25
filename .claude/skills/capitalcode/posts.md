@@ -62,6 +62,20 @@ posts with why.
 When the owner reacts to a post: `npx tsx agent/cli.ts learn rule --area=posts --source=feedback "<rule>"`, and update
 the memory file `feedback_capitalcode_posts_style.md`.
 
+## Text first (owner 2026-12-19, rule r164 — overrides "The look" below where they differ)
+
+Carousels deliver value **through the words**. So:
+- **The text block sits in the vertical middle of every slide**, centred, on a soft band wash. This is `frame.tsx`'s default
+  `layout: 'center'` (only posts made before 2026-12-19 say `layout: 'top'`; never use `top` for a new post).
+- **Draw every scene for it:** the 1080×1920 set keeps faces, hands, key props and on-screen numbers **above or below
+  the middle band** (4:5 middle ≈ y 420–930 of the visible window; 9:16 ≈ y 650–1250). The scene frames the words. It never
+  sits behind them.
+- **Polished and professional:** clean type, even spacing, nothing murky. Every slide gives the reader a real insight.
+- **Words make complete sense alone:** someone who sees only that one slide knows what it is about and what it means for
+  them, in simple plain words. Kicker = the plain topic or moment, headline = the point, note = the "why" or the number
+  behind it. **The note adds something new and never repeats the headline.** No teaser or riddle lines ("The trick?") that
+  leave the reader wondering.
+
 ## The look (spec §5 — owner-approved Uber reference)
 
 - **Slide 1, the hook:** a full drawn scene from the story (cast acting, rich set) plus a 2-line Bebas headline, the second
@@ -106,6 +120,8 @@ the memory file `feedback_capitalcode_posts_style.md`.
 - A twist that makes it a story, not a lesson.
 - A **great takeaway**: specific and usable ("wait 5 minutes or walk 2 streets"), not a platitude.
 - Every slide's words make clear, complete sense on their own and never read like a paragraph.
+- Read each slide alone, as a stranger: is it obvious what it is about and what it means for you? Simple words, no
+  teaser, no jargon, the note never repeats the headline. If not, rewrite (r164).
 - Every important number and year is sourced.
 
 ## Caption rubric (every item must pass)
@@ -116,6 +132,9 @@ the memory file `feedback_capitalcode_posts_style.md`.
 - Tags fit the topic and the audience. No spammy or unrelated tags.
 
 ## Picture rubric (every item must pass)
+
+- Text block in the middle (`layout` center), big and clear. No face, hand, key prop or number hidden behind the band.
+- The slide looks polished and professional, like a premium finance brand. Clean, not murky.
 
 - Every slide is a detail-dense, polished scene at the reference bar. No plain or thin set on any slide.
 - The scene shows exactly what its words say (the action, the object, the number as objects).

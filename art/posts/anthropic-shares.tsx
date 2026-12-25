@@ -240,6 +240,7 @@ export const ANTHROPIC_SHARES = makePost({
   job: '20261123-2254_the-two-shares-that-control-anthropic',
   art: 'anthro2',
   // # the video's palette: gold kicker (the F share), terracotta hot line, warm ink, terracotta save pill
+  layout: 'top', // # made before the text-in-the-middle rule (r164)
   palette: { kicker: GOLD[1], hot: '#F6B48E', ink: INK, save: TERRA, note: '#9FD8F2' },
   slides: [
     { scene: ScenePlaza, crop45: 570, kicker: 'THE BIGGEST STOCK DEBUT EVER', head: ['YOU CAN BUY IT.', "YOU CAN'T STEER IT."], hot: 1, note: '$81.3 billion raised in one deal.', facts: ['f_raise'] },
